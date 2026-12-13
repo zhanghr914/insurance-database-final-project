@@ -1,0 +1,1968 @@
+{
+  "id" : "hksd-2xuw",
+  "name" : "U.S. Chronic Disease Indicators",
+  "assetType" : "dataset",
+  "attribution" : "Centers for Disease Control and Prevention National Center for Chronic Disease Prevention and Health Promotion Division of Population Health",
+  "attributionLink" : "http://www.cdc.gov/nccdphp/dph/",
+  "averageRating" : 0,
+  "category" : "Chronic Disease Indicators",
+  "createdAt" : 1699892126,
+  "description" : "CDC's Division of Population Health provides a cross-cutting set of 115 indicators developed by consensus among CDC, the Council of State and Territorial Epidemiologists, and the National Association of Chronic Disease Directors.  These indicators allow states and territories to uniformly define, collect, and report chronic disease data that are important to public health practice in their area. In addition to providing access to state-specific indicator data, the CDI web site serves as a gateway to additional information and data resources.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 502818,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "ODBL",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 40167942,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1699894495,
+  "publicationGroup" : 19362280,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1780605223,
+  "rowsUpdatedBy" : "fjjr-gap9",
+  "tableId" : 19362280,
+  "totalTimesRated" : 0,
+  "viewCount" : 80230,
+  "viewLastModified" : 1790118199,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1709826550,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 6206660,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1709826550,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1709826550,
+      "failureCount" : 0,
+      "startedAt" : 1709826550,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "fjjr-gap9",
+      "displayName" : "CDC UserSA"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 584764900,
+    "name" : "YearStart",
+    "dataTypeName" : "number",
+    "description" : "Starting year",
+    "fieldName" : "yearstart",
+    "position" : 1,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871628,
+    "width" : 101,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "2023",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2019",
+        "count" : "88639"
+      }, {
+        "item" : "2021",
+        "count" : "87769"
+      }, {
+        "item" : "2022",
+        "count" : "72487"
+      }, {
+        "item" : "2020",
+        "count" : "69810"
+      }, {
+        "item" : "2023",
+        "count" : "53883"
+      }, {
+        "item" : "2017",
+        "count" : "7824"
+      }, {
+        "item" : "2016",
+        "count" : "7824"
+      }, {
+        "item" : "2015",
+        "count" : "7824"
+      }, {
+        "item" : "2018",
+        "count" : "2733"
+      } ],
+      "smallest" : "2015",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764872,
+    "name" : "YearEnd",
+    "dataTypeName" : "number",
+    "description" : "Ending year",
+    "fieldName" : "yearend",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871600,
+    "width" : 108,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "2023",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2019",
+        "count" : "94191"
+      }, {
+        "item" : "2021",
+        "count" : "93266"
+      }, {
+        "item" : "2020",
+        "count" : "79961"
+      }, {
+        "item" : "2022",
+        "count" : "76189"
+      }, {
+        "item" : "2023",
+        "count" : "55186"
+      } ],
+      "smallest" : "2019",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764878,
+    "name" : "LocationAbbr",
+    "dataTypeName" : "text",
+    "description" : "Location abbreviation",
+    "fieldName" : "locationabbr",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871606,
+    "width" : 80,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "WY",
+      "null" : "0",
+      "top" : [ {
+        "item" : "US",
+        "count" : "7479"
+      }, {
+        "item" : "SD",
+        "count" : "7451"
+      }, {
+        "item" : "MA",
+        "count" : "7445"
+      }, {
+        "item" : "MO",
+        "count" : "7445"
+      }, {
+        "item" : "ND",
+        "count" : "7445"
+      }, {
+        "item" : "CT",
+        "count" : "7445"
+      }, {
+        "item" : "VT",
+        "count" : "7445"
+      }, {
+        "item" : "AL",
+        "count" : "7445"
+      }, {
+        "item" : "MI",
+        "count" : "7445"
+      }, {
+        "item" : "PA",
+        "count" : "7445"
+      }, {
+        "item" : "CO",
+        "count" : "7445"
+      }, {
+        "item" : "HI",
+        "count" : "7445"
+      }, {
+        "item" : "NE",
+        "count" : "7445"
+      }, {
+        "item" : "UT",
+        "count" : "7445"
+      }, {
+        "item" : "KS",
+        "count" : "7445"
+      }, {
+        "item" : "MT",
+        "count" : "7437"
+      }, {
+        "item" : "NM",
+        "count" : "7437"
+      }, {
+        "item" : "ME",
+        "count" : "7403"
+      }, {
+        "item" : "NJ",
+        "count" : "7403"
+      }, {
+        "item" : "NY",
+        "count" : "7403"
+      } ],
+      "smallest" : "AK",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764875,
+    "name" : "LocationDesc",
+    "dataTypeName" : "text",
+    "description" : "Location description",
+    "fieldName" : "locationdesc",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871603,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "Wyoming",
+      "null" : "0",
+      "top" : [ {
+        "item" : "United States",
+        "count" : "7479"
+      }, {
+        "item" : "South Dakota",
+        "count" : "7451"
+      }, {
+        "item" : "Utah",
+        "count" : "7445"
+      }, {
+        "item" : "Missouri",
+        "count" : "7445"
+      }, {
+        "item" : "Massachusetts",
+        "count" : "7445"
+      }, {
+        "item" : "Connecticut",
+        "count" : "7445"
+      }, {
+        "item" : "Kansas",
+        "count" : "7445"
+      }, {
+        "item" : "Alabama",
+        "count" : "7445"
+      }, {
+        "item" : "Pennsylvania",
+        "count" : "7445"
+      }, {
+        "item" : "North Dakota",
+        "count" : "7445"
+      }, {
+        "item" : "Colorado",
+        "count" : "7445"
+      }, {
+        "item" : "Hawaii",
+        "count" : "7445"
+      }, {
+        "item" : "Vermont",
+        "count" : "7445"
+      }, {
+        "item" : "Nebraska",
+        "count" : "7445"
+      }, {
+        "item" : "Michigan",
+        "count" : "7445"
+      }, {
+        "item" : "Montana",
+        "count" : "7437"
+      }, {
+        "item" : "New Mexico",
+        "count" : "7437"
+      }, {
+        "item" : "New York",
+        "count" : "7403"
+      }, {
+        "item" : "New Jersey",
+        "count" : "7403"
+      }, {
+        "item" : "Maine",
+        "count" : "7403"
+      } ],
+      "smallest" : "Alabama",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764898,
+    "name" : "DataSource",
+    "dataTypeName" : "text",
+    "description" : "Data source abbreviation",
+    "fieldName" : "datasource",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871626,
+    "width" : 101,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "YRBSS",
+      "null" : "0",
+      "top" : [ {
+        "item" : "BRFSS",
+        "count" : "245700"
+      }, {
+        "item" : "NVSS",
+        "count" : "67028"
+      }, {
+        "item" : "YRBSS",
+        "count" : "25270"
+      }, {
+        "item" : "US Cancer DVT",
+        "count" : "23472"
+      }, {
+        "item" : "CMS Part A Claims Data",
+        "count" : "14976"
+      }, {
+        "item" : "PRAMS",
+        "count" : "9086"
+      }, {
+        "item" : "NSCH",
+        "count" : "6604"
+      }, {
+        "item" : "ACS",
+        "count" : "4836"
+      }, {
+        "item" : "WIC Participant and Program Characteristics",
+        "count" : "432"
+      }, {
+        "item" : "USRDS",
+        "count" : "416"
+      }, {
+        "item" : "NIS",
+        "count" : "368"
+      }, {
+        "item" : "ANRF",
+        "count" : "275"
+      }, {
+        "item" : "AEDS",
+        "count" : "220"
+      }, {
+        "item" : "Current Population Survey - FSS",
+        "count" : "110"
+      } ],
+      "smallest" : "ACS",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764904,
+    "name" : "Topic",
+    "dataTypeName" : "text",
+    "description" : "Topic",
+    "fieldName" : "topic",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871632,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "Tobacco",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Cardiovascular Disease",
+        "count" : "42636"
+      }, {
+        "item" : "Chronic Obstructive Pulmonary Disease",
+        "count" : "36778"
+      }, {
+        "item" : "Alcohol",
+        "count" : "32913"
+      }, {
+        "item" : "Nutrition, Physical Activity, and Weight Status",
+        "count" : "32712"
+      }, {
+        "item" : "Health Status",
+        "count" : "32093"
+      }, {
+        "item" : "Non-Medical Factors",
+        "count" : "27507"
+      }, {
+        "item" : "Cancer",
+        "count" : "27432"
+      }, {
+        "item" : "Arthritis",
+        "count" : "25190"
+      }, {
+        "item" : "Immunization",
+        "count" : "23925"
+      }, {
+        "item" : "Diabetes",
+        "count" : "22599"
+      }, {
+        "item" : "Mental Health",
+        "count" : "21883"
+      }, {
+        "item" : "Tobacco",
+        "count" : "21153"
+      }, {
+        "item" : "Asthma",
+        "count" : "13813"
+      }, {
+        "item" : "Oral Health",
+        "count" : "13508"
+      }, {
+        "item" : "Cognitive Health and Caregiving",
+        "count" : "9900"
+      }, {
+        "item" : "Sleep",
+        "count" : "6712"
+      }, {
+        "item" : "Disability",
+        "count" : "6325"
+      }, {
+        "item" : "Maternal Health",
+        "count" : "1298"
+      }, {
+        "item" : "Chronic Kidney Disease",
+        "count" : "416"
+      } ],
+      "smallest" : "Alcohol",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764873,
+    "name" : "Question",
+    "dataTypeName" : "text",
+    "description" : "Question full-length text",
+    "fieldName" : "question",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871601,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "Work limitation due to arthritis among adults aged 18-64 years with arthritis",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Diseases of the heart mortality among all people, underlying cause",
+        "count" : "7488"
+      }, {
+        "item" : "Diabetes mortality among all people, underlying or contributing cause",
+        "count" : "7488"
+      }, {
+        "item" : "Diabetic ketoacidosis mortality among all people, underlying or contributing cause",
+        "count" : "7488"
+      }, {
+        "item" : "Coronary heart disease mortality among all people, underlying cause",
+        "count" : "7488"
+      }, {
+        "item" : "Cerebrovascular disease (stroke) mortality among all people, underlying cause",
+        "count" : "7488"
+      }, {
+        "item" : "Asthma mortality among all people, underlying cause",
+        "count" : "7488"
+      }, {
+        "item" : "Chronic liver disease mortality among all people, underlying cause",
+        "count" : "7488"
+      }, {
+        "item" : "Binge drinking frequency among adults who binge drink",
+        "count" : "7150"
+      }, {
+        "item" : "Binge drinking intensity among adults who binge drink",
+        "count" : "7110"
+      }, {
+        "item" : "Chronic obstructive pulmonary disease mortality among adults aged 45 years and older, underlying cause",
+        "count" : "7072"
+      }, {
+        "item" : "Chronic obstructive pulmonary disease mortality among adults aged 45 years and older, underlying or contributing cause",
+        "count" : "7072"
+      }, {
+        "item" : "Current asthma among adults",
+        "count" : "6325"
+      }, {
+        "item" : "Arthritis among adults",
+        "count" : "6325"
+      }, {
+        "item" : "Binge drinking prevalence among adults",
+        "count" : "6325"
+      }, {
+        "item" : "Adults with any disability",
+        "count" : "6325"
+      }, {
+        "item" : "Current smoking among adults with chronic obstructive pulmonary disease",
+        "count" : "6325"
+      }, {
+        "item" : "Current cigarette smoking among adults",
+        "count" : "6325"
+      }, {
+        "item" : "Chronic obstructive pulmonary disease among adults",
+        "count" : "6325"
+      }, {
+        "item" : "Average recent physically unhealthy days among adults",
+        "count" : "6325"
+      }, {
+        "item" : "2 or more chronic conditions among adults",
+        "count" : "6325"
+      } ],
+      "smallest" : "2 or more chronic conditions among adults",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764866,
+    "name" : "Response",
+    "dataTypeName" : "text",
+    "description" : "Response",
+    "fieldName" : "response",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871594,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764886,
+    "name" : "DataValueUnit",
+    "dataTypeName" : "text",
+    "description" : "The unit, such as $, %, years, etc.",
+    "fieldName" : "datavalueunit",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871614,
+    "width" : 132,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "Years",
+      "null" : "0",
+      "top" : [ {
+        "item" : "%",
+        "count" : "260711"
+      }, {
+        "item" : "Number",
+        "count" : "68914"
+      }, {
+        "item" : "cases per 100,000",
+        "count" : "42640"
+      }, {
+        "item" : "per 100,000",
+        "count" : "15648"
+      }, {
+        "item" : "cases per 1,000",
+        "count" : "9984"
+      }, {
+        "item" : "Years",
+        "count" : "468"
+      }, {
+        "item" : "gallons",
+        "count" : "220"
+      }, {
+        "item" : "cases per 1,000,000",
+        "count" : "208"
+      } ],
+      "smallest" : "%",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764892,
+    "name" : "DataValueType",
+    "dataTypeName" : "text",
+    "description" : "The data type, such as prevalence or mean.",
+    "fieldName" : "datavaluetype",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871620,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "Proportion",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Crude Prevalence",
+        "count" : "165341"
+      }, {
+        "item" : "Age-adjusted Prevalence",
+        "count" : "93830"
+      }, {
+        "item" : "Number",
+        "count" : "37412"
+      }, {
+        "item" : "Crude Rate",
+        "count" : "36736"
+      }, {
+        "item" : "Age-adjusted Rate",
+        "count" : "31536"
+      }, {
+        "item" : "Crude Mean",
+        "count" : "10725"
+      }, {
+        "item" : "Age-adjusted Mean",
+        "count" : "8250"
+      }, {
+        "item" : "Crude Median",
+        "count" : "7150"
+      }, {
+        "item" : "Crude 75th percentile",
+        "count" : "7110"
+      }, {
+        "item" : "Proportion",
+        "count" : "275"
+      }, {
+        "item" : "Per capita alcohol consumption gallons",
+        "count" : "220"
+      }, {
+        "item" : "Adjusted rate by age, sex, race and ethnicity",
+        "count" : "208"
+      } ],
+      "smallest" : "Adjusted rate by age, sex, race and ethnicity",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764888,
+    "name" : "DataValue",
+    "dataTypeName" : "number",
+    "description" : "Data Value, such as 14.7 or Category 1.",
+    "fieldName" : "datavalue",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871616,
+    "width" : 138,
+    "cachedContents" : {
+      "non_null" : "272036",
+      "largest" : "2925456.0",
+      "null" : "126757",
+      "top" : [ {
+        "item" : "3.0",
+        "count" : "930"
+      }, {
+        "item" : "4.0",
+        "count" : "870"
+      }, {
+        "item" : "3.3",
+        "count" : "862"
+      }, {
+        "item" : "3.1",
+        "count" : "853"
+      }, {
+        "item" : "3.2",
+        "count" : "835"
+      }, {
+        "item" : "2.9",
+        "count" : "831"
+      }, {
+        "item" : "3.5",
+        "count" : "827"
+      }, {
+        "item" : "2.8",
+        "count" : "825"
+      }, {
+        "item" : "2.7",
+        "count" : "790"
+      }, {
+        "item" : "2.6",
+        "count" : "780"
+      }, {
+        "item" : "3.6",
+        "count" : "777"
+      }, {
+        "item" : "3.4",
+        "count" : "776"
+      }, {
+        "item" : "3.9",
+        "count" : "762"
+      }, {
+        "item" : "3.8",
+        "count" : "730"
+      }, {
+        "item" : "3.7",
+        "count" : "713"
+      }, {
+        "item" : "4.1",
+        "count" : "705"
+      }, {
+        "item" : "4.3",
+        "count" : "704"
+      }, {
+        "item" : "2.5",
+        "count" : "688"
+      }, {
+        "item" : "1.8",
+        "count" : "680"
+      }, {
+        "item" : "1.9",
+        "count" : "675"
+      } ],
+      "smallest" : "0.0",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764874,
+    "name" : "DataValueAlt",
+    "dataTypeName" : "number",
+    "description" : "Equal to Data Value, but formatting is numeric.",
+    "fieldName" : "datavaluealt",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871602,
+    "width" : 101,
+    "cachedContents" : {
+      "non_null" : "272036",
+      "largest" : "2925456.0",
+      "null" : "126757",
+      "top" : [ {
+        "item" : "3.0",
+        "count" : "930"
+      }, {
+        "item" : "4.0",
+        "count" : "870"
+      }, {
+        "item" : "3.3",
+        "count" : "862"
+      }, {
+        "item" : "3.1",
+        "count" : "853"
+      }, {
+        "item" : "3.2",
+        "count" : "835"
+      }, {
+        "item" : "2.9",
+        "count" : "831"
+      }, {
+        "item" : "3.5",
+        "count" : "827"
+      }, {
+        "item" : "2.8",
+        "count" : "825"
+      }, {
+        "item" : "2.7",
+        "count" : "790"
+      }, {
+        "item" : "2.6",
+        "count" : "780"
+      }, {
+        "item" : "3.6",
+        "count" : "777"
+      }, {
+        "item" : "3.4",
+        "count" : "776"
+      }, {
+        "item" : "3.9",
+        "count" : "762"
+      }, {
+        "item" : "3.8",
+        "count" : "730"
+      }, {
+        "item" : "3.7",
+        "count" : "713"
+      }, {
+        "item" : "4.1",
+        "count" : "705"
+      }, {
+        "item" : "4.3",
+        "count" : "704"
+      }, {
+        "item" : "2.5",
+        "count" : "688"
+      }, {
+        "item" : "1.8",
+        "count" : "680"
+      }, {
+        "item" : "1.9",
+        "count" : "675"
+      } ],
+      "smallest" : "0.0",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764911,
+    "name" : "DataValueFootnoteSymbol",
+    "dataTypeName" : "text",
+    "description" : "Footnote symbol",
+    "fieldName" : "datavaluefootnotesymbol",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871639,
+    "width" : 171,
+    "cachedContents" : {
+      "non_null" : "128750",
+      "largest" : "###",
+      "null" : "270043",
+      "top" : [ {
+        "item" : "****",
+        "count" : "66555"
+      }, {
+        "item" : "~",
+        "count" : "36607"
+      }, {
+        "item" : "*",
+        "count" : "16381"
+      }, {
+        "item" : "#",
+        "count" : "7109"
+      }, {
+        "item" : "###",
+        "count" : "1140"
+      }, {
+        "item" : "&",
+        "count" : "705"
+      }, {
+        "item" : "##",
+        "count" : "148"
+      }, {
+        "item" : "~~~~",
+        "count" : "81"
+      }, {
+        "item" : "~~",
+        "count" : "24"
+      } ],
+      "smallest" : "~",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764871,
+    "name" : "DataValueFootnote",
+    "dataTypeName" : "text",
+    "description" : "Footnote text",
+    "fieldName" : "datavaluefootnote",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871599,
+    "cachedContents" : {
+      "non_null" : "128750",
+      "largest" : "The state registry opted not to present state-specific estimates for this race/ethnicity group",
+      "null" : "270043",
+      "top" : [ {
+        "item" : "Data suppressed; denominator < 50 or relative standard error > 30%",
+        "count" : "66555"
+      }, {
+        "item" : "Data suppressed; too few respondents or cases",
+        "count" : "36607"
+      }, {
+        "item" : "No data available",
+        "count" : "16381"
+      }, {
+        "item" : "No data available for this indicator because the module was not used by the state or territory",
+        "count" : "7109"
+      }, {
+        "item" : "Interpret with caution: 95% confidence interval width is greater than 20 percentage points or 1.2 times the estimate",
+        "count" : "1140"
+      }, {
+        "item" : "Interpret with caution; less than 60 respondents",
+        "count" : "705"
+      }, {
+        "item" : "Estimate is 0.0% because no cases were reported with this condition",
+        "count" : "148"
+      }, {
+        "item" : "The state registry opted not to present state-specific estimates for this race/ethnicity group",
+        "count" : "81"
+      }, {
+        "item" : "Data cannot be calculated",
+        "count" : "24"
+      } ],
+      "smallest" : "Data cannot be calculated",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764880,
+    "name" : "LowConfidenceLimit",
+    "dataTypeName" : "number",
+    "description" : "Low confidence limit",
+    "fieldName" : "lowconfidencelimit",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871608,
+    "width" : 120,
+    "cachedContents" : {
+      "non_null" : "244085",
+      "largest" : "1427.0",
+      "null" : "154708",
+      "top" : [ {
+        "item" : "2.4",
+        "count" : "1055"
+      }, {
+        "item" : "2.6",
+        "count" : "976"
+      }, {
+        "item" : "2.3",
+        "count" : "970"
+      }, {
+        "item" : "2.5",
+        "count" : "963"
+      }, {
+        "item" : "2.7",
+        "count" : "954"
+      }, {
+        "item" : "2.2",
+        "count" : "949"
+      }, {
+        "item" : "2.8",
+        "count" : "943"
+      }, {
+        "item" : "3.0",
+        "count" : "929"
+      }, {
+        "item" : "2.9",
+        "count" : "913"
+      }, {
+        "item" : "1.6",
+        "count" : "887"
+      }, {
+        "item" : "3.2",
+        "count" : "877"
+      }, {
+        "item" : "1.7",
+        "count" : "874"
+      }, {
+        "item" : "1.9",
+        "count" : "858"
+      }, {
+        "item" : "2.0",
+        "count" : "854"
+      }, {
+        "item" : "3.1",
+        "count" : "830"
+      }, {
+        "item" : "1.8",
+        "count" : "829"
+      }, {
+        "item" : "1.5",
+        "count" : "813"
+      }, {
+        "item" : "2.1",
+        "count" : "792"
+      }, {
+        "item" : "1.4",
+        "count" : "769"
+      }, {
+        "item" : "3.5",
+        "count" : "759"
+      } ],
+      "smallest" : "0.0",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764868,
+    "name" : "HighConfidenceLimit",
+    "dataTypeName" : "number",
+    "description" : "High confidence limit",
+    "fieldName" : "highconfidencelimit",
+    "position" : 16,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871596,
+    "width" : 127,
+    "cachedContents" : {
+      "non_null" : "244085",
+      "largest" : "1485.9",
+      "null" : "154708",
+      "top" : [ {
+        "item" : "3.4",
+        "count" : "730"
+      }, {
+        "item" : "3.9",
+        "count" : "695"
+      }, {
+        "item" : "4.5",
+        "count" : "692"
+      }, {
+        "item" : "3.6",
+        "count" : "690"
+      }, {
+        "item" : "4.2",
+        "count" : "683"
+      }, {
+        "item" : "3.0",
+        "count" : "678"
+      }, {
+        "item" : "4.4",
+        "count" : "676"
+      }, {
+        "item" : "3.5",
+        "count" : "674"
+      }, {
+        "item" : "3.8",
+        "count" : "666"
+      }, {
+        "item" : "4.1",
+        "count" : "665"
+      }, {
+        "item" : "4.3",
+        "count" : "654"
+      }, {
+        "item" : "4.6",
+        "count" : "653"
+      }, {
+        "item" : "4.9",
+        "count" : "643"
+      }, {
+        "item" : "4.0",
+        "count" : "642"
+      }, {
+        "item" : "4.7",
+        "count" : "634"
+      }, {
+        "item" : "3.3",
+        "count" : "631"
+      }, {
+        "item" : "3.7",
+        "count" : "630"
+      }, {
+        "item" : "3.2",
+        "count" : "625"
+      }, {
+        "item" : "4.8",
+        "count" : "612"
+      }, {
+        "item" : "3.1",
+        "count" : "605"
+      } ],
+      "smallest" : "0.0",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764884,
+    "name" : "StratificationCategory1",
+    "dataTypeName" : "text",
+    "description" : "The category of the stratification, such as Gender",
+    "fieldName" : "stratificationcategory1",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871612,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "Sex",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Race/Ethnicity",
+        "count" : "243470"
+      }, {
+        "item" : "Sex",
+        "count" : "67448"
+      }, {
+        "item" : "Age",
+        "count" : "42264"
+      }, {
+        "item" : "Overall",
+        "count" : "38391"
+      }, {
+        "item" : "Grade",
+        "count" : "7220"
+      } ],
+      "smallest" : "Age",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764877,
+    "name" : "Stratification1",
+    "dataTypeName" : "text",
+    "description" : "The stratification within the category, such as Male or Female",
+    "fieldName" : "stratification1",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871605,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "White, non-Hispanic",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Overall",
+        "count" : "38391"
+      }, {
+        "item" : "Hispanic",
+        "count" : "36276"
+      }, {
+        "item" : "White, non-Hispanic",
+        "count" : "36276"
+      }, {
+        "item" : "Black, non-Hispanic",
+        "count" : "36276"
+      }, {
+        "item" : "American Indian or Alaska Native, non-Hispanic",
+        "count" : "36256"
+      }, {
+        "item" : "Female",
+        "count" : "33724"
+      }, {
+        "item" : "Male",
+        "count" : "33724"
+      }, {
+        "item" : "Asian, non-Hispanic",
+        "count" : "31065"
+      }, {
+        "item" : "Native Hawaiian or Other Pacific Islander, non-Hispanic",
+        "count" : "31065"
+      }, {
+        "item" : "Multiracial, non-Hispanic",
+        "count" : "31045"
+      }, {
+        "item" : "Age 45-64",
+        "count" : "14359"
+      }, {
+        "item" : "Age >=65",
+        "count" : "13314"
+      }, {
+        "item" : "Age 18-44",
+        "count" : "10395"
+      }, {
+        "item" : "Asian or Pacific Islander, non-Hispanic",
+        "count" : "5211"
+      }, {
+        "item" : "Age 0-44",
+        "count" : "2912"
+      }, {
+        "item" : "Grade 11",
+        "count" : "1805"
+      }, {
+        "item" : "Grade 12",
+        "count" : "1805"
+      }, {
+        "item" : "Grade 9",
+        "count" : "1805"
+      }, {
+        "item" : "Grade 10",
+        "count" : "1805"
+      }, {
+        "item" : "Age 12-17",
+        "count" : "220"
+      } ],
+      "smallest" : "Age 0-44",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764879,
+    "name" : "StratificationCategory2",
+    "dataTypeName" : "text",
+    "description" : "The category of the stratification, such as Gender",
+    "fieldName" : "stratificationcategory2",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871607,
+    "width" : 115,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764896,
+    "name" : "Stratification2",
+    "dataTypeName" : "text",
+    "description" : "The stratification within the category, such as Male or Female",
+    "fieldName" : "stratification2",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871624,
+    "width" : 123,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764863,
+    "name" : "StratificationCategory3",
+    "dataTypeName" : "text",
+    "description" : "The category of the stratification, such as Gender",
+    "fieldName" : "stratificationcategory3",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871591,
+    "width" : 101,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764910,
+    "name" : "Stratification3",
+    "dataTypeName" : "text",
+    "description" : "The stratification within the category, such as Male or Female",
+    "fieldName" : "stratification3",
+    "position" : 22,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871638,
+    "width" : 145,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764881,
+    "name" : "Geolocation",
+    "dataTypeName" : "point",
+    "description" : "Geolocation code for mapping",
+    "fieldName" : "geolocation",
+    "position" : 25,
+    "renderTypeName" : "point",
+    "tableColumnId" : 149871609,
+    "cachedContents" : {
+      "non_null" : "391314",
+      "null" : "7479",
+      "top" : [ {
+        "item" : {
+          "coordinates" : [ -100.3735306, 44.353130053000484 ],
+          "type" : "Point"
+        },
+        "count" : "7451"
+      }, {
+        "item" : {
+          "coordinates" : [ -72.08269067, 42.27687047000046 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -92.56630005, 38.635790776000476 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -77.86070029, 40.79373015200048 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -111.5871306, 39.360700171000474 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -86.63186076, 32.84057112200048 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -72.51764079, 43.62538123900049 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -106.1336109, 38.843840757000464 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -157.8577494, 21.304850435000446 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -72.64984095, 41.56266102000046 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -99.36572062, 41.64104099 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -84.71439027, 44.66131954 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -98.20078123, 38.34774030000045 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -100.118421, 47.47531977900047 ],
+          "type" : "Point"
+        },
+        "count" : "7445"
+      }, {
+        "item" : {
+          "coordinates" : [ -106.240581, 34.52088095200048 ],
+          "type" : "Point"
+        },
+        "count" : "7437"
+      }, {
+        "item" : {
+          "coordinates" : [ -109.4244206, 47.06652897200047 ],
+          "type" : "Point"
+        },
+        "count" : "7437"
+      }, {
+        "item" : {
+          "coordinates" : [ -68.98503134, 45.254228894000505 ],
+          "type" : "Point"
+        },
+        "count" : "7403"
+      }, {
+        "item" : {
+          "coordinates" : [ -75.54397043, 42.82700103200045 ],
+          "type" : "Point"
+        },
+        "count" : "7403"
+      }, {
+        "item" : {
+          "coordinates" : [ -78.45789046, 37.54268067400045 ],
+          "type" : "Point"
+        },
+        "count" : "7403"
+      }, {
+        "item" : {
+          "coordinates" : [ -74.27369129, 40.13057004800049 ],
+          "type" : "Point"
+        },
+        "count" : "7403"
+      } ],
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764894,
+    "name" : "LocationID",
+    "dataTypeName" : "text",
+    "description" : "Location identifier",
+    "fieldName" : "locationid",
+    "position" : 26,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871622,
+    "width" : 118,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "78",
+      "null" : "0",
+      "top" : [ {
+        "item" : "59",
+        "count" : "7479"
+      }, {
+        "item" : "46",
+        "count" : "7451"
+      }, {
+        "item" : "50",
+        "count" : "7445"
+      }, {
+        "item" : "29",
+        "count" : "7445"
+      }, {
+        "item" : "25",
+        "count" : "7445"
+      }, {
+        "item" : "49",
+        "count" : "7445"
+      }, {
+        "item" : "01",
+        "count" : "7445"
+      }, {
+        "item" : "26",
+        "count" : "7445"
+      }, {
+        "item" : "42",
+        "count" : "7445"
+      }, {
+        "item" : "38",
+        "count" : "7445"
+      }, {
+        "item" : "15",
+        "count" : "7445"
+      }, {
+        "item" : "08",
+        "count" : "7445"
+      }, {
+        "item" : "09",
+        "count" : "7445"
+      }, {
+        "item" : "31",
+        "count" : "7445"
+      }, {
+        "item" : "20",
+        "count" : "7445"
+      }, {
+        "item" : "35",
+        "count" : "7437"
+      }, {
+        "item" : "30",
+        "count" : "7437"
+      }, {
+        "item" : "23",
+        "count" : "7403"
+      }, {
+        "item" : "34",
+        "count" : "7403"
+      }, {
+        "item" : "36",
+        "count" : "7403"
+      } ],
+      "smallest" : "01",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 584764870,
+    "name" : "TopicID",
+    "dataTypeName" : "text",
+    "description" : "Topic identifier",
+    "fieldName" : "topicid",
+    "position" : 27,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871598,
+    "width" : 134,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "TOB",
+      "null" : "0",
+      "top" : [ {
+        "item" : "CVD",
+        "count" : "42636"
+      }, {
+        "item" : "COPD",
+        "count" : "36778"
+      }, {
+        "item" : "ALC",
+        "count" : "32913"
+      }, {
+        "item" : "NPAW",
+        "count" : "32712"
+      }, {
+        "item" : "HEA",
+        "count" : "32093"
+      }, {
+        "item" : "NMED",
+        "count" : "27507"
+      }, {
+        "item" : "CAN",
+        "count" : "27432"
+      }, {
+        "item" : "ART",
+        "count" : "25190"
+      }, {
+        "item" : "IMM",
+        "count" : "23925"
+      }, {
+        "item" : "DIA",
+        "count" : "22599"
+      }, {
+        "item" : "MEN",
+        "count" : "21883"
+      }, {
+        "item" : "TOB",
+        "count" : "21153"
+      }, {
+        "item" : "AST",
+        "count" : "13813"
+      }, {
+        "item" : "ORH",
+        "count" : "13508"
+      }, {
+        "item" : "CHC",
+        "count" : "9900"
+      }, {
+        "item" : "SLEP",
+        "count" : "6712"
+      }, {
+        "item" : "DIS",
+        "count" : "6325"
+      }, {
+        "item" : "MAT",
+        "count" : "1298"
+      }, {
+        "item" : "CKD",
+        "count" : "416"
+      } ],
+      "smallest" : "ALC",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764865,
+    "name" : "QuestionID",
+    "dataTypeName" : "text",
+    "description" : "Question identifier",
+    "fieldName" : "questionid",
+    "position" : 28,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871593,
+    "width" : 125,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "TOB07",
+      "null" : "0",
+      "top" : [ {
+        "item" : "CVD08",
+        "count" : "7488"
+      }, {
+        "item" : "CVD09",
+        "count" : "7488"
+      }, {
+        "item" : "CVD07",
+        "count" : "7488"
+      }, {
+        "item" : "ALC09",
+        "count" : "7488"
+      }, {
+        "item" : "AST01",
+        "count" : "7488"
+      }, {
+        "item" : "DIA04",
+        "count" : "7488"
+      }, {
+        "item" : "DIA03",
+        "count" : "7488"
+      }, {
+        "item" : "ALC04",
+        "count" : "7150"
+      }, {
+        "item" : "ALC05",
+        "count" : "7110"
+      }, {
+        "item" : "COPD06",
+        "count" : "7072"
+      }, {
+        "item" : "COPD05",
+        "count" : "7072"
+      }, {
+        "item" : "ART05",
+        "count" : "6325"
+      }, {
+        "item" : "DIA01",
+        "count" : "6325"
+      }, {
+        "item" : "DIS01",
+        "count" : "6325"
+      }, {
+        "item" : "COPD01",
+        "count" : "6325"
+      }, {
+        "item" : "ALC06",
+        "count" : "6325"
+      }, {
+        "item" : "COPD02",
+        "count" : "6325"
+      }, {
+        "item" : "ART01",
+        "count" : "6325"
+      }, {
+        "item" : "AST02",
+        "count" : "6325"
+      }, {
+        "item" : "HEA01",
+        "count" : "6325"
+      } ],
+      "smallest" : "ALC01",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764864,
+    "name" : "ResponseID",
+    "dataTypeName" : "text",
+    "description" : "Identifier for the response",
+    "fieldName" : "responseid",
+    "position" : 29,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871592,
+    "width" : 126,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764876,
+    "name" : "DataValueTypeID",
+    "dataTypeName" : "text",
+    "description" : "Identifier for the data value type",
+    "fieldName" : "datavaluetypeid",
+    "position" : 30,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871604,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "PROP",
+      "null" : "0",
+      "top" : [ {
+        "item" : "CRDPREV",
+        "count" : "165341"
+      }, {
+        "item" : "AGEADJPREV",
+        "count" : "93830"
+      }, {
+        "item" : "NMBR",
+        "count" : "37412"
+      }, {
+        "item" : "CRDRATE",
+        "count" : "36736"
+      }, {
+        "item" : "AGEADJRATE",
+        "count" : "31536"
+      }, {
+        "item" : "CRDMEAN",
+        "count" : "10725"
+      }, {
+        "item" : "AGEADJMEAN",
+        "count" : "8250"
+      }, {
+        "item" : "CRDMEDN",
+        "count" : "7150"
+      }, {
+        "item" : "CRD75TH",
+        "count" : "7110"
+      }, {
+        "item" : "PROP",
+        "count" : "275"
+      }, {
+        "item" : "PERCAPALC",
+        "count" : "220"
+      }, {
+        "item" : "AGESEXRACEADJRATE",
+        "count" : "208"
+      } ],
+      "smallest" : "AGEADJMEAN",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764869,
+    "name" : "StratificationCategoryID1",
+    "dataTypeName" : "text",
+    "description" : "Identifier for stratification category 1",
+    "fieldName" : "stratificationcategoryid1",
+    "position" : 31,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871597,
+    "width" : 168,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "SEX",
+      "null" : "0",
+      "top" : [ {
+        "item" : "RACE",
+        "count" : "243470"
+      }, {
+        "item" : "SEX",
+        "count" : "67448"
+      }, {
+        "item" : "AGE",
+        "count" : "42264"
+      }, {
+        "item" : "OVERALL",
+        "count" : "38391"
+      }, {
+        "item" : "GRADE",
+        "count" : "7220"
+      } ],
+      "smallest" : "AGE",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764902,
+    "name" : "StratificationID1",
+    "dataTypeName" : "text",
+    "description" : "Identifier for stratification 1",
+    "fieldName" : "stratificationid1",
+    "position" : 32,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871630,
+    "width" : 150,
+    "cachedContents" : {
+      "non_null" : "398793",
+      "largest" : "WHT",
+      "null" : "0",
+      "top" : [ {
+        "item" : "OVR",
+        "count" : "38391"
+      }, {
+        "item" : "HIS",
+        "count" : "36276"
+      }, {
+        "item" : "BLK",
+        "count" : "36276"
+      }, {
+        "item" : "WHT",
+        "count" : "36276"
+      }, {
+        "item" : "AIAN",
+        "count" : "36256"
+      }, {
+        "item" : "SEXF",
+        "count" : "33724"
+      }, {
+        "item" : "SEXM",
+        "count" : "33724"
+      }, {
+        "item" : "ASN",
+        "count" : "31065"
+      }, {
+        "item" : "HAPI",
+        "count" : "31065"
+      }, {
+        "item" : "MRC",
+        "count" : "31045"
+      }, {
+        "item" : "AGE4564",
+        "count" : "14359"
+      }, {
+        "item" : "AGE65P",
+        "count" : "13314"
+      }, {
+        "item" : "AGE1844",
+        "count" : "10395"
+      }, {
+        "item" : "API",
+        "count" : "5211"
+      }, {
+        "item" : "AGE0_44",
+        "count" : "2912"
+      }, {
+        "item" : "GRD12",
+        "count" : "1805"
+      }, {
+        "item" : "GRD10",
+        "count" : "1805"
+      }, {
+        "item" : "GRD11",
+        "count" : "1805"
+      }, {
+        "item" : "GRD9",
+        "count" : "1805"
+      }, {
+        "item" : "AGE1_5",
+        "count" : "220"
+      } ],
+      "smallest" : "AGE0_44",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764867,
+    "name" : "StratificationCategoryID2",
+    "dataTypeName" : "text",
+    "description" : "Identifier for stratification category 2",
+    "fieldName" : "stratificationcategoryid2",
+    "position" : 33,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871595,
+    "width" : 130,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764906,
+    "name" : "StratificationID2",
+    "dataTypeName" : "text",
+    "description" : "Identifier for stratification 2",
+    "fieldName" : "stratificationid2",
+    "position" : 34,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871634,
+    "width" : 125,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764890,
+    "name" : "StratificationCategoryID3",
+    "dataTypeName" : "text",
+    "description" : "Identifier for stratification category 3 ",
+    "fieldName" : "stratificationcategoryid3",
+    "position" : 35,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871618,
+    "width" : 107,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764908,
+    "name" : "StratificationID3",
+    "dataTypeName" : "text",
+    "description" : "Identifier for stratification 3",
+    "fieldName" : "stratificationid3",
+    "position" : 36,
+    "renderTypeName" : "text",
+    "tableColumnId" : 149871636,
+    "width" : 99,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "398793",
+      "count" : "398793",
+      "cardinality" : "398793"
+    },
+    "format" : { }
+  }, {
+    "id" : 584764913,
+    "name" : "Counties",
+    "dataTypeName" : "number",
+    "description" : "This column was automatically created in order to record in what polygon from the dataset 'Counties' (skr5-azej) the point in column 'geolocation' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+    "fieldName" : ":@computed_region_skr5_azej",
+    "position" : 37,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871641,
+    "computationStrategy" : {
+      "source_columns" : [ "geolocation" ],
+      "type" : "georegion_match_on_point",
+      "parameters" : {
+        "region" : "_skr5-azej",
+        "primary_key" : "_feature_id"
+      }
+    },
+    "format" : { }
+  }, {
+    "id" : 584764915,
+    "name" : "States",
+    "dataTypeName" : "number",
+    "description" : "This column was automatically created in order to record in what polygon from the dataset 'States' (hjsp-umg2) the point in column 'geolocation' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+    "fieldName" : ":@computed_region_hjsp_umg2",
+    "position" : 38,
+    "renderTypeName" : "number",
+    "tableColumnId" : 149871643,
+    "computationStrategy" : {
+      "source_columns" : [ "geolocation" ],
+      "type" : "georegion_match_on_point",
+      "parameters" : {
+        "region" : "_hjsp-umg2",
+        "primary_key" : "_feature_id"
+      }
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Open Data Commons Open Database License",
+    "termsLink" : "http://opendatacommons.org/licenses/odbl/1.0/"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Common Core" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Homepage" : "https://www.cdc.gov/cdi/overview.html",
+        "Contact Name" : "CDC Info",
+        "Issued" : "12/11/2023",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Contact Name" : "CDC Info",
+        "Program Code" : "009:020",
+        "Restriction Status" : "public",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "fjjr-gap9",
+    "displayName" : "CDC UserSA",
+    "screenName" : "CDC UserSA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "fjjr-gap9",
+    "displayName" : "CDC UserSA",
+    "screenName" : "CDC UserSA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "alcohol", "arthritis", "asthma", "cancer", "copd", "diabetes", "tobacco" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}
