@@ -1,5 +1,6 @@
 """Versioned ingestion, frozen-holdout regression gate and durable background jobs."""
 import hashlib
+import ast
 import json
 import os
 from pathlib import Path
@@ -14,10 +15,70 @@ from sqlalchemy import select, text
 from sklearn.base import clone
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import GroupShuffleSplit
 from .db import ROOT, RUNTIME, Session
 from .models import Source, Document, Model, Prediction, Research, Job, Audit, now
 
 TOPICS = {'diabetes', 'respiratory', 'lifestyle'}
+
+
+def _part3_training_constants(path=None):
+    path = path or ROOT / 'parts/part3/Machine_Learning_Models/train_models.py'
+    tree = ast.parse(Path(path).read_text(encoding='utf-8'))
+    values = {}
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            if isinstance(target, ast.Name) and target.id in {'FROZEN_DOCUMENTS_JSON', 'SEED'}:
+                if target.id in values:
+                    raise ValueError('Duplicate Part III training constant: ' + target.id)
+                values[target.id] = ast.literal_eval(node.value)
+    if set(values) != {'FROZEN_DOCUMENTS_JSON', 'SEED'}:
+        raise ValueError('Missing Part III frozen documents or seed.')
+    return values
+
+
+def load_part3_documents(path=None):
+    """Read the original embedded JSON as a literal; never execute the training script."""
+    documents = json.loads(_part3_training_constants(path)['FROZEN_DOCUMENTS_JSON'])
+    if not isinstance(documents, list) or not documents:
+        raise ValueError('Part III frozen documents must be a nonempty list.')
+    return documents
+
+
+def load_part3_model_bundle():
+    """Read the trusted original model bundle retained with the course submission."""
+    return joblib.load(ROOT / 'parts/part3/Machine_Learning_Models/machine_learning_models.joblib')
+
+
+def part3_holdout_documents():
+    """Reproduce the original grouped split in memory, without another manifest file."""
+    constants = _part3_training_constants()
+    documents = [d for d in json.loads(constants['FROZEN_DOCUMENTS_JSON'])
+                 if d['document_id'].startswith('CDC')]
+    texts = np.array([d['text'] for d in documents])
+    labels = np.array([d['topic_label'] for d in documents])
+    similarities = cosine_similarity(TfidfVectorizer(
+        stop_words='english', ngram_range=(1, 2), min_df=1).fit_transform(texts))
+    parents = list(range(len(documents)))
+    def find(index):
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+    for i in range(len(documents)):
+        for j in range(i):
+            if similarities[i, j] >= .80:
+                parents[find(i)] = find(j)
+    groups = np.array([find(i) for i in range(len(documents))])
+    splitter = GroupShuffleSplit(n_splits=100, test_size=.30, random_state=constants['SEED'])
+    for train, test in splitter.split(texts, labels, groups):
+        if (set(labels[train]) == set(labels) and set(labels[test]) == set(labels)
+                and min(np.sum(labels[train] == label) for label in set(labels)) >= 4):
+            return [documents[i] for i in test]
+    raise ValueError('The original Part III grouped holdout could not be reconstructed.')
 
 
 def digest(value):
@@ -124,11 +185,8 @@ def retrain(s, force=False):
             return {'retrained': False, 'reason': 'Snapshot already evaluated; immutable artifact retained',
                     'model_id': previous.id, 'accepted': previous.active}
     old = checked_model(active)
-    frozen = json.loads((ROOT / 'part4_support/model/documents.json').read_text())
-    import csv
-    with (ROOT / 'part4_support/model/split_manifest.csv').open() as handle:
-        test_ids = {r['document_id'] for r in csv.DictReader(handle) if r['split'] == 'test'}
-    holdout = [d for d in frozen if d['document_id'] in test_ids]
+    holdout = part3_holdout_documents()
+    test_ids = {d['document_id'] for d in holdout}
     # All versions of frozen test source URLs stay outside candidate evaluation training.
     test_urls = {d['url'] for d in holdout}
     source_keys = {r.id: r.source_key for r in s.scalars(select(Source))}
