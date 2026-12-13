@@ -75,4 +75,6 @@ The model predicts **document topics**, not disease or insurance risk. Weak labe
 
 ## GitHub and final submission
 
-This directory is the complete repository content for Parts I–IV. A remote GitHub URL must be placed in the final Word report after publication. If no connected GitHub account was available during preparation, `docs/submission_status.json` explicitly records that outstanding requirement. A local repository or ZIP is not represented as a published GitHub link. Ensure the grader can access the final repository before submitting the Word report ZIP to Brightspace.
+Public software repository: [zhanghr914/insurance-database-final-project](https://github.com/zhanghr914/insurance-database-final-project). The repository includes final Parts I–IV, the Word/PDF report, trained models, source data and verification evidence. An unauthenticated clone matched all 364 initially published files byte for byte; see `evidence/github_publication.json`.
+
+The final Word report contains the real repository URL. The local submission ZIP remains named `zhang_wang_final-project_fa26.zip`. Review the report and submit the ZIP through Brightspace; no Brightspace submission has been made automatically.
