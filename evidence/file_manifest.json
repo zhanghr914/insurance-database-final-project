@@ -16,8 +16,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 10309,
-    "sha256": "0f2723ef09b1465cbf5105648025f9bcf06b20471c09a4547fce03a2feabf9a8"
+    "bytes": 17285,
+    "sha256": "d41d2e33339f6df104d16148d9bedcdd0854a8d0b0a564ab9866620e48d7d40b"
   },
   {
     "path": "app/__init__.py",
@@ -121,48 +121,23 @@
   },
   {
     "path": "demo_snapshot/demo_backup.zip",
-    "bytes": 830515,
-    "sha256": "3cf3c7bb018dfde9edffe1bbc1743ad04f996ad1d436fa6d2fb4acf13ecd989b"
+    "bytes": 837758,
+    "sha256": "0e34bd1684d4314cfeb91675eb0865a667d1a15042ec66d59ff2d96bb1573d80"
   },
   {
     "path": "docs/Insurance_Final_Project_Report.docx",
-    "bytes": 1222276,
-    "sha256": "1d8f7a854d4cdd46c92f67205445212de9c8763960e61617f1cc58ace208060b"
-  },
-  {
-    "path": "docs/data_model.png",
-    "bytes": 354690,
-    "sha256": "3ee0284a6bca133b00f857d2490f15a34c34fe28ecaa748d89f1742b8477e3b6"
-  },
-  {
-    "path": "docs/reference_architecture.png",
-    "bytes": 497128,
-    "sha256": "b545f0cbb72ab7590803475060493c1d029accef66832e1140164a18bd27db30"
-  },
-  {
-    "path": "docs/requirements_checklist.md",
-    "bytes": 3843,
-    "sha256": "598599d6326a0752767410f427ebac88791e6e36c991f5d965d5508b299d30c8"
-  },
-  {
-    "path": "docs/use_cases.md",
-    "bytes": 3992,
-    "sha256": "f61beed886ee8163afc2d89b882052396d30efd9d4c7a6fcfe9167b54479e1e0"
-  },
-  {
-    "path": "docs/workflows.png",
-    "bytes": 263632,
-    "sha256": "877028ef9165c974777f4b6d5ff95096dd921e30fabc0ca826491ac0f95b111f"
+    "bytes": 1221664,
+    "sha256": "805d7d8e8deb6ba0dd476bae54914d61084bfb1539517d35b2a62011416de4c6"
   },
   {
     "path": "evidence/tests.xml",
-    "bytes": 2853,
-    "sha256": "ea7aa8290c2caeecc0d950d193dda2623964fb6da42a0a76782212f633ac78af"
+    "bytes": 3224,
+    "sha256": "609c82e6706b49896c4597d0b3d32c60d7ff87ff987c0d2966d9cddde7f92448"
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 73192,
-    "sha256": "840f10d57259c0e74f2e143e3b169007da21667aba95bc5d99aa918e18b39b63"
+    "bytes": 75562,
+    "sha256": "4e28a1042b64c7313f1281b28ac60b6c31b9a38e6d7d2ea4a9701001094b85fe"
   },
   {
     "path": "migrations/01_part4_schema.sql",
@@ -193,41 +168,6 @@
     "path": "part4_support/model/split_manifest.csv",
     "bytes": 3260,
     "sha256": "4aac28e93b349359dcd8e3c4740e67c4556e7790c32754735c4d5a4598995e1b"
-  },
-  {
-    "path": "part4_support/sql/01_insurance_core.sql",
-    "bytes": 45628,
-    "sha256": "31c7f0bb0714da2bd2e87b8db036f1ed567a9e95bb749fafc52a88e2c4fc7077"
-  },
-  {
-    "path": "part4_support/sql/02_hybrid_extension.sql",
-    "bytes": 8353,
-    "sha256": "64ed8a5bd74b63a217686ede390827d4dc2848aad45cacca6e60dba311f89762"
-  },
-  {
-    "path": "part4_support/sql/03_load_data.sql",
-    "bytes": 87569,
-    "sha256": "e81619e7480a310462cbff5082535f9e494b5ef0e54bc5f086c137d9e4dbb79b"
-  },
-  {
-    "path": "part4_support/sql/07_part3_physical.sql",
-    "bytes": 5207,
-    "sha256": "f2ca91dd344d4e99715fb0e7435ef90386567771033633fc78dbeeb3bbcff760"
-  },
-  {
-    "path": "part4_support/sql/08_frozen_model_inputs.sql",
-    "bytes": 1211026,
-    "sha256": "36d135b6a868f9609a9b40296118b097e80e1aea65cd4556d7a0b8f304783a1d"
-  },
-  {
-    "path": "part4_support/sql/09_cloud_score.sql",
-    "bytes": 962,
-    "sha256": "f8506ddd365524488eae109ca1bb4746cc0c388a7959998dad671d56851fdb32"
-  },
-  {
-    "path": "part4_support/sql/13_insurance_lookup_index.sql",
-    "bytes": 875,
-    "sha256": "2e8339636052b494eceb65483a36a359cc616181775c622e8b66140419cfa330"
   },
   {
     "path": "parts/part1/Insurance-ER-Diagrams.pdf",
@@ -366,13 +306,13 @@
   },
   {
     "path": "scripts/backup_demo.py",
-    "bytes": 2876,
-    "sha256": "d1de96daedbc4211a5f02fcb848138a4b43680efb45cd044a69b677fa8301a76"
+    "bytes": 3090,
+    "sha256": "d33ba2e70876f11b83f387f5ff116088a23eac5e3be6baab1c5d80bcf44db4dc"
   },
   {
     "path": "scripts/bootstrap.py",
-    "bytes": 5337,
-    "sha256": "2775a53ba1ec28cb07c68e2845e88d6afc6eeb62d9cd3ec9abc45689bfe0c152"
+    "bytes": 6545,
+    "sha256": "d61cca08ae1fe41bec38500ad39f97b8685407adcbecb302befa16f76c8983c3"
   },
   {
     "path": "scripts/refresh_sources.py",
@@ -381,8 +321,8 @@
   },
   {
     "path": "scripts/restore_snapshot.py",
-    "bytes": 3110,
-    "sha256": "04a5ec1481c82d6465e5b972130ccb5648d05b964fe499b43ead802907edabcd"
+    "bytes": 3348,
+    "sha256": "78aae82654479880ee3b9c8156829caac6c518c79047ef2d604637a08e61bcf6"
   },
   {
     "path": "scripts/serve.py",
@@ -406,7 +346,7 @@
   },
   {
     "path": "tests/test_workflows.py",
-    "bytes": 14271,
-    "sha256": "7d545dd9dd5f072c5f5901e1a88963a2363d3b77e73e470115dc356c97dee94a"
+    "bytes": 15455,
+    "sha256": "431113c55043d6e806b266dc6804291c4f2672822e45a11977929612673a1d22"
   }
 ]

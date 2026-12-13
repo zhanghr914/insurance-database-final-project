@@ -1513,7 +1513,8 @@
       {
         "path": "lake/raw/244bb171e650d7ad3d9c577ead73dd797567ee80e7b8c4a33e44ea416bcd5b2b.bin",
         "sha256": "244bb171e650d7ad3d9c577ead73dd797567ee80e7b8c4a33e44ea416bcd5b2b",
-        "bytes": 55832
+        "bytes": 55832,
+        "archive_encoding": "base64"
       },
       {
         "path": "lake/raw/268f63a2fa1910dd59ba8de926ed3f9a774f9c00e4d5254aad3a49e2f7747a60.bin",
@@ -1997,8 +1998,8 @@
   },
   "delivery_audit": {
     "local_application_verified": true,
-    "tests_passed": 23,
-    "word_report_visually_reviewed_pages": 12,
+    "tests_passed": 26,
+    "word_report_visually_reviewed_pages": 13,
     "github_published": true,
     "github_url": "https://github.com/zhanghr914/insurance-database-final-project",
     "brightspace_submitted": false,
@@ -2011,11 +2012,11 @@
       "caches"
     ],
     "remaining": null,
-    "layout": "Compact delivery: one backup ZIP; screenshots embedded in Word; only PNG design diagrams; development tools excluded."
+    "layout": "71 project files: 25 original submission files and 46 Part IV related files. Direct reuse of original Part III SQL; diagrams embedded in Word; use cases/checklist merged into README; English filenames/text; no report footnotes."
   },
   "compact_validation": {
-    "fresh_database": "insurance_slim_test",
-    "integration_tests_passed": 23,
+    "fresh_database": "insurance_direct_sql_test",
+    "integration_tests_passed": 26,
     "snapshot_database": "insurance_slim_restore",
     "restored_tables": [
       {
@@ -2075,19 +2076,19 @@
     "scope": "Actual fresh installation, PostgreSQL integration suite and compact-archive recovery. No real insurance or payment.",
     "requirements": {
       "2.1": "Business cases and implemented review-to-policy workflows; Word sections 1–3.",
-      "2.2": "Detailed use cases, workflow and data design; docs/use_cases.md and three PNG diagrams.",
+      "2.2": "Detailed business use cases and requirements checklist in README.md; workflow/data-model figures embedded in the Word report.",
       "2.3": "Original model reuse; source collection/versioning; eligible-data retraining with evaluation gate and rollback.",
-      "2.4": "Flask application, SQLAlchemy ORM, PostgreSQL transactions and five roles.",
+      "2.4": "Flask, SQLAlchemy ORM and five roles; bootstrap reads the seven required sections directly from original Part III SQL.",
       "2.5": "Actual embedded screenshots, two-query research page, measured plans and ORM optimization; Word sections 6, 9 and 10.",
       "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
     },
-    "delivery_project_files": 83,
-    "part4_related_files": 58,
+    "delivery_project_files": 71,
+    "part4_related_files": 46,
     "final_zip_requirement_audit": {
       "source": "Final ZIP extracted into an independent work directory; tests executed from extracted code.",
-      "fresh_database": "insurance_zip_audit_test",
+      "fresh_database": "insurance_direct_zip_test",
       "fresh_bootstrap": "passed",
-      "integration_tests_passed": 23,
+      "integration_tests_passed": 26,
       "backup_members_verified": 58,
       "original_files_preserved": 25,
       "word_embedded_images": 7,
@@ -2099,8 +2100,68 @@
         "2.5",
         "2.6"
       ],
-      "missing_required_content": [],
-      "corrected_document_reference": "docs/use_cases.md: workflows.dot → workflows.png"
+      "missing_required_content": []
+    },
+    "english_delivery": {
+      "visible_text": "English",
+      "file_names": "English",
+      "report_footnotes": 0,
+      "report_superscript_note_markers": 0,
+      "original_submission_files": "Unchanged; visible text and filenames verified as English."
+    }
+  },
+  "direct_part3_reuse": {
+    "source": "parts/part3/Physical_Model/physical_model.sql",
+    "source_sha256": "ae96faca9984e99b1d780c1c2ae84406863c75e281186855e38840eda5b0b0de",
+    "sections_match_previous_runtime_inputs": {
+      "01_insurance_core.sql": true,
+      "02_hybrid_extension.sql": true,
+      "03_load_data.sql": true,
+      "07_part3_physical.sql": true,
+      "08_frozen_model_inputs.sql": true,
+      "09_cloud_score.sql": true,
+      "13_insurance_lookup_index.sql": true
+    },
+    "duplicate_sql_files": 0,
+    "missing_or_duplicate_markers": "fail before SQL execution",
+    "required_sections": [
+      "01_insurance_core.sql",
+      "02_hybrid_extension.sql",
+      "03_load_data.sql",
+      "07_part3_physical.sql",
+      "08_frozen_model_inputs.sql",
+      "09_cloud_score.sql",
+      "13_insurance_lookup_index.sql"
+    ],
+    "restore_recheck": {
+      "database": "insurance_direct_sql_restore",
+      "table_count_checks": 8,
+      "artifact_hash_checks": 57,
+      "model_versions_loaded": 3,
+      "five_role_http_checks": "passed"
+    },
+    "report_pages": 13,
+    "report_footnotes": 0,
+    "report_superscript_notes": 0,
+    "final_zip_test": {
+      "fresh_database": "insurance_direct_zip_test",
+      "bootstrap": "passed",
+      "tests_passed": 26,
+      "execution_source": "Extracted final ZIP; no developer-only SQL inputs."
+    },
+    "raw_archive_storage": {
+      "encoding": "Base64 ASCII only for original source HTML containing multilingual menu text.",
+      "encoded_paths": [
+        "lake/raw/244bb171e650d7ad3d9c577ead73dd797567ee80e7b8c4a33e44ea416bcd5b2b.bin"
+      ],
+      "integrity": "Original bytes are decoded before checking the unchanged source SHA-256 or restoring runtime files.",
+      "restore_verified": {
+        "database": "insurance_english_restore",
+        "table_counts": 8,
+        "original_artifacts": 57,
+        "models_loaded": 3,
+        "result": "passed"
+      }
     }
   }
 }
