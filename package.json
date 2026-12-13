@@ -1,6 +1,0 @@
-{
-  "name": "insurance-final-project-diagrams",
-  "private": true,
-  "scripts": {"diagrams": "node scripts/render_diagrams.mjs"},
-  "devDependencies": {"@viz-js/viz": "3.25.0", "sharp": "^0.34.0"}
-}
