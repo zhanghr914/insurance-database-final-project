@@ -1,0 +1,34 @@
+13 
+ 
+2022 VARIABLE 
+NAME 2022 DESCRIPTION THEME CENSUS or SVI TABLE(S) 2022 TABLE FIELD CALCULATION 2020 TABLE FIELD CALCULATION if changed 
+SPL_THEME2 Sum of series for Household Characteristics theme 2 SVI EPL_AGE65 + EPL_AGE17 + EPL_DISABL + EPL_SNGPNT + EPL_LIMENG  
+RPL_THEME2 Percentile ranking for Household Characteristics theme summary 2 SVI Percent rank SPL_THEME2 with 4 significant digits  
+EPL_MINRTY 
+Percentile percentage minority (Hispanic or 
+Latino (of any race); Black and African 
+American, Not Hispanic or Latino; American 
+Indian and Alaska Native, Not Hispanic or 
+Latino; Asian, Not Hispanic or Latino; Native 
+Hawaiian and Other Pacific Islander, Not 
+Hispanic or Latino; Two or More Races, Not 
+Hispanic or Latino; Other Races, Not 
+Hispanic or Latino) estimate* 
+3 SVI Percent rank EP_MINRTY with 4 significant digits  
+SPL_THEME3 Sum of series for Racial and Ethnic Minority Status theme 3 SVI EPL_MINRTY  
+RPL_THEME3 Percentile ranking for Racial and Ethnic Minority Status theme 3 SVI Percent rank SPL_THEME3 with 4 significant digits  
+EPL_MUNIT Percentile percentage housing in structures with 10 or more units estimate 4 SVI Percent rank EP_MUNIT with 4 significant digits  
+EPL_MOBILE Percentile percentage mobile homes estimate 4 SVI Percent rank EP_MOBILE with 4 significant digits  
+EPL_CROWD Percentile percentage households with more people than rooms estimate 4 SVI Percent rank EP_CROWD with 4 significant digits  
+EPL_NOVEH Percentile percentage households with no vehicle available estimate 4 SVI Percent rank EP_NOVEH with 4 significant digits  
+EPL_GROUPQ Percentile percentage of persons in group quarters estimate 4 SVI Percent rank EP_GROUPQ with 4 significant digits  
+SPL_THEME4 Sum of series for Housing Type/ Transportation theme 4 SVI EPL_MUNIT + EPL_MOBILE + EPL_CROWD + EPL_NOVEH + EPL_GROUPQ  
+RPL_THEME4 Percentile ranking for Housing Type/ Transportation theme 4 SVI Percent rank SPL_THEME4 with 4 significant digits  
+SPL_THEMES Sum of series themes  SVI SPL_THEME1 + SPL_THEME2 + SPL_THEME3 + SPL_THEME4  
+RPL_THEMES Overall percentile ranking  SVI Percent rank SPL_THEMES with 4 significant digits  
+F_POV150 
+Flag - the percentage of persons below 150% 
+poverty is in the 90th percentile (1 = yes, 0 = 
+no) 
+1 SVI EPL_POV150 >= 0.90  
+F_UNEMP Flag - the percentage of civilian unemployed is in the 90th percentile (1 = yes, 0 = no) 1 SVI EPL_UNEMP >= 0.90

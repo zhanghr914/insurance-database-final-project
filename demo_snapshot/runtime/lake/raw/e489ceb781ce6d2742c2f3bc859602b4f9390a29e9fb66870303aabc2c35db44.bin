@@ -1,0 +1,50 @@
+17 
+ 
+2022 VARIABLE 
+NAME 2022 DESCRIPTION THEME CENSUS or SVI TABLE(S) 2022 TABLE FIELD CALCULATION 2020 TABLE FIELD CALCULATION if changed 
+Latino persons estimate MOE, 2018-2022 
+ACS 
+EP_NHPI 
+Adjunct variable - Percentage of Native 
+Hawaiian or Other Pacific Islander, not 
+Hispanic or Latino persons estimate, 2018-
+2022 ACS 
+ DP05 DP05_0083PE DP05_0081PE 
+MP_NHPI 
+Adjunct variable - Percentage of Native 
+Hawaiian or Other Pacific Islander, not 
+Hispanic or Latino persons estimate MOE, 
+2018-2022 ACS 
+ DP05 DP05_0083PM DP05_0081PM 
+EP_TWOMORE 
+Adjunct variable - Percentage of two or 
+more races, not Hispanic or Latino persons 
+estimate, 2018-2022 ACS 
+ 
+DP05 DP05_0085PE DP05_0083PE 
+MP_TWOMORE 
+Adjunct variable - Percentage of two or 
+more races, not Hispanic or Latino persons 
+estimate MOE, 2018-2022 ACS 
+ 
+DP05 DP05_0085PM DP05_0083PM 
+EP_OTHERRACE 
+Adjunct variable - Percentage of some other 
+race, not Hispanic or Latino persons 
+estimate, 2018-2022 ACS 
+ DP05 DP05_0084PE DP05_0082PE 
+MP_OTHERRACE 
+Adjunct variable - Percentage of some other 
+race, not Hispanic or Latino persons 
+estimate MOE, 2018-2022 ACS 
+ DP05 DP05_0084PM DP05_0082PM 
+ 
+* Estimate total population - White, non-Hispanic population is equivalent to summing Estimate; Hispanic or Latino, Total Population + Estimate; Black 
+and African American Not Hispanic or Latino + Estimate; American Indian and Alaska Native Not Hispanic or Latino + Estimate; Asian Not Hispanic or 
+Latino + Estimate; Native Hawaiian and Other Pacific Islander Not Hispanic or Latino + Estimate; Two or More Races Not Hispanic or Latino + Estimate; 
+Other Races Not Hispanic or Latino.  
+We used the Estimate total population – White, non-Hispanic – because this more direct calculation provides a smaller margin for error and a simpler 
+calculation as recommended in the ACS guidance document (U.S. Census Bureau, Understanding and Using American Community Survey Data: What All 
+Data Users Need to Know, U.S. Government Publishing Office, Washington, DC, 2020. p. 61.) 
+https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020.pdf 
+** 2021 is the most recent year available at time of dataset release.

@@ -1,0 +1,44 @@
+7 
+ 
+CDC SVI 2022 Data Dictionary 
+Variable changes between 2020 and 2022 are noted in RED. Variables beginning with “E_” are estimates. Variables beginning with “M_” are margins of error 
+for those estimates. Values of -999 represent “null” or “no data.” 
+The four theme ranking variables, detailed in the Data Dictionary below, are: 
+• Socioeconomic Status - RPL_THEME1  
+• Household Characteristics - RPL_THEME2 
+• Racial & Ethnic Minority Status - RPL_THEME3 
+• Housing Type & Transportation - RPL_THEME4  
+The overall summary ranking variable is RPL_THEMES. 
+ 
+2022 VARIABLE 
+NAME 2022 DESCRIPTION THEME CENSUS or SVI TABLE(S) 2022 TABLE FIELD CALCULATION 2020 TABLE FIELD CALCULATION if changed 
+ST State-level FIPS code  SVI FIPS  
+STATE State name  S0601 NAME  
+ST_ABBR State abbreviation  N/A N/A  
+STCNTY County-level FIPS code  SVI FIPS  
+COUNTY County name  S0601 NAME  
+FIPS Tract-level geographic identification  S0601 GEO_ID  
+LOCATION Text description of tract, county, state  S0601 NAME  
+AREA_SQMI Tract area in square miles  
+Census 
+Cartographic 
+Boundary File - 
+U.S. Tracts 
+2022 500K 
+ALAND * 3.86102e-7  
+E_TOTPOP Population estimate, 2018-2022 ACS  S0601 S0601_C01_001E  
+M_TOTPOP Population estimate MOE, 2018-2022 ACS  S0601 S0601_C01_001M  
+E_HU Housing units estimate, 2018-2022 ACS  DP04 DP04_0001E  
+M_HU Housing units estimate MOE, 2018-2022 ACS  DP04 DP04_0001M  
+E_HH Households estimate, 2018-2022 ACS  DP02 DP02_0001E  
+M_HH Households estimate MOE, 2018-2022 ACS  DP02 DP02_0001M  
+E_POV150 Persons below 150% poverty estimate, 2018-2022 ACS 1 S1701 S1701_C01_040E  
+M_POV150 Persons below 150% poverty estimate MOE, 2018-2022 ACS 1 S1701 S1701_C01_040M  
+E_UNEMP Civilian (age 16+) unemployed estimate, 2018-2022 ACS 1 DP03 DP03_0005E  
+M_UNEMP Civilian (age 16+) unemployed estimate MOE, 2018-2022 ACS 1 DP03 DP03_0005M  
+E_HBURD Housing cost-burdened occupied housing units with annual income less than $75,000 1 S2503 S2503_C01_028E + S2503_C01_032E + S2503_C01_036E + S2503_C01_040E  
+Themes 
+1. Socioeconomic Status 
+2. Household Characteristics 
+3. Racial & Ethnic Minority Status 
+4. Housing Type/Transportation

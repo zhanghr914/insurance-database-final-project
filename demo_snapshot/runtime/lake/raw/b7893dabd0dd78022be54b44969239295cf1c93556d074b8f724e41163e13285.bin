@@ -1,0 +1,60 @@
+14 
+ 
+2022 VARIABLE 
+NAME 2022 DESCRIPTION THEME CENSUS or SVI TABLE(S) 2022 TABLE FIELD CALCULATION 2020 TABLE FIELD CALCULATION if changed 
+F_HBURD 
+Flag - the percentage of housing cost-
+burdened occupied housing units is in the 
+90th percentile (1 = yes, 0 = no) 
+1 SVI EPL_HBURD >= 0.90  
+F_NOHSDP 
+Flag - the percentage of persons with no 
+high school diploma is in the 90th percentile 
+(1 = yes, 0 = no) 
+1 SVI EPL_NOHSDP >= 0.90  
+F_UNINSUR Flag - the percentage of uninsured is in the 90th percentile (1 = yes, 0 = no) 1 SVI EPL_UNINSUR >= 0.90  
+F_THEME1 Sum of flags for Socioeconomic Status theme 1 SVI F_POV150 + F_UNEMP + F_HBURD + F_NOHSDP + F_UNINSUR  
+F_AGE65 
+Flag - the percentage of persons aged 65 and 
+older is in the 90th percentile (1 = yes, 0 = 
+no) 
+2 SVI EPL_AGE65 >= 0.90  
+F_AGE17 
+Flag - the percentage of persons aged 17 and 
+younger is in the 90th percentile (1 = yes, 0 = 
+no) 
+2 SVI EPL_AGE17 >= 0.90  
+F_DISABL 
+Flag - the percentage of persons with a 
+disability is in the 90th percentile (1 = yes, 0 
+= no) 
+2 SVI EPL_DISABL >= 0.90  
+F_SNGPNT 
+Flag - the percentage of single-parent 
+households is in the 90th percentile (1 = yes, 
+0 = no) 
+2 SVI EPL_SNGPNT >= 0.90  
+F_LIMENG 
+Flag - the percentage those with limited 
+English is in the 90th percentile (1 = yes, 0 = 
+no) 
+2 SVI EPL_LIMENG >= 0.90  
+F_THEME2 Sum of flags for Household Characteristics theme 2 SVI F_AGE65 + F_AGE17 + F_DISABL + F_SNGPNT + F_LIMENG  
+F_MINRTY Flag - the percentage of minority is in the 90th percentile (1 = yes, 0 = no) 3 SVI EPL_MINRTY >= 0.90  
+F_THEME3 Sum of flags for Racial and Ethnic Minority Status theme 3 SVI F_MINRTY  
+F_MUNIT 
+Flag - the percentage of households in multi-
+unit housing is in the 90th percentile (1 = 
+yes, 0 = no)  
+4 SVI EPL_MUNIT >= 0.90  
+F_MOBILE Flag - the percentage of mobile homes is in the 90th percentile (1 = yes, 0 = no)  4 SVI EPL_MOBILE >= 0.90  
+F_CROWD 
+Flag - the percentage of crowded 
+households is in the 90th percentile (1 = yes, 
+0 = no)  
+4 SVI EPL_CROWD >= 0.90  
+F_NOVEH 
+Flag - the percentage of households with no 
+vehicles is in the 90th percentile (1 = yes, 0 = 
+no)  
+4 SVI EPL_NOVEH >= 0.90

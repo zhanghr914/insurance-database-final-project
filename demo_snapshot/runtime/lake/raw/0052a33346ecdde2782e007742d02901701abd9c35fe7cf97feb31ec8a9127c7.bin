@@ -1,0 +1,60 @@
+15 
+ 
+2022 VARIABLE 
+NAME 2022 DESCRIPTION THEME CENSUS or SVI TABLE(S) 2022 TABLE FIELD CALCULATION 2020 TABLE FIELD CALCULATION if changed 
+F_GROUPQ 
+Flag - the percentage of persons in group 
+quarters is in the 90th percentile (1 = yes, 0 
+= no) 
+4 SVI EPL_GROUPQ >= 0.90  
+F_THEME4 Sum of flags for Housing Type/ Transportation theme 4 SVI F_MUNIT + F_MOBILE + F_CROWD + F_NOVEH + F_GROUPQ  
+F_TOTAL Sum of flags for the four themes  SVI F_THEME1 + F_THEME2 + F_THEME3 + F_THEME4  
+E_DAYPOP Adjunct variable - Estimated daytime population, LandScan 2021**  N/A   
+E_NOINT 
+Adjunct variable - Households without an 
+internet subscription estimate, 2018-2022 
+ACS 
+ S2801 S2801_C01_019E  S2802_C01_001E - S2802_C02_001E 
+M_NOINT 
+Adjunct variable - Households without an 
+internet subscription estimate MOE, 2018-
+2022 ACS 
+ S2801 S2801_C01_019M SQRT (S2802_C01_001M ^2 - S2802_C02_001M ^2) 
+E_AFAM 
+Adjunct variable - Black/African American, 
+not Hispanic or Latino persons estimate, 
+2018-2022 ACS 
+ DP05 DP05_0080E DP05_0078E 
+M_AFAM 
+Adjunct variable - Black/African American, 
+not Hispanic or Latino persons estimate 
+MOE, 2018-2022 ACS 
+ DP05 DP05_0080M DP05_0078M 
+E_HISP Adjunct variable – Hispanic or Latino persons estimate, 2018-2022 ACS  DP05 DP05_0073E DP05_0071E 
+M_HISP Adjunct variable – Hispanic or Latino persons estimate MOE, 2018-2022 ACS  DP05 DP05_0073M DP05_0071M 
+E_ASIAN Adjunct variable – Asian, not Hispanic or Latino persons estimate, 2018-2022 ACS  DP05 DP05_0082E DP05_0080E 
+M_ASIAN 
+Adjunct variable – Asian, not Hispanic or 
+Latino persons estimate MOE, 2018-2022 
+ACS 
+ DP05 DP05_0082M DP05_0080M 
+E_AIAN 
+Adjunct variable - American Indian or Alaska 
+Native, not Hispanic or Latino persons 
+estimate, 2018-2022 ACS 
+ DP05 DP05_0081E DP05_0079E 
+M_AIAN 
+Adjunct variable - American Indian or Alaska 
+Native, not Hispanic or Latino persons 
+estimate MOE, 2018-2022 ACS 
+ DP05 DP05_0081M DP05_0079M 
+E_NHPI 
+Adjunct variable - Native Hawaiian or Other 
+Pacific Islander, not Hispanic or Latino 
+persons estimate, 2018-2022 ACS 
+ DP05 DP05_0083E DP05_0081E 
+M_NHPI 
+Adjunct variable - Native Hawaiian or Other 
+Pacific Islander, not Hispanic or Latino 
+persons estimate MOE, 2018-2022 ACS 
+ DP05 DP05_0083M DP05_0081M

@@ -1,0 +1,36 @@
+2 
+ 
+ 
+Important Notes on SVI Databases 
+▪ All datasets are available for download in a CSV or Geodatabase format from 
+https://www.atsdr.cdc.gov/placeandhealth/svi/data_documentation_download.html. SVI 2014, 2016, 2018, 2020, and 2022 are also available via 
+ArcGIS Online. Search for “Social Vulnerability Index.”  
+▪ Any changes to American Community Survey (ACS) field names between SVI 2020 and 2022 are noted in the Data Dictionary below. 
+▪ When mapping or analyzing SVI data across multiple states or nationwide, use the U.S. database (i.e., select, “United States” in Geography menu), in 
+which all tracts are ranked against one another. When mapping or analyzing SVI data within a single state, use the state-specific database, in which 
+tracts are ranked only against other tracts in the specified state. 
+▪ Starting with SVI 2014, we’ve added a stand-alone, state-specific Commonwealth of Puerto Rico database. Puerto Rico is not included in the U.S.-
+wide ranking. 
+▪ Starting with SVI 2014, we’ve added a database of Tribal Census Tracts (https://www.census.gov/newsroom/blogs/random-
+samplings/2012/07/decoding-state-county-census-tracts-versus-tribal-census-tracts.html). Tribal tracts are defined independently of, and in addition 
+to, standard county-based tracts. The tribal tract database contains only estimates, percentages, and their respective margins of error (MOEs), along 
+with the adjunct variables described in the data dictionary below. Because of geographic separation and cultural diversity, tribal tracts are not 
+ranked against each other nor against standard census tracts. 
+▪ Tracts with an estimated population of zero were not included in the ranking process (N = 857 for the U.S., N = 798 excluding Puerto Rico).  
+o Of these, 520 tracts (including those of Puerto Rico) were re-added to the SVI databases after the ranking procedure. 337 tracts did not have 
+matching geometry in the 2022 cartographic boundary file and were excluded.  
+▪ A value of -999 in any field either means the value was unavailable from the original census data or we could not calculate a derived value because 
+of unavailable Census data.  
+o Any cells with a value of -999 were not used for further calculations. For example, total flags do not include fields with a -999 value. 
+▪ Whenever available, we use Census-calculated MOEs.  
+o If Census MOEs are unavailable, for instance when aggregating variables within a table, we use approximation formulas provided by the 
+Census. U.S. Census Bureau, Understanding and Using American Community Survey Data: What All Data Users Need to Know, U.S. 
+Government Publishing Office, Washington, DC, 2020. pp. 59-67. 
+https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020.pdf 
+o If more precise MOEs are required, see Census methods and data regarding Variance Replicate Tables here: 
+https://www.census.gov/programs-surveys/acs/data/variance-tables.html.  
+▪ We use the variable “FIPS” as our geographic identification. Please note that a state FIPS code is two digits, a county FIPS code is three digits, and a 
+census tract is 6 digits long. To identify a unique county, you must include the state FIPS along with the county FIPS (ex. 13089 is the state (13) + the 
+county (089)). To identify a unique census tract, you must include the state and county FIPS along with the census tract (ex. 13089022404 is the state 
+(13) + the county (089) + the census tract (022404)). 
+▪ Questions? Please visit the SVI website at http://svi.cdc.gov or email the SVI Coordinator at svi_coordinator@cdc.gov for additional information.

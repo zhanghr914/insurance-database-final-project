@@ -1,0 +1,28 @@
+12 
+ 
+2022 VARIABLE 
+NAME 2022 DESCRIPTION THEME CENSUS or SVI TABLE(S) 2022 TABLE FIELD CALCULATION 2020 TABLE FIELD CALCULATION if changed 
+EP_MOBILE Percentage of mobile homes estimate 4 DP04 DP04_0014PE  
+MP_MOBILE Percentage of mobile homes estimate MOE 4 DP04 DP04_0014PM  
+EP_CROWD Percentage of occupied housing units with more people than rooms estimate 4 DP04 DP04_0078PE + DP04_0079PE  (E_CROWD / DP04_0002E) * 100 
+MP_CROWD Percentage of occupied housing units with more people than rooms estimate MOE 4 SVI and DP04 ((SQRT (M_CROWD^2 - ((EP_CROWD / 100)^2 * DP04_0002M ^2))) / DP04_0002E) * 100  
+EP_NOVEH Percentage of households with no vehicle available estimate 4 DP04 DP04_0058PE  
+MP_NOVEH Percentage of households with no vehicle available estimate MOE 4 DP04 DP04_0058PM  
+EP_GROUPQ Percentage of persons in group quarters estimate, 2018-2022 ACS 4 SVI (E_GROUPQ / E_TOTPOP) * 100  
+MP_GROUPQ Percentage of persons in group quarters estimate MOE, 2018-2022 ACS 4 SVI ((SQRT (M_GROUPQ^2 - ((EP_GROUPQ / 100)^2 * M_TOTPOP^2))) / E_TOTPOP) * 100  
+EPL_POV150 Percentile percentage of persons below 150% poverty estimate 1 SVI Percent rank EP_POV150 with 4 significant digits  
+EPL_UNEMP Percentile percentage of civilian (age 16+) unemployed estimate 1 SVI Percent rank EP_UNEMP with 4 significant digits  
+EPL_HBURD Percentile percentage of housing cost-burdened occupied housing units estimate 1 SVI Percent rank EP_HBURD with 4 significant digits  
+EPL_NOHSDP Percentile percentage of persons with no high school diploma (age 25+) estimate 1 SVI Percent rank EP_NOHSDP with 4 significant digits  
+EPL_UNINSUR Percentile percentage of uninsured estimate 1 SVI Percent rank EP_UNINSUR with 4 significant digits  
+SPL_THEME1 Sum of series for Socioeconomic Status theme 1 SVI EPL_POV150 + EPL_UNEMP + EPL_HBURD + EPL_NOHSDP + EPL_UNINSUR  
+RPL_THEME1 Percentile ranking for Socioeconomic Status theme summary 1 SVI Percent rank SPL_THEME1 with 4 significant digits  
+EPL_AGE65 Percentile percentage of persons aged 65 and older estimate 2 SVI Percent rank EP_AGE65 with 4 significant digits  
+EPL_AGE17 Percentile percentage of persons aged 17 and younger estimate 2 SVI Percent rank EP_AGE17 with 4 significant digits  
+EPL_DISABL 
+Percentile percentage of civilian 
+noninstitutionalized population with a 
+disability estimate 
+2 SVI Percent rank EP_DISABL with 4 significant digits  
+EPL_SNGPNT Percentile percentage of single-parent households with children under 18 estimate 2 SVI Percent rank EP_SNGPNT with 4 significant digits  
+EPL_LIMENG Percentile percentage of persons (age 5+) who speak English "less than well" estimate 2 SVI Percent rank EP_LIMENG with 4 significant digits
