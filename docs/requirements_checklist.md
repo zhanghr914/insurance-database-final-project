@@ -13,7 +13,7 @@
 | 2.6 Final reference architecture across business/application/DIKW/infrastructure | Complete | Four-domain diagram, foundational principles, planning/delivery/operating methods, governance responsibilities and mechanisms. |
 | 2.6 Quality, leakage/loss prevention, lifecycle and bias/accountability | Implemented/documented to course scope | RLS and service role, role/owner checks, hash provenance, immutable audit/model/offer history, human approval, model scope limits and verified backup/restore. |
 | Deliverable: Microsoft Word report | Complete | docs/Insurance_Final_Project_Report.docx; rendered and visually reviewed. |
-| Deliverable: final Parts I–IV software via GitHub link in report | External step outstanding | Complete local Git repository prepared. User reported no account connection/target repository. Publication instructions included; no fabricated URL. |
+| Deliverable: final Parts I–IV software via GitHub link in report | Published and verified | Public repository https://github.com/zhanghr914/insurance-database-final-project ; all 364 initially published files matched an unauthenticated clone byte for byte. Actual URL is included in the final Word report. |
 | Deliverable: correctly named ZIP | Prepared locally | zhang_wang_final-project_fa26.zip, containing Word report and full source/evidence. |
 | Brightspace upload | Not performed | No course submission was made on the user’s behalf. |
 
