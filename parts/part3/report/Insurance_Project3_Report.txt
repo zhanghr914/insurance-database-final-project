@@ -1,0 +1,307 @@
+Insurance Data Architecture and Document Analytics
+
+Database Systems Project Part III
+CSCI-GA.2433-001
+Hengrui Zhang and Boyu Wang
+December 2, 2026
+
+
+
+1  IMPLEMENTED RESULT AND SCOPE
+
+
+
+We extend the Part II insurance architecture with a deployed physical design and a reproducible public-health document analytics workflow. PostgreSQL 17.12 runs both in a local Docker test environment and in the existing Supabase project. The submission adds seven protected tables, two SQL inference views and one materialized summary, while retaining the 51 insurance tables, 12 lake tables and 180 public aggregate observations.
+
+The machine learning task is editorial topic routing for product researchers. A TF-IDF logistic regression model is trained on CDC article text; K-means also analyzes the actual SVI methodology PDF retained from Part II. Neither model predicts individual disease, insurance losses or premiums. This is a deliberate response to the data available: the Part II statistics cover only 12 state/year combinations, three curated counties, and no linked claims outcomes.
+
+The Part III specification requires physical design and deployment, quote-to-policy workflow documentation, trained learning algorithms, a growing lake, a refined reference architecture and cloud analytics. Our workflow is documented rather than implemented as a live application, as permitted by section 2.2.
+
+Measured result | Evidence
+
+53 SQL predictions agree with Python | Maximum probability difference: 5.55e-16
+
+Held-out routing: 11/11 correct | Small weakly labeled test set; respiratory support = 1
+
+200,000 synthetic rows benchmarked | Index and summary tests preserve exact results
+
+Cloud work actually executed | Supabase SQL inference, persistence and aggregation
+
+The cloud implementation uses an AWS-hosted managed PostgreSQL platform through Supabase. No Azure workspace, AWS-native ML service or streaming system was provisioned. Training and text vectorization ran locally; cloud inference consumes frozen feature vectors. This distinction is preserved throughout the report.
+
+
+
+2  BUSINESS USE CASES AND VALUE
+
+
+
+Horizon / use case | Value and decision | How success is evaluated
+
+Short: document routing | Organize health literature for product researchers; keep source traceability. | Grouped macro F1, accuracy, reviewer workload and source retrieval.
+
+Medium: product research | Compare document themes with existing products and appropriately scoped public statistics. | Analyst relevance judgments, coverage, refreshed source versions; not modeled revenue.
+
+Long: claims/service planning | With authorized linked exposure/outcome data, investigate aggregate demand models. | Time-based validation, baseline error, drift and actuarial review. Not implemented.
+
+We prioritize ideas using five dimensions: a named business decision, available and compatible data, ability to measure an outcome, implementation effort, and governance risk. Document routing is feasible now and has a reviewable output. Disease forecasting and rate revision lack adequate outcomes, representative samples and actuarial validation, so they remain future work rather than invented findings.
+
+The workflow-based application has three use cases: request an itemized quote; accept a valid quote version and submit an application; and complete underwriting and issue a policy when issue conditions are met. Actors are the customer or employer representative, workflow service, underwriter and payment provider. workflow/use_cases.txt specifies preconditions, normal flows, alternatives, postconditions and transaction requirements.
+
+Quote and policy are separate business objects. Proposed Quote, QuoteVersion, QuoteCoverage and Application entities are provided in workflow/quote_policy.dbml. A quote records a product, cover breakdown, currency, ratebook version and expiry. Changes create a new version. An application retains the exact accepted version; a declined, abandoned or expired quote does not create an active contract.
+
+Issuance would be one future application transaction: create the Contract, owner/payer roles, benefits, insured-party roles, premium components and status event, and bind the unique Application to that contract. An idempotency key prevents duplicate issuance on retry. Employer eligibility uses effective-dated AccountMember records. A trust payer is distinct from a human owner or insured. Payment references are retained without adding card or banking details.
+
+A walkthrough checks an employee adding spouse cover: a revised rider creates version 2; expired version 1 requires a requote; accepted version 2 becomes pending; missing underwriting data returns to collection; approval and the required payment condition allow issue; a retry returns the same contract. This walkthrough validates the documented design, not a running application.
+
+
+
+3  QUOTE-TO-POLICY ACTIVITY FLOW
+
+
+
+Figure 1. Activity flow with actor swimlanes. Exception outcomes return to the appropriate earlier step. [workflow/quote_to_policy.png]
+
+The future service must validate rider-plan compatibility, benefit-party period containment and active role rules transactionally. Some cross-row rules inherited from Part I remain application requirements. Public-document topic suggestions have no path to automatic personal underwriting or pricing decisions.
+
+
+
+4  PHYSICAL DATABASE DESIGN
+
+
+
+PostgreSQL remains the Part II target. Seven p3 tables store public text/provenance, model versions, parameters, sparse features, predictions and a link to ProductPlan. Composite keys preserve model/document/term and model/class grains; foreign keys and domain checks protect integrity. A new Contract account/status/date covering index supports policy browsing; a partial prediction index supports review queues. Full models, columns and constraints accompany the SQL.
+
+Figure 2. Selected relationships and derived flows; complete constraints are supplied separately. [physical/physical_extension.png]
+
+Choice | Reason and cost
+
+GIN text index on document body | Supports English lexeme search; adds build/storage/update work. No measured search speedup claimed at 53 texts.
+
+Composite feature index with INCLUDE | Supports model/term lookup while carrying document/value columns; benchmark plans and write costs should be revisited as volume grows.
+
+Inherited Contract lookup | Composite account/status/issue-date index supports ordered policy browsing. Existing FK indexes remain; the one-row fixture establishes no speedup.
+
+Materialized topic summary | Avoids repeated dashboard aggregation; must refresh after scoring. It is a snapshot, not automatically current.
+
+
+
+5  OPTIMIZATION EVIDENCE AND TRADEOFFS
+
+
+
+A controlled local PostgreSQL 17.12 experiment uses 200,000 deterministic synthetic policy rows in the isolated p3bench schema. These records are not customer data and are never used to train the document models. Each query was measured with seven repeated EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) plans. Times are warm, environment-specific database execution times, not network latency or production service guarantees.
+
+Figure 3. Controlled local timings; logarithmic axes. Synthetic load remained local. [physical/performance_comparison.png]
+
+Workload | Baseline median | Optimized median | Change
+
+Active policies by account | 5.317 ms | 0.011 ms | Partial covering index
+
+Product/year aggregate | 33.612 ms | 0.030 ms | Read stored summary
+
+The selective index is (account_id, issued_at DESC, policy_id DESC) INCLUDE(premium) WHERE status='active'. Baseline and optimized ordered results agree exactly. The aggregation produces 500 product/year groups; stored and recomputed results also agree. Refresh took 27.20 ms in this run. The index uses 7,962,624 bytes and the summary including indexes uses 81,920 bytes. Source plans and all timings are retained in evidence/benchmark.json.
+
+The deployed p3.topic_dashboard refreshes after scoring; the synthetic summary remains local. Materialization adds storage, refresh work and possible staleness. Partitioning is unjustified for 53 texts and 180 observations. CLUSTER adds rewrite, locking and maintenance costs without a demonstrated need.
+
+
+
+6  DATA LAKE EXTENSION AND PROVENANCE
+
+
+
+The frozen Part II lake is retained under inherited/lake. New collection adds 37 CDC HTML articles: 14 diabetes-family pages, nine asthma/COPD-family pages and 14 physical-activity/tobacco-family pages. A bounded link traversal starts from recorded seeds, stays within the selected CDC URL families, removes exact text duplicates and stops at the per-family cap. The 37 pages are a convenience corpus, not a representative sample of health or insurance documents. Two attempted seed URLs returned 404 and are retained in acquisition_failures.json.
+
+Original response bytes, source URL, retrieval time, content hash, extraction hash and article title are recorded in corpus_manifest.json. Extraction uses article/main content, removes navigation, scripts and auxiliary rails, and retains substantive headings, paragraphs and list items. The classifier receives extracted body text, not URL, filename, title metadata or the weak label column. Frozen inputs reproduce this submission; a later web collection can differ.
+
+The original 17-page SVI methodology PDF from Part II is genuinely unstructured material. Sixteen pages contain at least 60 extracted words; the short third page is excluded by the fixed length rule. Each retained page has a page identifier and all belong to source group SVI2022. These are 16 text units from ONE document, not 16 independent reports. They are used in exploratory clustering and out-of-domain scoring, never in supervised train/test evaluation.
+
+Area | New or retained contents
+
+lake/raw/web | 37 original HTML responses
+
+lake/curated | Extracted article text and combined document records
+
+lake/metadata | URL/hash manifest, extraction lineage and collection failures
+
+ml | Frozen split, trained pipelines, portable parameters, features and results
+
+inherited/lake | Part II original statistics, methodology PDF, text derivative and catalogs
+
+The one synthetic claim note from Part II is retained as an integration example and is excluded from training. It contains no genuine diagnosis or outcome label. New raw HTML and model binaries are packaged locally; original binary uploads to Supabase Storage are not claimed for Part III. Cloud p3.document contains the extracted text and source hash; raw_locator is a package-relative path, not a signed cloud URL.
+
+
+
+7  MACHINE LEARNING METHOD AND EVALUATION DESIGN
+
+
+
+Supervised task: route an article to diabetes, respiratory or lifestyle research. The labels are weak editorial labels inferred from publisher URL families, not expert annotations, patient diagnoses or disease-risk outcomes. One article is one evaluation sample. An unlabeled TF-IDF cosine screen groups near-duplicate articles at similarity 0.80 so close copies cannot cross the train/test boundary. The screen finds one connected pair. GroupShuffleSplit with seed 2433 freezes 26 training and 11 test articles; the group overlap is zero.
+
+All predictive vocabulary and inverse-document-frequency fitting occurs inside the training pipeline. Three-fold StratifiedGroupKFold on the training subset compares a majority baseline, Multinomial Naive Bayes (alpha = 1) and logistic regression (C = 1, maximum 2,000 iterations). Each fold learns its own vectorizer. The held-out set is used for final evaluation, not hyperparameter or threshold selection.
+
+Features use English stop words, unigrams/bigrams, sublinear term frequency, maximum document frequency 0.95 and L2 normalization. Text becomes a sparse numerical matrix; the raw JSON/CSV files are not relabeled as unstructured data.
+
+Candidate | Training CV mean macro F1 | Role
+
+Majority | 0.172 | Trivial baseline
+
+Naive Bayes | 0.962 | Predictive comparison
+
+Logistic regression | 0.917 | Preselected portable deployment model
+
+Naive Bayes scores higher in training cross-validation. Logistic regression was preselected for interpretable learned weights and direct SQL deployment, not because it wins every metric. We retain this tradeoff rather than describing it as the best-performing algorithm. No architecture or hyperparameter search is performed on the test set.
+
+After frozen evaluation, a separate deployment pipeline is refitted on all 37 CDC articles. Its 8,504 vocabulary terms, three intercepts and 25,512 coefficients are exported. evaluation_pipeline.joblib preserves the training-only fit; deployment_pipeline.joblib is the later refit. Reported holdout metrics belong to the former, not to fitting the final model on its own training data. Load pickle/joblib files only from a trusted copy of this package.
+
+
+
+8  SUPERVISED RESULTS AND REVIEW WORKLOAD
+
+
+
+Figure 4. Held-out support: five diabetes, five lifestyle and one respiratory article. [ml/confusion_matrix.png]
+
+The evaluation model classifies all 11 held-out articles correctly: accuracy 1.000, macro F1 1.000. The majority baseline accuracy is 0.455 and macro F1 is 0.208. With no observed test errors, an empirical bootstrap is degenerate. A document-level Wilson 95% accuracy interval is approximately 0.741-1.000 under independent, representative-sample assumptions, which this convenience corpus only imperfectly satisfies.
+
+These results demonstrate a narrow editorial routing task. Similar publisher style, prominent topic vocabulary and weak labels make the task easier than heterogeneous insurance correspondence. Respiratory test support of one cannot establish reliable class performance. External publishers, expert labels and a larger prospectively frozen test set are needed before wider use. No clinical accuracy, financial benefit or saved staff time has been measured.
+
+For deployment, a model probability below 0.65 sends a suggestion to review; every SVI page is also forced to review because methodology is outside the three trained classes. The threshold is fixed as a workflow setting and is not calibrated on the test set. Of 37 CDC articles, 31 require review and six exceed the threshold. All 16 methodology pages require review. A softmax argmax on those pages is not a valid methodology label and must not be treated as a health-topic finding.
+
+Business implication: start with searchable research queues and human review rather than automatic operational decisions. Review counts measure the current proposed workload, not error detection quality. Future evaluation should measure analyst relevance, multi-topic ambiguity and review time with independent annotations.
+
+
+
+9  ANALYSIS OF PART II UNSTRUCTURED MATERIAL
+
+
+
+K-means clusters all 53 text units, including the 16 pages from the actual Part II SVI PDF. This directly analyzes retained unstructured material rather than merely storing it. A separate vectorizer uses minimum document frequency 2. We compare k = 2 through 6 using in-sample cosine silhouette and select six clusters, the best within that bounded candidate range. Silhouette is 0.174, indicating only modest separation; this is exploratory organization, not a validated latent disease structure.
+
+Cluster | Units / SVI pages | Representative terms
+
+0 | 6 / 6 | svi, tracts, variables, data, census
+
+1 | 11 / 0 | activity, physical activity, physical, active, activities
+
+2 | 16 / 0 | diabetes, type diabetes, blood, type, prediabetes
+
+3 | 10 / 10 | estimate, 2022, 2022 acs, 2018 2022, acs
+
+4 | 7 / 0 | asthma, use, inhaler, asthma attack, attack
+
+5 | 3 / 0 | reduces, reduces risk, improves, bone, pressure
+
+Six SVI pages form a geography/ranking-oriented cluster and ten form an ACS/variable-definition cluster. Researchers can distinguish contextual methodology from patient-education articles. A diabetes-oriented cluster also contains COPD text, illustrating imperfect semantic separation. A small physical-activity benefits cluster reflects repeated article structure, not a new medical discovery.
+
+Across five alternative random seeds, adjusted Rand agreement with the reference clustering ranges from 0.609 to 0.725 (mean 0.658). Stability is moderate. These pages share one source document; no page-level independence or out-of-sample clustering accuracy is claimed.
+
+Figure 5. Counts are text units, not independent people or disease cases. [ml/cluster_sizes.png]
+
+
+
+10  CLOUD INFERENCE AND ENTERPRISE INTEGRATION
+
+
+
+Supabase project mdlnqiovxlfsttugiaxz stores the public text, sparse features, weights and outputs in p3. All seven new tables have RLS, with no anonymous/authenticated schema grants. The SQL Editor executed imports, inference, prediction storage, product linkage and summary refresh. Supabase documents AWS hosting; no specific project region is inferred.
+
+For each class c, SQL computes z(c) = intercept(c) + sum(TF-IDF(j) x weight(c,j)). It subtracts the maximum class logit before exponentiating and divides by the sum of exponentials. Thus cloud inference is numerically stable softmax over the actual learned weights. Python performs extraction and TF-IDF preprocessing; a new text must first use the saved vectorizer. This is batch model inference, not training in the cloud or an HTTP prediction API.
+
+Cloud check | Observed result
+
+PostgreSQL version | 17.12
+
+Documents / sparse feature rows | 53 / 13,559
+
+Coefficients / predictions | 25,512 / 53
+
+Python/cloud classification and review parity | 53 of 53; max probability error 5.55e-16
+
+Inherited tables / observations | 51 insurance, 12 lake; 180 observations
+
+Source PDF pages requiring review | 16 of 16
+
+Figure 6. CDC articles only; the 16 out-of-domain SVI pages are excluded. [ml/cloud_routing_review.png]
+
+p3.product_research_run links the model to an existing product as research_only. The raw dashboard includes OOD argmax suggestions: filter source_kind and review_required before interpreting counts. Cloud CSV/JSON preserve the observed results. No customer decision or ratebook is changed.
+
+
+
+11  REFERENCE ARCHITECTURE AND GROWTH
+
+
+
+Figure 7. Implemented batch architecture; the quote-to-policy application is a design. [architecture/reference_architecture.png]
+
+Business domain: product researchers review document queues; operations staff use the separate quote-to-policy design. Application domain: bounded collection, deterministic extraction, grouped evaluation, frozen training artifacts and cloud batch scoring form the implemented workflow. DIKW domain: original texts are data; source-linked features and standardized outputs are information; analyst-tested interpretations can contribute knowledge; approved business decisions require accountable review.
+
+Infrastructure domain: frozen local lake files and the retained private Part II Storage coexist with managed PostgreSQL. SQL aggregates and exported charts present results. This uses cloud analytical processing on an AWS-hosted managed platform through Supabase; it is not a distributed big-data benchmark, Azure analytics deployment or AWS-native managed ML job. If the course interprets section 3.5 as requiring a hyperscaler-native analytics service, that remains an explicit platform-scope limitation rather than a deployment claim.
+
+Growth design: collect new document versions without overwriting source bytes; record extraction and model versions; schedule bounded batch jobs; replace manual SQL imports with authenticated batch loading; monitor vocabulary coverage, topic drift and review rate; refresh summaries after successful scoring. Benchmark partitioning or distributed compute as volumes grow. Streaming has no demonstrated need for this corpus.
+
+
+
+12  GOVERNANCE, VALIDATION AND REPRODUCTION
+
+
+
+Data governance separates public literature, aggregate health context and synthetic insurance fixtures. Neither a state prevalence nor a document topic establishes a customer diagnosis. Maintain publisher attribution, source versions, hashes and period/geographic definitions. The SVI PDF retains its 2018-2022 ACS interpretation; no county-to-state label duplication or cross-state rank comparison is introduced.
+
+The privileged project operator controls schema changes and imports. RLS is enabled and client schema access is denied; there is no public insurance API. A future application needs reviewed role policies, upload reconciliation, tested recovery, retention decisions and audit logging. Frozen model versions link to parameters and evaluation. The fixed review rule rejects automatic use of out-of-domain methodology pages. Review and calibration remain future evaluation tasks.
+
+Verification includes the 16 inherited Part II integrity checks and 14 Part III/local checks, all passing. The latter include Python/SQL parity, foreign-key rejection, invalid probability and feature rejection, duplicate rejection, idempotent frozen feature loading, RLS/access boundaries, product linkage, and exact index/materialization result equality. Cloud verification separately confirms the actual hosted counts, access state and prediction parity. Local benchmark timings must not be reported as cloud timings.
+
+Step | Reproduce or inspect
+
+1. Inspect frozen results | Open ml/metrics.json, clustering.json, split_manifest.csv and evidence/*.json.
+
+2. Train locally | Install scripts/requirements.txt; run python scripts/train_models.py. Use frozen texts; do not recollect into this snapshot.
+
+3. Fresh database only | Apply inherited SQL 01-03, then physical SQL 07-09 and 13. Use an empty database; Supabase roles/extensions are assumed.
+
+4. Existing cloud project | Already deployed. Do not rerun inherited schema creation. 10_cloud_verification.sql is read-only; 09 reruns scoring.
+
+5. Local verification / benchmark | Use a disposable PostgreSQL 17 database and scripts/verify_database.py. p3bench is synthetic and local.
+
+6. New collection | Run scripts/collect_corpus.py with a new destination argument. Results may change upstream; frozen submission files remain authoritative.
+
+The submission ZIP includes this Word/text report, editable DBML and SVG diagrams, physical SQL, trained and portable model files, frozen source data, reproducible scripts, chart outputs, cloud exports and verification evidence. The workflow application is intentionally not implemented. This package has not been submitted to Brightspace automatically.
+
+
+
+13  REQUIREMENT COVERAGE AND OPERATING NOTES
+
+
+
+Specification | Implemented artifact / evidence
+
+2.1 Physical design, reasoning, deployment | physical/07 and 13 SQL, physical_extension.svg, data_dictionary.csv, evidence/benchmark.json and cloud_verification.json.
+
+2.2 Quote and policy workflow | workflow/use_cases.txt, quote_to_policy.svg and quote_policy.dbml; actor and exception flows; no application implementation claimed.
+
+3.1 Refined use cases and benefit horizons | Section 2 of this report; feasible document routing now, richer product/claims analysis later.
+
+3.2 Select and train learning algorithms | TF-IDF logistic regression, Naive Bayes comparison, majority baseline and K-means. Frozen grouped evaluation, trained artifacts and actual results.
+
+3.3 Continue lake and scalable platform | 37 original CDC HTML files, text derivatives, Part II PDF page analysis, manifests and lifecycle/growth design.
+
+3.4 Refine reference architecture | architecture/reference_architecture.svg; business, application, DIKW, infrastructure and governance.
+
+3.5 Cloud analytical services and results | Actual Supabase/AWS-hosted PostgreSQL batch scoring and aggregation; cloud exports. No hyperscaler-native analytics/streaming service claim.
+
+4 Deliverables | Physical model, ML models, implementation details and report in zhang_wang_p3_su26.zip.
+
+Operating boundaries: keep the frozen model ID immutable. If input data or learned parameters change, use a new model ID and preserve the prior evaluation. Input SQL uses ON CONFLICT DO NOTHING for retrying the same snapshot; it is not a general update or model-replacement mechanism. Prediction refresh is an explicit operation. No private key, password or signed URL is required to inspect this submission.
+
+Primary references are provided as native footnotes at the claims they support. Reproduction evidence refers to actual artifacts in this archive. The public article manifest is the full corpus bibliography, including individual source URLs and acquisition hashes. The model and charts describe the observed course demonstrator, with the limits stated in the relevant sections.
+
+SOURCE NOTES
+1. Hengrui Zhang and Boyu Wang, Insurance Enterprise Hybrid Data Architecture, Database Systems Project Part II, November 18, 2026, sections 2, 6, and 8; supplied team report.
+2. Jean-Claude Franchitti, Database Systems Project Part III: Logical Schema Optimization and Machine Learning Model Creation (New York University, due December 3, 2026), sections 2-4; supplied assignment PDF.
+3. PostgreSQL Global Development Group, PostgreSQL 17 Documentation, "Using EXPLAIN," accessed December 2, 2026, https://www.postgresql.org/docs/17/using-explain.html.
+4. PostgreSQL Global Development Group, PostgreSQL 17 Documentation, "Materialized Views," accessed December 2, 2026, https://www.postgresql.org/docs/17/rules-materializedviews.html.
+5. Centers for Disease Control and Prevention, public Diabetes, Asthma, COPD, Physical Activity, and Tobacco article families, collected December 2, 2026; exact document URLs, hashes and timestamps are recorded in lake/metadata/corpus_manifest.json. Representative source: https://www.cdc.gov/diabetes/about/index.html.
+6. CDC/ATSDR, CDC SVI 2022 Documentation, May 17, 2024, original PDF retained from Part II, https://svi.cdc.gov/map/data/docs/SVI2022Documentation_5.17.2024.pdf.
+7. scikit-learn developers, "Common Pitfalls and Recommended Practices," accessed December 2, 2026, https://scikit-learn.org/stable/common_pitfalls.html.
+8. scikit-learn developers, "Feature Extraction," section on text feature extraction, accessed December 2, 2026, https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction.
+9. Supabase, "Available Regions," accessed December 2, 2026, https://supabase.com/docs/guides/platform/regions; and "Database," https://supabase.com/docs/guides/database/overview.
