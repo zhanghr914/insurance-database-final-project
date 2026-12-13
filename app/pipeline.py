@@ -124,9 +124,9 @@ def retrain(s, force=False):
             return {'retrained': False, 'reason': 'Snapshot already evaluated; immutable artifact retained',
                     'model_id': previous.id, 'accepted': previous.active}
     old = checked_model(active)
-    frozen = json.loads((ROOT / 'parts/part3/lake/curated/documents.json').read_text())
+    frozen = json.loads((ROOT / 'part4_support/model/documents.json').read_text())
     import csv
-    with (ROOT / 'parts/part3/ml/split_manifest.csv').open() as handle:
+    with (ROOT / 'part4_support/model/split_manifest.csv').open() as handle:
         test_ids = {r['document_id'] for r in csv.DictReader(handle) if r['split'] == 'test'}
     holdout = [d for d in frozen if d['document_id'] in test_ids]
     # All versions of frozen test source URLs stay outside candidate evaluation training.
