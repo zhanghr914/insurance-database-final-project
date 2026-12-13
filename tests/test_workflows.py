@@ -259,7 +259,8 @@ def test_reviewed_data_change_trains_and_scores_new_version():
         eval_sources=set(s.scalars(select(Source.source_key).join(Document,Document.source_id==Source.id).where(Document.id.in_(active.metrics['evaluation_training_version_ids']))))
         import json
         from app.db import ROOT
-        frozen=json.loads((ROOT/'part4_support/model/documents.json').read_text())
+        from app.pipeline import load_part3_documents
+        frozen=load_part3_documents()
         holdout_urls={d['url'] for d in frozen if d['document_id'] in active.metrics['holdout_document_ids']}
         assert eval_sources.isdisjoint(holdout_urls)
         assert j.result['scored']>=53
@@ -289,3 +290,32 @@ def test_installer_rejects_invalid_sql_section_markers(tmp_path,problem):
     altered=tmp_path/'altered.sql';altered.write_text(source)
     with pytest.raises(ValueError,match='Missing|Duplicate'):
         load_part3_sql(altered)
+
+
+def test_original_part3_model_documents_and_holdout_are_reused(s):
+    import numpy as np
+    from app.pipeline import load_part3_documents, load_part3_model_bundle, part3_holdout_documents
+    from app.db import ROOT
+    bundle=load_part3_model_bundle()
+    retained=checked_model(s.get(Model,'cdc-topic-lr-v1'))
+    assert retained['tfidf'].vocabulary_==bundle['deployment']['tfidf'].vocabulary_
+    assert np.array_equal(retained['classifier'].coef_,bundle['deployment']['classifier'].coef_)
+    assert s.get(Model,'cdc-topic-lr-v1').metrics==bundle['evaluation_results']
+    assert len(load_part3_documents())==53
+    assert {d['document_id'] for d in part3_holdout_documents()}=={'CDC-009', 'CDC-037', 'CDC-024', 'CDC-027', 'CDC-008', 'CDC-001', 'CDC-015', 'CDC-029', 'CDC-002', 'CDC-030', 'CDC-003'}
+    assert not (ROOT/'part4_support').exists()
+
+
+@pytest.mark.parametrize('problem',['missing','duplicate'])
+def test_training_constants_are_read_without_executing_script(tmp_path,problem):
+    from app.pipeline import load_part3_documents
+    from app.db import ROOT
+    source=(ROOT/'parts/part3/Machine_Learning_Models/train_models.py').read_text()
+    path=tmp_path/'training_source.py'
+    path.write_text(source+'\nraise RuntimeError("Training code must not execute during input loading")\n')
+    assert len(load_part3_documents(path))==53
+    if problem=='missing':source=source.replace('SEED=2433','REMOVED_SEED=2433')
+    else:source+='\nSEED=2433\n'
+    path.write_text(source)
+    with pytest.raises(ValueError,match='Missing|Duplicate'):
+        load_part3_documents(path)
