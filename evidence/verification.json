@@ -1998,7 +1998,7 @@
   },
   "delivery_audit": {
     "local_application_verified": true,
-    "tests_passed": 26,
+    "tests_passed": 29,
     "word_report_visually_reviewed_pages": 13,
     "github_published": true,
     "github_url": "https://github.com/zhanghr914/insurance-database-final-project",
@@ -2012,11 +2012,11 @@
       "caches"
     ],
     "remaining": null,
-    "layout": "71 project files: 25 original submission files and 46 Part IV related files. Direct reuse of original Part III SQL; diagrams embedded in Word; use cases/checklist merged into README; English filenames/text; no report footnotes."
+    "layout": "67 project files: 25 unchanged original submission files and 42 Part IV related files. Original Part III SQL, model bundle and embedded training data are reused directly; no part4_support folder. Diagrams embedded in Word; use cases/checklist in README; English visible text and filenames; no report footnotes."
   },
   "compact_validation": {
-    "fresh_database": "insurance_direct_sql_test",
-    "integration_tests_passed": 26,
+    "fresh_database": "insurance_original_model_test",
+    "integration_tests_passed": 29,
     "snapshot_database": "insurance_slim_restore",
     "restored_tables": [
       {
@@ -2077,18 +2077,18 @@
     "requirements": {
       "2.1": "Business cases and implemented review-to-policy workflows; Word sections 1–3.",
       "2.2": "Detailed business use cases and requirements checklist in README.md; workflow/data-model figures embedded in the Word report.",
-      "2.3": "Original model reuse; source collection/versioning; eligible-data retraining with evaluation gate and rollback.",
+      "2.3": "Original Part III model bundle and embedded frozen texts reused directly; grouped holdout reconstructed in memory; versioned collection, gated retraining and rollback.",
       "2.4": "Flask, SQLAlchemy ORM and five roles; bootstrap reads the seven required sections directly from original Part III SQL.",
       "2.5": "Actual embedded screenshots, two-query research page, measured plans and ORM optimization; Word sections 6, 9 and 10.",
       "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
     },
-    "delivery_project_files": 71,
-    "part4_related_files": 46,
+    "delivery_project_files": 67,
+    "part4_related_files": 42,
     "final_zip_requirement_audit": {
       "source": "Final ZIP extracted into an independent work directory; tests executed from extracted code.",
       "fresh_database": "insurance_direct_zip_test",
       "fresh_bootstrap": "passed",
-      "integration_tests_passed": 26,
+      "integration_tests_passed": 29,
       "backup_members_verified": 58,
       "original_files_preserved": 25,
       "word_embedded_images": 7,
@@ -2162,6 +2162,59 @@
         "models_loaded": 3,
         "result": "passed"
       }
+    }
+  },
+  "direct_part3_model_reuse": {
+    "model_bundle": "parts/part3/Machine_Learning_Models/machine_learning_models.joblib",
+    "training_source": "parts/part3/Machine_Learning_Models/train_models.py",
+    "checks_against_removed_inputs": {
+      "frozen_documents": true,
+      "evaluation_metrics": true,
+      "vocabulary": true,
+      "idf_": true,
+      "coef_": true,
+      "intercept_": true,
+      "classes_": true,
+      "holdout_ids": true
+    },
+    "holdout_document_ids": [
+      "CDC-001",
+      "CDC-002",
+      "CDC-003",
+      "CDC-008",
+      "CDC-009",
+      "CDC-015",
+      "CDC-024",
+      "CDC-027",
+      "CDC-029",
+      "CDC-030",
+      "CDC-037"
+    ],
+    "source_loading": "AST literal reading only; the training script is not executed. Grouped holdout is reconstructed in memory using its original seed and algorithm.",
+    "duplicate_input_files": 0,
+    "runtime_model": "Deployment component is serialized to generated runtime storage during initialization; no extra submission input is created.",
+    "fresh_install": {
+      "database": "insurance_original_model_test",
+      "result": "passed",
+      "integration_tests_passed": 29
+    },
+    "restore_retrain_check": {
+      "database": "insurance_model_reuse_restore",
+      "table_counts": 8,
+      "artifact_hashes": 57,
+      "loaded_models": 3,
+      "five_role_pages": "passed",
+      "forced_retrain_using_original_holdout": "accepted; validation transaction rolled back"
+    },
+    "final_zip_test": {
+      "fresh_database": "insurance_model_zip_test",
+      "integration_tests_passed": 29,
+      "http_login_status": 200,
+      "project_files": 67,
+      "duplicate_model_input_files": 0,
+      "english_visible_content_scan": "passed",
+      "report_no_footnotes": "passed",
+      "report_pages_visually_reviewed": 13
     }
   }
 }

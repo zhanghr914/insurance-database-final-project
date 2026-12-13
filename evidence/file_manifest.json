@@ -16,8 +16,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 17285,
-    "sha256": "d41d2e33339f6df104d16148d9bedcdd0854a8d0b0a564ab9866620e48d7d40b"
+    "bytes": 17506,
+    "sha256": "4642ebc9d2daa67646583d444e1723a267c37b43b770646c561e52e92cd92546"
   },
   {
     "path": "app/__init__.py",
@@ -36,8 +36,8 @@
   },
   {
     "path": "app/pipeline.py",
-    "bytes": 12721,
-    "sha256": "2f95dfb1aab42550816754381fdf977c08b0061cead95a7d5e7d47e9a3b15530"
+    "bytes": 15396,
+    "sha256": "5bbda94f0519aa37dfd49e3e72734ebb9bce1a8170c8c2586fe5c64e2fc6c7b2"
   },
   {
     "path": "app/services.py",
@@ -126,18 +126,18 @@
   },
   {
     "path": "docs/Insurance_Final_Project_Report.docx",
-    "bytes": 1221664,
-    "sha256": "805d7d8e8deb6ba0dd476bae54914d61084bfb1539517d35b2a62011416de4c6"
+    "bytes": 1221649,
+    "sha256": "a8ee7b95271160f04dfc67f2c54fc11d83eb169c98b9c07adf7b8d797f21c426"
   },
   {
     "path": "evidence/tests.xml",
-    "bytes": 3224,
-    "sha256": "609c82e6706b49896c4597d0b3d32c60d7ff87ff987c0d2966d9cddde7f92448"
+    "bytes": 3614,
+    "sha256": "ff4ccf3bf0214a4b2fdc8dcd5c818392a5118737b4b5b43acafe9bc768c11615"
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 75562,
-    "sha256": "4e28a1042b64c7313f1281b28ac60b6c31b9a38e6d7d2ea4a9701001094b85fe"
+    "bytes": 77531,
+    "sha256": "8b27f82099dbe4001433a77806ca0a0f41fb85d31693b2e179add92497a34bf5"
   },
   {
     "path": "migrations/01_part4_schema.sql",
@@ -148,26 +148,6 @@
     "path": "migrations/02_access_and_integrity.sql",
     "bytes": 4227,
     "sha256": "5c8db74de030bbede60f06efb46968a5855305fd0dce815769c9c1b214df6c11"
-  },
-  {
-    "path": "part4_support/model/deployment_pipeline.joblib",
-    "bytes": 427364,
-    "sha256": "26719a79967548b1eb7330f27365f5f82c0763c0bb83b40c5720e65ae5a2ca35"
-  },
-  {
-    "path": "part4_support/model/documents.json",
-    "bytes": 176366,
-    "sha256": "5e308273a9edf1205203a88f0a81538db8d187145d8e2ea35e7d98b88ddb9a08"
-  },
-  {
-    "path": "part4_support/model/metrics.json",
-    "bytes": 3398,
-    "sha256": "61b60199fc4857d2dfcafbede436578d7a44b4ad81a8ca3db8cb21a3167ec0b8"
-  },
-  {
-    "path": "part4_support/model/split_manifest.csv",
-    "bytes": 3260,
-    "sha256": "4aac28e93b349359dcd8e3c4740e67c4556e7790c32754735c4d5a4598995e1b"
   },
   {
     "path": "parts/part1/Insurance-ER-Diagrams.pdf",
@@ -311,8 +291,8 @@
   },
   {
     "path": "scripts/bootstrap.py",
-    "bytes": 6545,
-    "sha256": "d61cca08ae1fe41bec38500ad39f97b8685407adcbecb302befa16f76c8983c3"
+    "bytes": 6541,
+    "sha256": "104febeb4e1309db38430d0fec2b64d299f82cd93087ada29059ec46cfa0290f"
   },
   {
     "path": "scripts/refresh_sources.py",
@@ -346,7 +326,7 @@
   },
   {
     "path": "tests/test_workflows.py",
-    "bytes": 15455,
-    "sha256": "431113c55043d6e806b266dc6804291c4f2672822e45a11977929612673a1d22"
+    "bytes": 17057,
+    "sha256": "5066bab92e3254164e1af29106b8898b22e370ffae6178998e21ef8a6ab24ce5"
   }
 ]
