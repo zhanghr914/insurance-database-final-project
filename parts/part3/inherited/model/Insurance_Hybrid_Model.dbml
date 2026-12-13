@@ -1,0 +1,778 @@
+Project insurance_project2 {
+  database_type: 'PostgreSQL'
+  Note: '51 inherited business tables and 12 hybrid extensions. Authoritative executable constraints are in sql files.'
+}
+Table insurance.company {
+  company_id bigint [pk, not null]
+  company_code varchar(96) [not null]
+  company_name varchar(255) [not null]
+  indexes {
+    (company_code) [unique]
+  }
+}
+Table insurance.address {
+  address_id bigint [pk, not null]
+  address_key varchar(96) [not null]
+  line1 varchar(255) [not null]
+  line2 varchar(255)
+  city varchar(255) [not null]
+  state_code varchar(96) [not null]
+  postal_code varchar(96) [not null]
+  country_code varchar(96) [not null]
+  indexes {
+    (address_key) [unique]
+  }
+}
+Table insurance.party {
+  party_id bigint [pk, not null]
+  party_kind varchar(96) [not null]
+  display_name varchar(255) [not null]
+}
+Table insurance.person {
+  party_id bigint [pk, not null]
+  given_name varchar(255) [not null]
+  family_name varchar(255) [not null]
+  birth_date date
+  preferred_language varchar(96)
+}
+Table insurance.party_address {
+  party_address_id bigint [pk, not null]
+  party_id bigint [not null]
+  address_id bigint [not null]
+  address_use varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (party_id, address_id, address_use, valid_from) [unique]
+  }
+}
+Table insurance.party_alias {
+  party_alias_id bigint [pk, not null]
+  party_id bigint [not null]
+  source_system varchar(96) [not null]
+  source_row_key varchar(96) [not null]
+  original_payload text [not null]
+  indexes {
+    (source_system, source_row_key) [unique]
+  }
+}
+Table insurance.party_relationship {
+  party_relationship_id bigint [pk, not null]
+  from_party_id bigint [not null]
+  to_party_id bigint [not null]
+  relationship_type varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (from_party_id, to_party_id, relationship_type, valid_from) [unique]
+  }
+}
+Table insurance.account {
+  account_id bigint [pk, not null]
+  company_id bigint [not null]
+  location_address_id bigint [not null]
+  account_name varchar(255) [not null]
+  normalized_name varchar(255) [not null]
+  established_on date
+  status varchar(96) [not null]
+  indexes {
+    (company_id, normalized_name, location_address_id) [unique]
+  }
+}
+Table insurance.account_alias {
+  account_alias_id bigint [pk, not null]
+  account_id bigint [not null]
+  source_system varchar(96) [not null]
+  source_row_key varchar(96) [not null]
+  original_payload text [not null]
+  match_decision varchar(96) [not null]
+  imported_at timestamp(0) [not null]
+  indexes {
+    (source_system, source_row_key) [unique]
+  }
+}
+Table insurance.account_relationship {
+  account_relationship_id bigint [pk, not null]
+  member_account_id bigint [not null]
+  master_account_id bigint [not null]
+  relationship_type varchar(96) [not null]
+  program_code varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (member_account_id, master_account_id, relationship_type, program_code, valid_from) [unique]
+  }
+}
+Table insurance.account_member {
+  account_member_id bigint [pk, not null]
+  account_id bigint [not null]
+  member_person_id bigint [not null]
+  member_class varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (account_id, member_person_id, valid_from) [unique]
+  }
+}
+Table insurance.billing_account {
+  billing_account_id bigint [pk, not null]
+  mailing_address_id bigint [not null]
+  responsible_account_id bigint
+  billing_name varchar(255) [not null]
+  billing_reference varchar(96) [not null]
+  indexes {
+    (billing_reference) [unique]
+  }
+}
+Table insurance.line_of_business {
+  line_of_business_id bigint [pk, not null]
+  line_code varchar(96) [not null]
+  name varchar(255) [not null]
+  indexes {
+    (line_code) [unique]
+  }
+}
+Table insurance.billing_route {
+  billing_route_id bigint [pk, not null]
+  account_id bigint [not null]
+  billing_account_id bigint [not null]
+  line_of_business_id bigint [not null]
+  employee_class varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (account_id, line_of_business_id, employee_class, valid_from) [unique]
+  }
+}
+Table insurance.administrator {
+  administrator_id bigint [pk, not null]
+  person_id bigint [not null]
+  business_email varchar(255)
+  indexes {
+    (person_id) [unique]
+  }
+}
+Table insurance.account_admin_assignment {
+  account_admin_assignment_id bigint [pk, not null]
+  account_id bigint [not null]
+  administrator_id bigint [not null]
+  line_of_business_id bigint [not null]
+  admin_role varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (account_id, administrator_id, line_of_business_id, admin_role, valid_from) [unique]
+  }
+}
+Table insurance.associate {
+  associate_id bigint [pk, not null]
+  person_id bigint [not null]
+  associate_code varchar(96) [not null]
+  tenure_date date
+  indexes {
+    (associate_code) [unique]
+    (person_id) [unique]
+  }
+}
+Table insurance.license {
+  license_id bigint [pk, not null]
+  associate_id bigint [not null]
+  line_of_business_id bigint [not null]
+  state_code varchar(96) [not null]
+  license_number varchar(96) [not null]
+  issued_on date [not null]
+  expires_on date
+  indexes {
+    (state_code, license_number, line_of_business_id, issued_on) [unique]
+  }
+}
+Table insurance.writing_number {
+  writing_number_id bigint [pk, not null]
+  associate_id bigint [not null]
+  company_id bigint [not null]
+  number_code varchar(96) [not null]
+  issued_on date [not null]
+  terminated_on date
+  indexes {
+    (company_id, number_code) [unique]
+  }
+}
+Table insurance.writing_authorization {
+  writing_authorization_id bigint [pk, not null]
+  writing_number_id bigint [not null]
+  license_id bigint [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (writing_number_id, license_id, valid_from) [unique]
+  }
+}
+Table insurance.manager_contract {
+  manager_contract_id bigint [pk, not null]
+  writing_number_id bigint [not null]
+  sit_code varchar(96) [not null]
+  jurisdiction_state varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (writing_number_id, sit_code, valid_from) [unique]
+  }
+}
+Table insurance.manager_upline {
+  manager_upline_id bigint [pk, not null]
+  manager_contract_id bigint [not null]
+  upline_associate_id bigint [not null]
+  level_code varchar(96) [not null]
+  indexes {
+    (manager_contract_id, level_code) [unique]
+  }
+}
+Table insurance.account_service {
+  account_service_id bigint [pk, not null]
+  account_id bigint [not null]
+  manager_contract_id bigint [not null]
+  service_role varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (account_id, manager_contract_id, service_role, valid_from) [unique]
+  }
+}
+Table insurance.associate_relationship {
+  associate_relationship_id bigint [pk, not null]
+  from_associate_id bigint [not null]
+  to_associate_id bigint [not null]
+  relationship_type varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (from_associate_id, to_associate_id, relationship_type, valid_from) [unique]
+  }
+}
+Table insurance.commission_beneficiary {
+  commission_beneficiary_id bigint [pk, not null]
+  associate_id bigint [not null]
+  beneficiary_party_id bigint [not null]
+  share_percent decimal(7,4) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (associate_id, beneficiary_party_id, valid_from) [unique]
+  }
+}
+Table insurance.geographic_unit {
+  geographic_unit_id bigint [pk, not null]
+  parent_unit_id bigint
+  unit_code varchar(96) [not null]
+  unit_name varchar(255) [not null]
+  unit_type varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (unit_type, unit_code, valid_from) [unique]
+  }
+}
+Table insurance.associate_geography {
+  associate_geography_id bigint [pk, not null]
+  associate_id bigint [not null]
+  geographic_unit_id bigint [not null]
+  geo_role varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (associate_id, geographic_unit_id, geo_role, valid_from) [unique]
+  }
+}
+Table insurance.product_series {
+  product_series_id bigint [pk, not null]
+  line_of_business_id bigint [not null]
+  series_code varchar(96) [not null]
+  name varchar(255) [not null]
+  indexes {
+    (line_of_business_id, series_code) [unique]
+  }
+}
+Table insurance.product_plan {
+  product_plan_id bigint [pk, not null]
+  product_series_id bigint [not null]
+  plan_code varchar(96) [not null]
+  plan_name varchar(255) [not null]
+  ratebook_ref varchar(96)
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (product_series_id, plan_code, valid_from) [unique]
+  }
+}
+Table insurance.product_rider {
+  product_rider_id bigint [pk, not null]
+  product_plan_id bigint [not null]
+  rider_code varchar(96) [not null]
+  description varchar(255) [not null]
+  ratebook_ref varchar(96)
+  indexes {
+    (product_plan_id, rider_code) [unique]
+  }
+}
+Table insurance.product_guideline {
+  product_guideline_id bigint [pk, not null]
+  product_plan_id bigint [not null]
+  product_rider_id bigint
+  guideline_code varchar(96) [not null]
+  description varchar(255) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (product_plan_id, guideline_code, valid_from) [unique]
+  }
+}
+Table insurance.account_plan {
+  account_plan_id bigint [pk, not null]
+  account_id bigint [not null]
+  product_plan_id bigint [not null]
+  eligibility_rule varchar(255)
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (account_id, product_plan_id, valid_from) [unique]
+  }
+}
+Table insurance.contract {
+  contract_id bigint [pk, not null]
+  company_id bigint [not null]
+  product_plan_id bigint [not null]
+  origin_account_id bigint
+  contract_number varchar(96) [not null]
+  issued_on date [not null]
+  status varchar(96) [not null]
+  billing_method varchar(96) [not null]
+  indexes {
+    (company_id, contract_number) [unique]
+  }
+}
+Table insurance.contract_party_role {
+  contract_party_role_id bigint [pk, not null]
+  contract_id bigint [not null]
+  party_id bigint [not null]
+  role_code varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (contract_id, party_id, role_code, valid_from) [unique]
+  }
+}
+Table insurance.contract_benefit {
+  contract_benefit_id bigint [pk, not null]
+  contract_id bigint [not null]
+  product_rider_id bigint
+  benefit_sequence int [not null]
+  benefit_kind varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (contract_id, benefit_sequence) [unique]
+  }
+}
+Table insurance.benefit_party_role {
+  benefit_party_role_id bigint [pk, not null]
+  contract_benefit_id bigint [not null]
+  party_id bigint [not null]
+  role_code varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (contract_benefit_id, party_id, role_code, valid_from) [unique]
+  }
+}
+Table insurance.contract_premium {
+  contract_premium_id bigint [pk, not null]
+  contract_benefit_id bigint [not null]
+  writer_manager_contract_id bigint [not null]
+  premium_code varchar(96) [not null]
+  amount decimal(19,4) [not null]
+  currency_code varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (contract_benefit_id, premium_code, valid_from) [unique]
+  }
+}
+Table insurance.commission_allocation {
+  commission_allocation_id bigint [pk, not null]
+  contract_premium_id bigint [not null]
+  credited_associate_id bigint [not null]
+  allocation_role varchar(96) [not null]
+  share_percent decimal(7,4) [not null]
+  amount decimal(19,4) [not null]
+  indexes {
+    (contract_premium_id, credited_associate_id, allocation_role) [unique]
+  }
+}
+Table insurance.production_credit {
+  production_credit_id bigint [pk, not null]
+  contract_premium_id bigint [not null]
+  geographic_unit_id bigint [not null]
+  share_percent decimal(7,4) [not null]
+  indexes {
+    (contract_premium_id, geographic_unit_id) [unique]
+  }
+}
+Table insurance.underwriting_review {
+  underwriting_review_id bigint [pk, not null]
+  contract_id bigint [not null]
+  reviewer_person_id bigint [not null]
+  reviewed_at timestamp(0) [not null]
+  decision varchar(96) [not null]
+  reference varchar(255)
+}
+Table insurance.contract_status_event {
+  contract_status_event_id bigint [pk, not null]
+  contract_id bigint [not null]
+  effective_at timestamp(0) [not null]
+  status_code varchar(96) [not null]
+  reason_code varchar(96)
+  indexes {
+    (contract_id, effective_at) [unique]
+  }
+}
+Table insurance.invoice {
+  invoice_id bigint [pk, not null]
+  billing_account_id bigint [not null]
+  account_id bigint [not null]
+  invoice_number varchar(96) [not null]
+  issued_on date [not null]
+  due_on date [not null]
+  currency_code varchar(96) [not null]
+  indexes {
+    (invoice_number) [unique]
+  }
+}
+Table insurance.invoice_line {
+  invoice_line_id bigint [pk, not null]
+  invoice_id bigint [not null]
+  contract_premium_id bigint [not null]
+  line_number int [not null]
+  billed_amount decimal(19,4) [not null]
+  indexes {
+    (invoice_id, line_number) [unique]
+  }
+}
+Table insurance.payment {
+  payment_id bigint [pk, not null]
+  payer_party_id bigint [not null]
+  payment_reference varchar(96) [not null]
+  received_on date [not null]
+  amount decimal(19,4) [not null]
+  currency_code varchar(96) [not null]
+  method_code varchar(96) [not null]
+  indexes {
+    (payment_reference) [unique]
+  }
+}
+Table insurance.payment_application {
+  payment_application_id bigint [pk, not null]
+  payment_id bigint [not null]
+  invoice_id bigint [not null]
+  applied_amount decimal(19,4) [not null]
+  applied_at timestamp(0) [not null]
+  indexes {
+    (payment_id, invoice_id, applied_at) [unique]
+  }
+}
+Table insurance.claim {
+  claim_id bigint [pk, not null]
+  contract_id bigint [not null]
+  claimant_party_id bigint [not null]
+  claim_number varchar(96) [not null]
+  filed_on date [not null]
+  loss_date date [not null]
+  status_code varchar(96) [not null]
+  indexes {
+    (claim_number) [unique]
+  }
+}
+Table insurance.claim_benefit {
+  claim_benefit_id bigint [pk, not null]
+  claim_id bigint [not null]
+  contract_benefit_id bigint [not null]
+  decision_code varchar(96)
+  approved_amount decimal(19,4)
+  indexes {
+    (claim_id, contract_benefit_id) [unique]
+  }
+}
+Table insurance.claim_event {
+  claim_event_id bigint [pk, not null]
+  claim_id bigint [not null]
+  occurred_at timestamp(0) [not null]
+  event_type varchar(96) [not null]
+  notes varchar(255)
+}
+Table insurance.claim_document {
+  claim_document_id bigint [pk, not null]
+  claim_id bigint [not null]
+  document_ref varchar(96) [not null]
+  document_type varchar(96) [not null]
+  received_on date [not null]
+  indexes {
+    (claim_id, document_ref) [unique]
+  }
+}
+Table insurance.billing_service_agreement {
+  billing_service_agreement_id bigint [pk, not null]
+  client_account_id bigint [not null]
+  provider_account_id bigint [not null]
+  billing_account_id bigint [not null]
+  fee_amount decimal(19,4)
+  currency_code varchar(96)
+  fee_frequency varchar(96)
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (client_account_id, provider_account_id, billing_account_id, valid_from) [unique]
+  }
+}
+Table insurance.contract_agreement {
+  contract_agreement_id bigint [pk, not null]
+  contract_id bigint [not null]
+  agreement_type varchar(96) [not null]
+  agreement_reference varchar(96) [not null]
+  valid_from date [not null]
+  valid_to date
+  indexes {
+    (contract_id, agreement_type, agreement_reference, valid_from) [unique]
+  }
+}
+Table lake.data_source {
+  source_id bigint [pk, not null]
+  source_code text [unique, not null]
+  publisher text [not null]
+  landing_url text [not null]
+  usage_notes text [not null]
+}
+Table lake.dataset {
+  dataset_id bigint [pk, not null]
+  source_id bigint [not null]
+  dataset_code text [not null]
+  version_label text [not null]
+  title text [not null]
+  grain_description text [not null]
+  temporal_notes text [not null]
+  limitations text [not null]
+  indexes {
+    (source_id,dataset_code,version_label) [unique]
+  }
+}
+Table lake.data_asset {
+  asset_id bigint [pk, not null]
+  dataset_id bigint [not null]
+  bucket_name text [not null]
+  object_path text [not null]
+  zone text [not null]
+  media_type text [not null]
+  sha256 char(64) [not null]
+  byte_size bigint [not null]
+  retrieved_at timestamptz [not null]
+  source_url text
+  is_synthetic boolean [not null]
+  upload_status text [not null]
+  indexes {
+    (bucket_name,object_path) [unique]
+    (asset_id,dataset_id) [unique]
+  }
+}
+Table lake.ingestion_run {
+  run_id bigint [pk, not null]
+  asset_id bigint [not null]
+  started_at timestamptz [not null]
+  completed_at timestamptz
+  status text [not null]
+  rows_read integer [not null]
+  rows_loaded integer [not null]
+  processing_notes text [not null]
+}
+Table lake.asset_lineage {
+  parent_asset_id bigint [not null]
+  child_asset_id bigint [not null]
+  transformation text [not null]
+  indexes {
+    (parent_asset_id,child_asset_id) [pk]
+  }
+}
+Table lake.geography {
+  geo_id text [pk, not null]
+  geo_level text [not null]
+  state_fips char(2) [not null]
+  county_fips char(3)
+  state_abbr char(2) [not null]
+  geo_name text [not null]
+  parent_geo_id text
+  indexes {
+    (geo_level,state_fips,county_fips) [unique]
+  }
+}
+Table lake.indicator {
+  indicator_id text [pk, not null]
+  source_id bigint [not null]
+  source_code text [not null]
+  label text [not null]
+  topic text [not null]
+  unit text [not null]
+  definition_notes text [not null]
+  indexes {
+    (source_id,source_code) [unique]
+  }
+}
+Table lake.observation {
+  observation_id bigint [pk, not null]
+  dataset_id bigint [not null]
+  asset_id bigint [not null]
+  source_row_key text [not null]
+  indicator_id text [not null]
+  geo_id text [not null]
+  period_start smallint [not null]
+  period_end smallint [not null]
+  estimate_type text [not null]
+  population_group text [not null]
+  value numeric(16,6)
+  lower_ci numeric(16,6)
+  upper_ci numeric(16,6)
+  quality_note text
+  indexes {
+    (dataset_id,source_row_key) [unique]
+    (dataset_id,indicator_id,geo_id,period_start,period_end,estimate_type,population_group) [unique]
+  }
+}
+Table lake.dataset_document {
+  dataset_id bigint [not null]
+  asset_id bigint [not null]
+  document_role text [not null]
+  indexes {
+    (dataset_id,asset_id) [pk]
+  }
+}
+Table lake.product_dataset {
+  product_plan_id bigint [not null]
+  dataset_id bigint [not null]
+  intended_use text [not null]
+  indexes {
+    (product_plan_id,dataset_id) [pk]
+  }
+}
+Table lake.account_geography {
+  account_id bigint [not null]
+  geo_id text [not null]
+  valid_from date [not null]
+  valid_to date
+  mapping_basis text [not null]
+  indexes {
+    (account_id,geo_id,valid_from) [pk]
+  }
+}
+Table lake.claim_document_asset {
+  claim_document_id bigint [pk, not null]
+  asset_id bigint [not null]
+  relation_notes text [not null]
+}
+Ref: insurance.person.party_id > insurance.party.party_id
+Ref: insurance.party_address.party_id > insurance.party.party_id
+Ref: insurance.party_address.address_id > insurance.address.address_id
+Ref: insurance.party_alias.party_id > insurance.party.party_id
+Ref: insurance.party_relationship.from_party_id > insurance.party.party_id
+Ref: insurance.party_relationship.to_party_id > insurance.party.party_id
+Ref: insurance.account.company_id > insurance.company.company_id
+Ref: insurance.account.location_address_id > insurance.address.address_id
+Ref: insurance.account_alias.account_id > insurance.account.account_id
+Ref: insurance.account_relationship.member_account_id > insurance.account.account_id
+Ref: insurance.account_relationship.master_account_id > insurance.account.account_id
+Ref: insurance.account_member.account_id > insurance.account.account_id
+Ref: insurance.account_member.member_person_id > insurance.person.party_id
+Ref: insurance.billing_account.mailing_address_id > insurance.address.address_id
+Ref: insurance.billing_account.responsible_account_id > insurance.account.account_id
+Ref: insurance.billing_route.account_id > insurance.account.account_id
+Ref: insurance.billing_route.billing_account_id > insurance.billing_account.billing_account_id
+Ref: insurance.billing_route.line_of_business_id > insurance.line_of_business.line_of_business_id
+Ref: insurance.administrator.person_id > insurance.person.party_id
+Ref: insurance.account_admin_assignment.account_id > insurance.account.account_id
+Ref: insurance.account_admin_assignment.administrator_id > insurance.administrator.administrator_id
+Ref: insurance.account_admin_assignment.line_of_business_id > insurance.line_of_business.line_of_business_id
+Ref: insurance.associate.person_id > insurance.person.party_id
+Ref: insurance.license.associate_id > insurance.associate.associate_id
+Ref: insurance.license.line_of_business_id > insurance.line_of_business.line_of_business_id
+Ref: insurance.writing_number.associate_id > insurance.associate.associate_id
+Ref: insurance.writing_number.company_id > insurance.company.company_id
+Ref: insurance.writing_authorization.writing_number_id > insurance.writing_number.writing_number_id
+Ref: insurance.writing_authorization.license_id > insurance.license.license_id
+Ref: insurance.manager_contract.writing_number_id > insurance.writing_number.writing_number_id
+Ref: insurance.manager_upline.manager_contract_id > insurance.manager_contract.manager_contract_id
+Ref: insurance.manager_upline.upline_associate_id > insurance.associate.associate_id
+Ref: insurance.account_service.account_id > insurance.account.account_id
+Ref: insurance.account_service.manager_contract_id > insurance.manager_contract.manager_contract_id
+Ref: insurance.associate_relationship.from_associate_id > insurance.associate.associate_id
+Ref: insurance.associate_relationship.to_associate_id > insurance.associate.associate_id
+Ref: insurance.commission_beneficiary.associate_id > insurance.associate.associate_id
+Ref: insurance.commission_beneficiary.beneficiary_party_id > insurance.party.party_id
+Ref: insurance.geographic_unit.parent_unit_id > insurance.geographic_unit.geographic_unit_id
+Ref: insurance.associate_geography.associate_id > insurance.associate.associate_id
+Ref: insurance.associate_geography.geographic_unit_id > insurance.geographic_unit.geographic_unit_id
+Ref: insurance.product_series.line_of_business_id > insurance.line_of_business.line_of_business_id
+Ref: insurance.product_plan.product_series_id > insurance.product_series.product_series_id
+Ref: insurance.product_rider.product_plan_id > insurance.product_plan.product_plan_id
+Ref: insurance.product_guideline.product_plan_id > insurance.product_plan.product_plan_id
+Ref: insurance.product_guideline.product_rider_id > insurance.product_rider.product_rider_id
+Ref: insurance.account_plan.account_id > insurance.account.account_id
+Ref: insurance.account_plan.product_plan_id > insurance.product_plan.product_plan_id
+Ref: insurance.contract.company_id > insurance.company.company_id
+Ref: insurance.contract.product_plan_id > insurance.product_plan.product_plan_id
+Ref: insurance.contract.origin_account_id > insurance.account.account_id
+Ref: insurance.contract_party_role.contract_id > insurance.contract.contract_id
+Ref: insurance.contract_party_role.party_id > insurance.party.party_id
+Ref: insurance.contract_benefit.contract_id > insurance.contract.contract_id
+Ref: insurance.contract_benefit.product_rider_id > insurance.product_rider.product_rider_id
+Ref: insurance.benefit_party_role.contract_benefit_id > insurance.contract_benefit.contract_benefit_id
+Ref: insurance.benefit_party_role.party_id > insurance.party.party_id
+Ref: insurance.contract_premium.contract_benefit_id > insurance.contract_benefit.contract_benefit_id
+Ref: insurance.contract_premium.writer_manager_contract_id > insurance.manager_contract.manager_contract_id
+Ref: insurance.commission_allocation.contract_premium_id > insurance.contract_premium.contract_premium_id
+Ref: insurance.commission_allocation.credited_associate_id > insurance.associate.associate_id
+Ref: insurance.production_credit.contract_premium_id > insurance.contract_premium.contract_premium_id
+Ref: insurance.production_credit.geographic_unit_id > insurance.geographic_unit.geographic_unit_id
+Ref: insurance.underwriting_review.contract_id > insurance.contract.contract_id
+Ref: insurance.underwriting_review.reviewer_person_id > insurance.person.party_id
+Ref: insurance.contract_status_event.contract_id > insurance.contract.contract_id
+Ref: insurance.invoice.billing_account_id > insurance.billing_account.billing_account_id
+Ref: insurance.invoice.account_id > insurance.account.account_id
+Ref: insurance.invoice_line.invoice_id > insurance.invoice.invoice_id
+Ref: insurance.invoice_line.contract_premium_id > insurance.contract_premium.contract_premium_id
+Ref: insurance.payment.payer_party_id > insurance.party.party_id
+Ref: insurance.payment_application.payment_id > insurance.payment.payment_id
+Ref: insurance.payment_application.invoice_id > insurance.invoice.invoice_id
+Ref: insurance.claim.contract_id > insurance.contract.contract_id
+Ref: insurance.claim.claimant_party_id > insurance.party.party_id
+Ref: insurance.claim_benefit.claim_id > insurance.claim.claim_id
+Ref: insurance.claim_benefit.contract_benefit_id > insurance.contract_benefit.contract_benefit_id
+Ref: insurance.claim_event.claim_id > insurance.claim.claim_id
+Ref: insurance.claim_document.claim_id > insurance.claim.claim_id
+Ref: insurance.billing_service_agreement.client_account_id > insurance.account.account_id
+Ref: insurance.billing_service_agreement.provider_account_id > insurance.account.account_id
+Ref: insurance.billing_service_agreement.billing_account_id > insurance.billing_account.billing_account_id
+Ref: insurance.contract_agreement.contract_id > insurance.contract.contract_id
+Ref: lake.dataset.source_id > lake.data_source.source_id
+Ref: lake.data_asset.dataset_id > lake.dataset.dataset_id
+Ref: lake.ingestion_run.asset_id > lake.data_asset.asset_id
+Ref: lake.asset_lineage.parent_asset_id > lake.data_asset.asset_id
+Ref: lake.asset_lineage.child_asset_id > lake.data_asset.asset_id
+Ref: lake.geography.parent_geo_id > lake.geography.geo_id
+Ref: lake.indicator.source_id > lake.data_source.source_id
+Ref: lake.observation.dataset_id > lake.dataset.dataset_id
+Ref: lake.observation.indicator_id > lake.indicator.indicator_id
+Ref: lake.observation.geo_id > lake.geography.geo_id
+Ref: lake.observation.(asset_id, dataset_id) > lake.data_asset.(asset_id, dataset_id)
+Ref: lake.dataset_document.dataset_id > lake.dataset.dataset_id
+Ref: lake.dataset_document.asset_id > lake.data_asset.asset_id
+Ref: lake.product_dataset.product_plan_id > insurance.product_plan.product_plan_id
+Ref: lake.product_dataset.dataset_id > lake.dataset.dataset_id
+Ref: lake.account_geography.account_id > insurance.account.account_id
+Ref: lake.account_geography.geo_id > lake.geography.geo_id
+Ref: lake.claim_document_asset.claim_document_id > insurance.claim_document.claim_document_id
+Ref: lake.claim_document_asset.asset_id > lake.data_asset.asset_id
