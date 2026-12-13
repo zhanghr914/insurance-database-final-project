@@ -2,8 +2,6 @@
 
 Hengrui Zhang and Boyu Wang · CSCI-GA.2433-001 · Part IV, Fall 2026
 
-The application connects public-document topic routing to reviewed insurance product guidance, then carries the approved guidance into versioned quotes and a transactional policy-issuance workflow. It reuses the Part I–III insurance model, lake, frozen text corpus and trained classifier. All insurance records and prices are synthetic demonstrations.
-
 ## Current prepared computer
 
 The verified app is available at http://127.0.0.1:5084 while its server is running. The companion `StartPart4.command` in the output directory starts the local database, installer, WSGI server and worker using the prepared environment. Stop an existing app on port 5084 before starting another copy. The script preserves the database. On this prepared computer it also selects `work/live_runtime`, keeping generated runtime files outside the delivery directory; when running commands manually here, set `RUNTIME_DIR` to that directory. On a new computer, runtime files are generated locally in `runtime/`.
@@ -67,23 +65,11 @@ DATABASE_URL=postgresql+psycopg://p4_app@127.0.0.1:55439/insurance_final_test \
 
 The test suite refuses a non-test database. It performs real PostgreSQL commits for concurrency/job tests; treat the entire test database as disposable. `scripts/verify_and_benchmark.py` measures the actual research-page query count and a separate 100,000-row synthetic queue in p4bench. Local timings are not cloud latency or measured business savings.
 
-## Evidence interpretation
+## Restore the recorded demonstration and interpret results
 
-To restore the recorded demo to a new disposable local database, run `python scripts/restore_snapshot.py insurance_demo_restore --runtime-dir runtime_restored` after the PostgreSQL container is running. The command opens demo_snapshot/demo_backup.zip and verifies every packaged database/model/source hash, refuses existing destinations, creates required local roles, restores the dump and copies the referenced files. It prints the connection/runtime variables for launching that restored copy. Do not run bootstrap over a restored snapshot.
+To restore the recorded demo to a new disposable local database, run `python scripts/restore_snapshot.py insurance_demo_restore --runtime-dir runtime_restored` after the PostgreSQL container is running. The command opens demo_snapshot/demo_backup.zip and verifies every packaged database/model/source hash, refuses existing destinations, creates required local roles, restores the dump and copies the referenced files. It prints the connection/runtime variables for launching that restored copy. Do not run bootstrap over a restored snapshot. Where the backup manifest specifies `archive_encoding: base64`, the restore script decodes the archived bytes before verifying the original hash and restoring the source file.
 
 The model predicts **document topics**, not disease or insurance risk. Weak labels and the small frozen eleven-document holdout limit conclusions. Repeated holdout checks in Part IV are regression gates, not new independent accuracy claims. All product publications need human review. A new or zero-vocabulary text always requires review; methodology pages are not assigned a valid medical topic. Prices do not depend on classifier probabilities.
-
-## GitHub and final submission
-
-Public software repository: [zhanghr914/insurance-database-final-project](https://github.com/zhanghr914/insurance-database-final-project). The repository includes final Parts I–IV, the Word report, trained models, source data and verification evidence. Original Parts I–III are verified against the user-supplied ZIPs in the `original_parts` section of `evidence/verification.json`. Publication details are in the same record.
-
-The final Word report contains the real repository URL. The local submission ZIP remains named `zhang_wang_final-project_fa26.zip`. Review the report and submit the ZIP through Brightspace; no Brightspace submission has been made automatically.
-
-## Direct reuse of the original Part III SQL and model inputs
-
-The original 25 submission files are unchanged. `scripts/bootstrap.py` reads the seven required named installation sections directly from `parts/part3/Physical_Model/physical_model.sql`. It validates section presence and uniqueness before executing SQL. It does not execute the original cloud-verification or research-query sections, and it does not write another SQL copy.
-
-The application reads the original `parts/part3/Machine_Learning_Models/machine_learning_models.joblib` bundle for its deployment classifier and evaluation results. It reads `FROZEN_DOCUMENTS_JSON` and `SEED` as AST literals from the original `train_models.py`, without importing or executing the training script. The original near-duplicate grouping and seeded grouped split are reconstructed in memory. Their 11 holdout document IDs match the previously retained split exactly. No model, text, metric or split input copies are shipped. Versioned model files generated during initialization/retraining remain runtime outputs, required by the registry and backup workflow. Verification is recorded under `direct_part3_model_reuse` in `evidence/verification.json`.
 
 # Part IV requirement coverage
 
@@ -99,12 +85,6 @@ The application reads the original `parts/part3/Machine_Learning_Models/machine_
 | 2.5 Documentation, screenshots, query/ORM optimization | Complete | Word report, actual screenshots, 29 integration tests, two-SELECT research request, seven-plan synthetic benchmark, immutable snapshots with explained redundancy. |
 | 2.6 Final reference architecture across business/application/DIKW/infrastructure | Complete | Four-domain diagram, foundational principles, planning/delivery/operating methods, governance responsibilities and mechanisms. |
 | 2.6 Quality, leakage/loss prevention, lifecycle and bias/accountability | Implemented/documented to course scope | RLS and service role, role/owner checks, hash provenance, immutable audit/model/offer history, human approval, model scope limits and verified backup/restore. |
-| Deliverable: Microsoft Word report | Complete | docs/Insurance_Final_Project_Report.docx; rendered and visually reviewed. |
-| Deliverable: final Parts I–IV software via GitHub link in report | Published and verified | Public repository https://github.com/zhanghr914/insurance-database-final-project ; 25 original Parts I–III files match the supplied ZIP members byte for byte; Part IV support is separately documented. Actual URL is included in the final Word report. |
-| Deliverable: correctly named ZIP | Prepared locally | zhang_wang_final-project_fa26.zip, containing Word report and runtime source, compact backup and consolidated evidence. |
-| Brightspace upload | Not performed | No course submission was made on the user’s behalf. |
-
-Part IV is verified locally. Existing Part II/III Supabase materials are retained, and no Part IV cloud redeployment is claimed. Real insurance issuance, real payment, clinical inference and full insurer production compliance are outside the synthetic demonstration.
 
 
 # Implemented business use cases
@@ -136,9 +116,3 @@ Figure 2 in the Word report is an actor-labeled activity graph. It is not claime
 ## Scope of business correctness
 
 The application enforces the selected demonstration workflow, not every possible rule of a production insurer. It retains the richer inherited enterprise model. Real actuarial pricing, clinical prediction, producer-license adjudication across jurisdictions, real payments, legal policy documents and production insurance authorization are outside this course demonstrator.
-
-## Compact delivery layout
-
-The Word report contains all three design diagrams and four actual application screenshots. Standalone diagram files and duplicated SQL extracts are excluded. The report uses an ordinary References section without footnotes or superscript note markers. `demo_snapshot/demo_backup.zip` retains the full recoverable demonstration snapshot.
-
-Original source bytes are preserved during recovery. A source HTML file containing multilingual navigation is stored in the backup using reversible Base64 ASCII encoding, identified by `archive_encoding` in the artifact manifest. The restore command decodes it before checking its original SHA-256 and writing runtime files. This changes storage representation only; source data, database provenance and model inputs are unchanged.
