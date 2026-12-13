@@ -6,7 +6,7 @@ The application connects public-document topic routing to reviewed insurance pro
 
 ## Current prepared computer
 
-The verified app is available at http://127.0.0.1:5084 while its server is running. The companion `启动Part4.command` in the output directory starts the local database, installer, WSGI server and worker using the prepared environment. Stop an existing app on port 5084 before starting another copy. The script preserves the database. On this prepared computer it also selects `work/live_runtime`, keeping generated runtime files outside the delivery directory; when running commands manually here, set `RUNTIME_DIR` to that directory. On a new computer, runtime files are generated locally in `runtime/`.
+The verified app is available at http://127.0.0.1:5084 while its server is running. The companion `StartPart4.command` in the output directory starts the local database, installer, WSGI server and worker using the prepared environment. Stop an existing app on port 5084 before starting another copy. The script preserves the database. On this prepared computer it also selects `work/live_runtime`, keeping generated runtime files outside the delivery directory; when running commands manually here, set `RUNTIME_DIR` to that directory. On a new computer, runtime files are generated locally in `runtime/`.
 
 ## Quick start on a new computer (Python 3.12 and Docker Desktop)
 
@@ -45,11 +45,11 @@ For deterministic source replay, use the frozen `part4_support/model/documents.j
 
 - `app/`: authenticated Flask interface, SQLAlchemy entities and reflected inherited insurance ORM, business transactions, pipeline.
 - `parts/part1`, `parts/part2`, `parts/part3`: exactly the 3, 17 and 5 original files supplied in the three submitted ZIPs. Original bytes are unchanged; only the Part I/II ZIP wrapper folders are omitted.
-- `part4_support/`: 11 extracted runtime inputs used by Part IV, with provenance explained below. These are integration support files, not extra original Part II/III submissions.
+- `part4_support/`: four model inputs used by Part IV, with provenance explained below. These are integration support files, not extra original Part II/III submissions.
 - `migrations/`: standalone Part IV DDL and role/integrity migration; ORM remains the schema source.
 - `scripts/`: initialization, startup, background worker, source refresh, performance verification, backup and recovery.
 - `tests/`: PostgreSQL integration, HTTP permissions, source versioning and model lifecycle checks.
-- `docs/`: Word final report, actor-labeled workflows, schema and reference architecture diagrams, detailed use cases.
+- `docs/`: Word final report with embedded workflow, data-model and architecture diagrams; detailed use cases are in README.md.
 - `evidence/`: consolidated verification.json (plans/counts, live refresh, restore, source provenance), JUnit results and a file manifest; screenshots are embedded in the Word report.
 - `demo_snapshot/`: one demo_backup.zip containing the frozen public/synthetic database and all referenced runtime files; session secrets excluded.
 
@@ -80,17 +80,66 @@ Public software repository: [zhanghr914/insurance-database-final-project](https:
 
 The final Word report contains the real repository URL. The local submission ZIP remains named `zhang_wang_final-project_fa26.zip`. Review the report and submit the ZIP through Brightspace; no Brightspace submission has been made automatically.
 
-## Source provenance of the 11 Part IV support inputs
+## Direct reuse of the original Part III SQL and model inputs
 
-The original 25 submission files are unchanged. `part4_support/sql/` contains seven sections extracted unchanged from the complete original Part III SQL. `model/documents.json` is the 53-text JSON value embedded in the original training script. The deployment pipeline matches the original model bundle in vocabulary, IDF, class coefficients and intercepts; metrics match its evaluation results. The fixed training/holdout split was reproduced using the original grouping and seed. These checks are in `evidence/verification.json` under `model_extraction` and `original_parts`.
+The original 25 submission files are unchanged. `scripts/bootstrap.py` reads the seven required named installation sections directly from `parts/part3/Physical_Model/physical_model.sql`. It validates section presence and uniqueness before executing SQL. It does not execute the original cloud-verification or research-query sections, and it does not write another SQL copy.
 
-## 中文运行与演示
+`part4_support/model/documents.json` is the 53-text JSON value embedded in the original training script. The deployment pipeline matches the original model bundle in vocabulary, IDF, coefficients and intercepts; metrics match its evaluation results. The fixed training/holdout split reproduces the original grouping and seed. Provenance checks are in `evidence/verification.json` under `model_extraction`, `original_parts` and `direct_part3_reuse`.
 
-1. 新电脑需要 Python 3.12 和 Docker Desktop，按上面的 Quick start 安装依赖、初始化，再分别启动网页服务与 worker。当前电脑也可双击交付目录里的“启动Part4.command”。
-2. 打开 http://127.0.0.1:5084，五个演示账号为 customer、analyst、approver、underwriter、operator；本地示例密码为 CourseDemo!2026。
-3. analyst 在研究队列确认主题、选择产品并提交建议；approver 审批发布。customer 获取报价并接受；underwriter 审核；operator 确认模拟付款；underwriter 出单。
-4. operator 在 Data & models 提交数据更新，worker 负责采集、版本管理、分类，以及符合条件时的重训练、评估和激活。没有运行 worker 时，新任务会保留在队列中。
-5. 演示备份合并在 demo_snapshot/demo_backup.zip，恢复命令见上文。恢复后应使用脚本打印的 DATABASE_URL 和 RUNTIME_DIR 启动；不要对恢复的快照再运行 bootstrap。
-6. 正式报告在 docs/Insurance_Final_Project_Report.docx；老师第二部分 1–6 的对应表在 docs/requirements_checklist.md。所有业务记录、价格与付款均为合成演示。
-7. 最终 ZIP 与本地项目、GitHub 保持同一版本。前三部分分别保留 3、17、5 个原件。报告制作工具、重复图形格式及独立截图已移出交付目录；报告中仍保留实际运行截图。
-8. 尚未提交 Brightspace；请阅读 Word 报告后上传最终 ZIP。
+# Part IV requirement coverage
+
+| Specification | Status | Concrete deliverable |
+|---|---|---|
+| Background: end-to-end program updates OLTP/ODS using unstructured-data ML results | Implemented and exercised | Topic → analyst proposal → approval → inherited ProductGuideline → immutable quote → policy. Model suggestions do not directly change personal prices. |
+| Background: ongoing source updates / minimal technical intervention | Implemented and exercised | Continuous worker, bounded ten-minute CDC refresh, content versioning, durable jobs, retries, lease recovery and automatic eligible-snapshot checks. |
+| 2.1 Select/design/implement workflow business use cases | Implemented | Research review/publication, quotation/revision/acceptance, underwriting, simulated payment, atomic issuance. |
+| 2.2 Document use cases, processes and application design | Complete | README.md (business use cases); activity graph, data model and reference architecture embedded in Word; Word sections 1–3. |
+| 2.3 Reuse trained model; data module and seamless retraining | Implemented and tested | Original Part III trained artifact, immutable model registry, supervised labels separated from suggestions, candidate gate, activation/rollback. A real source refresh succeeded. |
+| 2.4 Database connectivity and end-to-end application | Implemented and browser-verified | Flask + SQLAlchemy ORM + psycopg + PostgreSQL; five authenticated roles; original insurance tables written transactionally. |
+| ORM extra credit | Implemented | Fourteen declarative ORM classes plus reflected inherited business classes, transaction boundaries and bounded explicit queries. |
+| 2.5 Documentation, screenshots, query/ORM optimization | Complete | Word report, actual screenshots, 26 integration tests, two-SELECT research request, seven-plan synthetic benchmark, immutable snapshots with explained redundancy. |
+| 2.6 Final reference architecture across business/application/DIKW/infrastructure | Complete | Four-domain diagram, foundational principles, planning/delivery/operating methods, governance responsibilities and mechanisms. |
+| 2.6 Quality, leakage/loss prevention, lifecycle and bias/accountability | Implemented/documented to course scope | RLS and service role, role/owner checks, hash provenance, immutable audit/model/offer history, human approval, model scope limits and verified backup/restore. |
+| Deliverable: Microsoft Word report | Complete | docs/Insurance_Final_Project_Report.docx; rendered and visually reviewed. |
+| Deliverable: final Parts I–IV software via GitHub link in report | Published and verified | Public repository https://github.com/zhanghr914/insurance-database-final-project ; 25 original Parts I–III files match the supplied ZIP members byte for byte; Part IV support is separately documented. Actual URL is included in the final Word report. |
+| Deliverable: correctly named ZIP | Prepared locally | zhang_wang_final-project_fa26.zip, containing Word report and runtime source, compact backup and consolidated evidence. |
+| Brightspace upload | Not performed | No course submission was made on the user’s behalf. |
+
+Part IV is verified locally. Existing Part II/III Supabase materials are retained, and no Part IV cloud redeployment is claimed. Real insurance issuance, real payment, clinical inference and full insurer production compliance are outside the synthetic demonstration.
+
+
+# Implemented business use cases
+
+All parties, prices, payment results and issued policies in this application are synthetic course fixtures. The retained public CDC/SVI material is external research evidence.
+
+| Use case | Actor and preconditions | Normal result | Alternatives |
+|---|---|---|---|
+| UC-01 Refresh source | Operator or periodic worker; direct allowlisted HTTPS CDC HTML | Preserve raw bytes, add a changed text version, classify and create a review task | Unchanged text is skipped; source reversion creates a new version; network/format/size errors produce a durable failed job |
+| UC-02 Review research | Analyst; open article task | Verify topic, associate a ProductPlan, write an educational proposal, submit; eligible-label refresh is queued | Out-of-domain SVI methodology cannot be forced into a topic proposal; rejected tasks may be revised |
+| UC-03 Publish guidance | Approver distinct from analyst; submitted task | One transaction inserts inherited ProductGuideline, GuidelineRelease and audit; a retry returns the same release | Rejection returns the task to the analyst; invalid state/role cannot publish |
+| UC-04 Request/revise quote | Customer; effective employer membership and AccountPlan; available ProductPlan | Immutable itemized offer records synthetic ratebook, optional rider, effective date, expiry and current guidance release | Invalid dates/plan/rider rejected; revision creates another offer version; accepted quote cannot be revised |
+| UC-05 Accept quote | Owner of current, offered, unexpired version | Exact version retained in one Application; stable idempotency key prevents duplicates | Old/expired versions and cross-customer access rejected |
+| UC-06 Review application | Underwriter; pending/needs-information application | Approve, decline or request information with reason | Decline cannot proceed to payment or issuance |
+| UC-07 Simulate payment | Operator; approved application | Record confirmed or failed result and synthetic provider reference | Failed result blocks issuance; no real payment is made |
+| UC-08 Issue policy | Underwriter; approved + simulated payment confirmed; eligibility rechecked | Row-locked transaction writes inherited Contract, Owner/Payer, benefits, insured roles, premiums and status event; unique application link | Retry returns same contract; concurrent calls serialize; any failure rolls back all writes |
+| UC-09 Refresh/restore model | Worker or operator; trusted hash-verified artifacts | Candidate uses current eligible versions; frozen holdout regression gate precedes activation; operator can restore a previously accepted model | Low-quality or failed candidate leaves prior model active; pending research tasks may rescore, published evidence remains frozen |
+
+Figure 2 in the Word report is an actor-labeled activity graph. It is not claimed to be a formally validated BPMN 2.0 document. Part IV permits a modeling notation of choice.
+
+## State transitions
+
+- Research: pending → submitted → published; submitted → rejected → submitted.
+- Quote: offered → accepted. Creating a revision leaves historical QuoteVersion rows unchanged.
+- Application: pending → approved / declined / needs_information; needs_information → approved / declined / needs_information; approved + payment confirmed → issued.
+- Job: queued → running → succeeded / failed; failed → queued on operator retry. Interrupted running jobs are reclaimed after a 15-minute lease.
+- Model: candidate evaluation → active or rejected; active → retired; accepted retired → active on explicit rollback.
+
+## Scope of business correctness
+
+The application enforces the selected demonstration workflow, not every possible rule of a production insurer. It retains the richer inherited enterprise model. Real actuarial pricing, clinical prediction, producer-license adjudication across jurisdictions, real payments, legal policy documents and production insurance authorization are outside this course demonstrator.
+
+## Compact delivery layout
+
+The Word report contains all three design diagrams and four actual application screenshots. Standalone diagram files and duplicated SQL extracts are excluded. The report uses an ordinary References section without footnotes or superscript note markers. `demo_snapshot/demo_backup.zip` retains the full recoverable demonstration snapshot.
+
+Original source bytes are preserved during recovery. A source HTML file containing multilingual navigation is stored in the backup using reversible Base64 ASCII encoding, identified by `archive_encoding` in the artifact manifest. The restore command decodes it before checking its original SHA-256 and writing runtime files. This changes storage representation only; source data, database provenance and model inputs are unchanged.
