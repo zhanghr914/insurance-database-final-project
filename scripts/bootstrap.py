@@ -2,7 +2,7 @@
 import json
 import os
 from pathlib import Path
-import shutil
+import joblib
 import sys
 import re
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session as AdminSession
 from werkzeug.security import generate_password_hash
 from app.db import ROOT, RUNTIME, engine, prepare
 from app.models import Base, User, Model, Ratebook
-from app.pipeline import ingest, digest, dataset_snapshot, score, audit
+from app.pipeline import (ingest, digest, dataset_snapshot, score, audit,
+                          load_part3_documents, load_part3_model_bundle)
 
 
 def load_part3_sql(path=None):
@@ -79,19 +80,20 @@ def bootstrap():
                 s.add(User(username=username, role=role, party_id=party, password_hash=generate_password_hash(os.environ.get('DEMO_PASSWORD','CourseDemo!2026'))))
             s.add(Ratebook(id='SYNTHETIC-2026-v1',product_plan_id=1,base_premium=100,rider_premium=25,currency='USD'))
         if not s.query(Model).count():
-            docs=json.loads((ROOT/'part4_support/model/documents.json').read_text())
+            docs=load_part3_documents()
             for d in docs:
                 pdf=d['document_id'].startswith('SVI')
                 ingest(s, {'source_key':d['url']+('#'+d['document_id'] if pdf else ''),'url':d['url'],
                            'title':d['title'],'text':d['text'],'label':None if pdf else d['topic_label'],
                            'label_basis':'Part III frozen publisher URL-family weak label' if not pdf else 'methodology; excluded from supervised labels',
                            'source_kind':'part2_pdf_page' if pdf else 'cdc_article'})
-            src=ROOT/'part4_support/model/deployment_pipeline.joblib'
-            dst=RUNTIME/'models/cdc-topic-lr-v1.joblib';dst.parent.mkdir(exist_ok=True);shutil.copy2(src,dst)
+            bundle=load_part3_model_bundle()
+            dst=RUNTIME/'models/cdc-topic-lr-v1.joblib';dst.parent.mkdir(exist_ok=True)
+            joblib.dump(bundle['deployment'],dst)
             _,dh=dataset_snapshot(s)
             s.add(Model(id='cdc-topic-lr-v1',dataset_hash=dh,artifact_path=str(dst.relative_to(RUNTIME)),
                         artifact_hash=digest(dst.read_bytes()),active=True,status='active',
-                        metrics=json.loads((ROOT/'part4_support/model/metrics.json').read_text())))
+                        metrics=bundle['evaluation_results']))
             s.flush();score(s)
             audit(s,'bootstrap','inherited_snapshot_loaded','part3',{'documents':53,'source':'frozen original Part III engineering archive'})
     print('Database ready. Five LOCAL demonstration accounts: customer, analyst, approver, underwriter, operator.')
