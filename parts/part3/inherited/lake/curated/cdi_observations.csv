@@ -1,0 +1,169 @@
+locationid,locationabbr,locationdesc,yearstart,yearend,questionid,question,topic,datasource,datavaluetypeid,datavaluetype,datavalueunit,datavalue,lowconfidencelimit,highconfidencelimit,datavaluefootnote,stratificationcategoryid1,stratificationid1
+01,AL,Alabama,2019,2019,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.3,9.2,11.4,,OVERALL,OVR
+01,AL,Alabama,2019,2019,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.3,9.3,11.4,,OVERALL,OVR
+01,AL,Alabama,2019,2019,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.3,8.4,10.3,,OVERALL,OVR
+01,AL,Alabama,2019,2019,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,9.9,9.1,10.9,,OVERALL,OVR
+01,AL,Alabama,2019,2019,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,12.4,11.5,13.2,,OVERALL,OVR
+01,AL,Alabama,2019,2019,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,14.0,13.0,14.9,,OVERALL,OVR
+01,AL,Alabama,2019,2019,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,24.5,23.1,26.0,,OVERALL,OVR
+01,AL,Alabama,2019,2019,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,24.1,22.7,25.5,,OVERALL,OVR
+01,AL,Alabama,2019,2019,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,30.8,29.3,32.4,,OVERALL,OVR
+01,AL,Alabama,2019,2019,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,31.5,30.0,33.0,,OVERALL,OVR
+01,AL,Alabama,2019,2019,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,36.3,34.7,38.0,,OVERALL,OVR
+01,AL,Alabama,2019,2019,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,36.1,34.6,37.7,,OVERALL,OVR
+01,AL,Alabama,2019,2019,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,21.3,19.9,22.8,,OVERALL,OVR
+01,AL,Alabama,2019,2019,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,20.2,18.9,21.6,,OVERALL,OVR
+01,AL,Alabama,2020,2020,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.7,8.7,10.9,,OVERALL,OVR
+01,AL,Alabama,2020,2020,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,9.7,8.7,10.8,,OVERALL,OVR
+01,AL,Alabama,2020,2020,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,8.9,7.9,10.0,,OVERALL,OVR
+01,AL,Alabama,2020,2020,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,9.9,8.9,11.0,,OVERALL,OVR
+01,AL,Alabama,2020,2020,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,13.1,12.1,14.3,,OVERALL,OVR
+01,AL,Alabama,2020,2020,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,15.1,13.8,16.4,,OVERALL,OVR
+01,AL,Alabama,2020,2020,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,24.0,22.4,25.6,,OVERALL,OVR
+01,AL,Alabama,2020,2020,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,23.5,22.1,25.0,,OVERALL,OVR
+01,AL,Alabama,2020,2020,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,27.8,26.2,29.5,,OVERALL,OVR
+01,AL,Alabama,2020,2020,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,28.8,27.3,30.4,,OVERALL,OVR
+01,AL,Alabama,2020,2020,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,39.3,37.4,41.1,,OVERALL,OVR
+01,AL,Alabama,2020,2020,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,39.0,37.3,40.8,,OVERALL,OVR
+01,AL,Alabama,2020,2020,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,19.5,17.9,21.1,,OVERALL,OVR
+01,AL,Alabama,2020,2020,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,18.5,17.1,20.0,,OVERALL,OVR
+01,AL,Alabama,2021,2021,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.7,9.4,12.1,,OVERALL,OVR
+01,AL,Alabama,2021,2021,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.7,9.5,12.0,,OVERALL,OVR
+01,AL,Alabama,2021,2021,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,8.6,7.6,9.8,,OVERALL,OVR
+01,AL,Alabama,2021,2021,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,9.4,8.3,10.6,,OVERALL,OVR
+01,AL,Alabama,2021,2021,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,13.5,12.3,14.8,,OVERALL,OVR
+01,AL,Alabama,2021,2021,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,15.1,13.8,16.4,,OVERALL,OVR
+01,AL,Alabama,2021,2021,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,23.0,21.3,24.9,,OVERALL,OVR
+01,AL,Alabama,2021,2021,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,22.4,20.7,24.1,,OVERALL,OVR
+01,AL,Alabama,2021,2021,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,29.9,28.2,31.7,,OVERALL,OVR
+01,AL,Alabama,2021,2021,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,31.5,29.8,33.3,,OVERALL,OVR
+01,AL,Alabama,2021,2021,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,40.6,38.6,42.7,,OVERALL,OVR
+01,AL,Alabama,2021,2021,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,39.9,37.9,41.8,,OVERALL,OVR
+01,AL,Alabama,2021,2021,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,17.9,16.2,19.6,,OVERALL,OVR
+01,AL,Alabama,2021,2021,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,17.2,15.7,18.9,,OVERALL,OVR
+01,AL,Alabama,2022,2022,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.7,8.5,11.0,,OVERALL,OVR
+01,AL,Alabama,2022,2022,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,9.6,8.5,10.9,,OVERALL,OVR
+01,AL,Alabama,2022,2022,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,8.3,7.4,9.4,,OVERALL,OVR
+01,AL,Alabama,2022,2022,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,9.4,8.4,10.5,,OVERALL,OVR
+01,AL,Alabama,2022,2022,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,13.6,12.4,14.9,,OVERALL,OVR
+01,AL,Alabama,2022,2022,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,15.5,14.3,16.9,,OVERALL,OVR
+01,AL,Alabama,2022,2022,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,24.6,22.7,26.6,,OVERALL,OVR
+01,AL,Alabama,2022,2022,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,24.0,22.2,25.9,,OVERALL,OVR
+01,AL,Alabama,2022,2022,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,27.8,26.0,29.7,,OVERALL,OVR
+01,AL,Alabama,2022,2022,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,29.1,27.3,30.9,,OVERALL,OVR
+01,AL,Alabama,2022,2022,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,38.4,36.3,40.5,,OVERALL,OVR
+01,AL,Alabama,2022,2022,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,38.3,36.3,40.3,,OVERALL,OVR
+01,AL,Alabama,2022,2022,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,16.2,14.6,18.0,,OVERALL,OVR
+01,AL,Alabama,2022,2022,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,15.6,14.1,17.3,,OVERALL,OVR
+13,GA,Georgia,2019,2019,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,8.2,7.3,9.2,,OVERALL,OVR
+13,GA,Georgia,2019,2019,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,8.3,7.4,9.3,,OVERALL,OVR
+13,GA,Georgia,2019,2019,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,7.0,6.3,7.9,,OVERALL,OVR
+13,GA,Georgia,2019,2019,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,7.4,6.6,8.3,,OVERALL,OVR
+13,GA,Georgia,2019,2019,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,11.3,10.3,12.3,,OVERALL,OVR
+13,GA,Georgia,2019,2019,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,12.0,11.0,13.0,,OVERALL,OVR
+13,GA,Georgia,2019,2019,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,17.1,15.8,18.5,,OVERALL,OVR
+13,GA,Georgia,2019,2019,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,17.0,15.8,18.4,,OVERALL,OVR
+13,GA,Georgia,2019,2019,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,27.4,25.8,29.1,,OVERALL,OVR
+13,GA,Georgia,2019,2019,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,27.9,26.2,29.5,,OVERALL,OVR
+13,GA,Georgia,2019,2019,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,33.4,31.5,35.3,,OVERALL,OVR
+13,GA,Georgia,2019,2019,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,33.1,31.3,35.0,,OVERALL,OVR
+13,GA,Georgia,2019,2019,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,16.7,15.4,18.2,,OVERALL,OVR
+13,GA,Georgia,2019,2019,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,16.3,15.0,17.7,,OVERALL,OVR
+13,GA,Georgia,2020,2020,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.4,8.5,10.5,,OVERALL,OVR
+13,GA,Georgia,2020,2020,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,9.5,8.6,10.6,,OVERALL,OVR
+13,GA,Georgia,2020,2020,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,6.2,5.6,7.0,,OVERALL,OVR
+13,GA,Georgia,2020,2020,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,6.6,5.9,7.4,,OVERALL,OVR
+13,GA,Georgia,2020,2020,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.8,10.0,11.6,,OVERALL,OVR
+13,GA,Georgia,2020,2020,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,12.3,11.3,13.3,,OVERALL,OVR
+13,GA,Georgia,2020,2020,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,17.5,16.2,18.9,,OVERALL,OVR
+13,GA,Georgia,2020,2020,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,17.2,16.0,18.5,,OVERALL,OVR
+13,GA,Georgia,2020,2020,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,24.5,23.1,26.1,,OVERALL,OVR
+13,GA,Georgia,2020,2020,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,24.8,23.4,26.3,,OVERALL,OVR
+13,GA,Georgia,2020,2020,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,34.3,32.5,36.1,,OVERALL,OVR
+13,GA,Georgia,2020,2020,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,34.3,32.5,36.0,,OVERALL,OVR
+13,GA,Georgia,2020,2020,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,16.3,14.9,17.7,,OVERALL,OVR
+13,GA,Georgia,2020,2020,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,15.8,14.5,17.1,,OVERALL,OVR
+13,GA,Georgia,2021,2021,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.8,9.7,11.9,,OVERALL,OVR
+13,GA,Georgia,2021,2021,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.6,9.6,11.7,,OVERALL,OVR
+13,GA,Georgia,2021,2021,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,6.2,5.5,7.0,,OVERALL,OVR
+13,GA,Georgia,2021,2021,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,6.6,5.9,7.4,,OVERALL,OVR
+13,GA,Georgia,2021,2021,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,11.5,10.6,12.5,,OVERALL,OVR
+13,GA,Georgia,2021,2021,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,12.3,11.3,13.3,,OVERALL,OVR
+13,GA,Georgia,2021,2021,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,18.0,16.7,19.3,,OVERALL,OVR
+13,GA,Georgia,2021,2021,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,17.7,16.5,19.0,,OVERALL,OVR
+13,GA,Georgia,2021,2021,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,23.1,21.8,24.5,,OVERALL,OVR
+13,GA,Georgia,2021,2021,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,23.7,22.4,25.1,,OVERALL,OVR
+13,GA,Georgia,2021,2021,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,34.2,32.5,36.0,,OVERALL,OVR
+13,GA,Georgia,2021,2021,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,33.9,32.2,35.6,,OVERALL,OVR
+13,GA,Georgia,2021,2021,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,15.6,14.3,17.0,,OVERALL,OVR
+13,GA,Georgia,2021,2021,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,15.0,13.8,16.4,,OVERALL,OVR
+13,GA,Georgia,2022,2022,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.6,8.6,10.6,,OVERALL,OVR
+13,GA,Georgia,2022,2022,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,9.6,8.7,10.6,,OVERALL,OVR
+13,GA,Georgia,2022,2022,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,6.6,6.0,7.3,,OVERALL,OVR
+13,GA,Georgia,2022,2022,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,7.1,6.5,7.9,,OVERALL,OVR
+13,GA,Georgia,2022,2022,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,11.0,10.3,11.9,,OVERALL,OVR
+13,GA,Georgia,2022,2022,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,12.1,11.2,13.0,,OVERALL,OVR
+13,GA,Georgia,2022,2022,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,19.4,18.1,20.7,,OVERALL,OVR
+13,GA,Georgia,2022,2022,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,19.2,18.0,20.5,,OVERALL,OVR
+13,GA,Georgia,2022,2022,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,23.2,21.9,24.5,,OVERALL,OVR
+13,GA,Georgia,2022,2022,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,23.8,22.6,25.1,,OVERALL,OVR
+13,GA,Georgia,2022,2022,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,37.4,35.8,39.1,,OVERALL,OVR
+13,GA,Georgia,2022,2022,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,37.0,35.4,38.7,,OVERALL,OVR
+13,GA,Georgia,2022,2022,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,12.8,11.7,14.0,,OVERALL,OVR
+13,GA,Georgia,2022,2022,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,12.5,11.5,13.7,,OVERALL,OVR
+36,NY,New York,2019,2019,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.1,9.4,10.9,,OVERALL,OVR
+36,NY,New York,2019,2019,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.1,9.4,10.8,,OVERALL,OVR
+36,NY,New York,2019,2019,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,5.2,4.8,5.7,,OVERALL,OVR
+36,NY,New York,2019,2019,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,5.8,5.3,6.3,,OVERALL,OVR
+36,NY,New York,2019,2019,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.5,8.8,10.2,,OVERALL,OVR
+36,NY,New York,2019,2019,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,10.5,9.8,11.3,,OVERALL,OVR
+36,NY,New York,2019,2019,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,15.4,14.5,16.3,,OVERALL,OVR
+36,NY,New York,2019,2019,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,15.3,14.4,16.2,,OVERALL,OVR
+36,NY,New York,2019,2019,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,27.0,25.9,28.3,,OVERALL,OVR
+36,NY,New York,2019,2019,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,27.2,26.1,28.4,,OVERALL,OVR
+36,NY,New York,2019,2019,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,27.2,26.0,28.4,,OVERALL,OVR
+36,NY,New York,2019,2019,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,27.1,26.0,28.2,,OVERALL,OVR
+36,NY,New York,2019,2019,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,13.0,12.2,14.0,,OVERALL,OVR
+36,NY,New York,2019,2019,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,12.7,11.8,13.5,,OVERALL,OVR
+36,NY,New York,2020,2020,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.2,9.5,10.9,,OVERALL,OVR
+36,NY,New York,2020,2020,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.1,9.4,10.8,,OVERALL,OVR
+36,NY,New York,2020,2020,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,4.4,4.0,4.8,,OVERALL,OVR
+36,NY,New York,2020,2020,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,5.0,4.6,5.5,,OVERALL,OVR
+36,NY,New York,2020,2020,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,9.2,8.6,9.9,,OVERALL,OVR
+36,NY,New York,2020,2020,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,11.4,10.9,12.0,,OVERALL,OVR
+36,NY,New York,2020,2020,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,16.9,16.1,17.9,,OVERALL,OVR
+36,NY,New York,2020,2020,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,16.8,15.9,17.7,,OVERALL,OVR
+36,NY,New York,2020,2020,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,25.2,24.2,26.2,,OVERALL,OVR
+36,NY,New York,2020,2020,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,25.6,24.6,26.6,,OVERALL,OVR
+36,NY,New York,2020,2020,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,26.5,25.3,27.6,,OVERALL,OVR
+36,NY,New York,2020,2020,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,26.3,25.3,27.4,,OVERALL,OVR
+36,NY,New York,2020,2020,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,12.3,11.5,13.2,,OVERALL,OVR
+36,NY,New York,2020,2020,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,12.0,11.2,12.8,,OVERALL,OVR
+36,NY,New York,2021,2021,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.8,10.2,11.3,,OVERALL,OVR
+36,NY,New York,2021,2021,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.7,10.2,11.3,,OVERALL,OVR
+36,NY,New York,2021,2021,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,4.9,4.5,5.3,,OVERALL,OVR
+36,NY,New York,2021,2021,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,5.5,5.1,5.9,,OVERALL,OVR
+36,NY,New York,2021,2021,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.2,9.7,10.7,,OVERALL,OVR
+36,NY,New York,2021,2021,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,11.4,10.9,12.0,,OVERALL,OVR
+36,NY,New York,2021,2021,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,17.2,16.5,17.8,,OVERALL,OVR
+36,NY,New York,2021,2021,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,17.0,16.4,17.6,,OVERALL,OVR
+36,NY,New York,2021,2021,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,25.3,24.5,26.1,,OVERALL,OVR
+36,NY,New York,2021,2021,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,25.8,25.0,26.6,,OVERALL,OVR
+36,NY,New York,2021,2021,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,29.0,28.1,29.9,,OVERALL,OVR
+36,NY,New York,2021,2021,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,29.1,28.3,30.0,,OVERALL,OVR
+36,NY,New York,2021,2021,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,12.4,11.8,13.0,,OVERALL,OVR
+36,NY,New York,2021,2021,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,12.0,11.5,12.6,,OVERALL,OVR
+36,NY,New York,2022,2022,AST02,Current asthma among adults,Asthma,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.3,9.7,11.0,,OVERALL,OVR
+36,NY,New York,2022,2022,AST02,Current asthma among adults,Asthma,BRFSS,CRDPREV,Crude Prevalence,%,10.3,9.6,11.0,,OVERALL,OVR
+36,NY,New York,2022,2022,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,4.6,4.2,5.1,,OVERALL,OVR
+36,NY,New York,2022,2022,COPD01,Chronic obstructive pulmonary disease among adults,Chronic Obstructive Pulmonary Disease,BRFSS,CRDPREV,Crude Prevalence,%,5.3,4.9,5.8,,OVERALL,OVR
+36,NY,New York,2022,2022,DIA01,Diabetes among adults,Diabetes,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,10.0,9.4,10.7,,OVERALL,OVR
+36,NY,New York,2022,2022,DIA01,Diabetes among adults,Diabetes,BRFSS,CRDPREV,Crude Prevalence,%,11.3,10.6,12.0,,OVERALL,OVR
+36,NY,New York,2022,2022,MEN02,Depression among adults,Mental Health,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,18.1,17.3,18.9,,OVERALL,OVR
+36,NY,New York,2022,2022,MEN02,Depression among adults,Mental Health,BRFSS,CRDPREV,Crude Prevalence,%,17.8,17.0,18.6,,OVERALL,OVR
+36,NY,New York,2022,2022,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,25.1,24.2,26.1,,OVERALL,OVR
+36,NY,New York,2022,2022,NPW06,No leisure-time physical activity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,25.6,24.7,26.6,,OVERALL,OVR
+36,NY,New York,2022,2022,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,30.3,29.2,31.4,,OVERALL,OVR
+36,NY,New York,2022,2022,NPW14,Obesity among adults,"Nutrition, Physical Activity, and Weight Status",BRFSS,CRDPREV,Crude Prevalence,%,30.1,29.1,31.2,,OVERALL,OVR
+36,NY,New York,2022,2022,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,AGEADJPREV,Age-adjusted Prevalence,%,11.5,10.8,12.3,,OVERALL,OVR
+36,NY,New York,2022,2022,TOB04,Current cigarette smoking among adults,Tobacco,BRFSS,CRDPREV,Crude Prevalence,%,11.3,10.5,12.0,,OVERALL,OVR
