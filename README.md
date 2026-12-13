@@ -39,13 +39,12 @@ The installer is incremental: it retains inherited schemas, adds p4, and seeds m
 5. Operator → Data & models: refresh a CDC URL or register ≥30 words of source text. The worker preserves versions, classifies, and checks the eligible training snapshot. Analyst-verified labels or changes to eligible source text trigger retraining, a frozen-holdout regression gate and activation if accepted.
 6. Test repeat requests, expired/old offers, payment failure and invalid roles. See `tests/test_workflows.py`, JUnit evidence and the use-case documentation for the tested alternatives.
 
-For deterministic source replay, use the frozen `part4_support/model/documents.json` texts with stable source URLs. Do not present edited test prose as newly observed CDC material. `public_sources.json` configures a bounded ten-minute refresh; `scripts/refresh_sources.py` runs an immediate real refresh. A normal `worker.py --once` drains queued work without scheduling new source polls.
+For deterministic source replay, use the frozen texts embedded in `parts/part3/Machine_Learning_Models/train_models.py` (read by `app.pipeline.load_part3_documents`) with stable source URLs. Do not present edited test prose as newly observed CDC material. `public_sources.json` configures a bounded ten-minute refresh; `scripts/refresh_sources.py` runs an immediate real refresh. A normal `worker.py --once` drains queued work without scheduling new source polls.
 
 ## Repository contents
 
 - `app/`: authenticated Flask interface, SQLAlchemy entities and reflected inherited insurance ORM, business transactions, pipeline.
 - `parts/part1`, `parts/part2`, `parts/part3`: exactly the 3, 17 and 5 original files supplied in the three submitted ZIPs. Original bytes are unchanged; only the Part I/II ZIP wrapper folders are omitted.
-- `part4_support/`: four model inputs used by Part IV, with provenance explained below. These are integration support files, not extra original Part II/III submissions.
 - `migrations/`: standalone Part IV DDL and role/integrity migration; ORM remains the schema source.
 - `scripts/`: initialization, startup, background worker, source refresh, performance verification, backup and recovery.
 - `tests/`: PostgreSQL integration, HTTP permissions, source versioning and model lifecycle checks.
@@ -84,7 +83,7 @@ The final Word report contains the real repository URL. The local submission ZIP
 
 The original 25 submission files are unchanged. `scripts/bootstrap.py` reads the seven required named installation sections directly from `parts/part3/Physical_Model/physical_model.sql`. It validates section presence and uniqueness before executing SQL. It does not execute the original cloud-verification or research-query sections, and it does not write another SQL copy.
 
-`part4_support/model/documents.json` is the 53-text JSON value embedded in the original training script. The deployment pipeline matches the original model bundle in vocabulary, IDF, coefficients and intercepts; metrics match its evaluation results. The fixed training/holdout split reproduces the original grouping and seed. Provenance checks are in `evidence/verification.json` under `model_extraction`, `original_parts` and `direct_part3_reuse`.
+The application reads the original `parts/part3/Machine_Learning_Models/machine_learning_models.joblib` bundle for its deployment classifier and evaluation results. It reads `FROZEN_DOCUMENTS_JSON` and `SEED` as AST literals from the original `train_models.py`, without importing or executing the training script. The original near-duplicate grouping and seeded grouped split are reconstructed in memory. Their 11 holdout document IDs match the previously retained split exactly. No model, text, metric or split input copies are shipped. Versioned model files generated during initialization/retraining remain runtime outputs, required by the registry and backup workflow. Verification is recorded under `direct_part3_model_reuse` in `evidence/verification.json`.
 
 # Part IV requirement coverage
 
@@ -97,7 +96,7 @@ The original 25 submission files are unchanged. `scripts/bootstrap.py` reads the
 | 2.3 Reuse trained model; data module and seamless retraining | Implemented and tested | Original Part III trained artifact, immutable model registry, supervised labels separated from suggestions, candidate gate, activation/rollback. A real source refresh succeeded. |
 | 2.4 Database connectivity and end-to-end application | Implemented and browser-verified | Flask + SQLAlchemy ORM + psycopg + PostgreSQL; five authenticated roles; original insurance tables written transactionally. |
 | ORM extra credit | Implemented | Fourteen declarative ORM classes plus reflected inherited business classes, transaction boundaries and bounded explicit queries. |
-| 2.5 Documentation, screenshots, query/ORM optimization | Complete | Word report, actual screenshots, 26 integration tests, two-SELECT research request, seven-plan synthetic benchmark, immutable snapshots with explained redundancy. |
+| 2.5 Documentation, screenshots, query/ORM optimization | Complete | Word report, actual screenshots, 29 integration tests, two-SELECT research request, seven-plan synthetic benchmark, immutable snapshots with explained redundancy. |
 | 2.6 Final reference architecture across business/application/DIKW/infrastructure | Complete | Four-domain diagram, foundational principles, planning/delivery/operating methods, governance responsibilities and mechanisms. |
 | 2.6 Quality, leakage/loss prevention, lifecycle and bias/accountability | Implemented/documented to course scope | RLS and service role, role/owner checks, hash provenance, immutable audit/model/offer history, human approval, model scope limits and verified backup/restore. |
 | Deliverable: Microsoft Word report | Complete | docs/Insurance_Final_Project_Report.docx; rendered and visually reviewed. |
