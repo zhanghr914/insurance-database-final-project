@@ -1,0 +1,4 @@
+FIPS,ST,STATE,ST_ABBR,COUNTY,LOCATION,E_TOTPOP,EP_POV150,EP_UNEMP,EP_AGE65,RPL_THEMES,_source_file,_source_line
+01073,01,Alabama,AL,Jefferson County,"Jefferson County, Alabama",672265,24.6,5.4,16.3,0.5152,raw/svi2022_Alabama_county.csv,38
+13121,13,Georgia,GA,Fulton County,"Fulton County, Georgia",1061944,20.1,5.4,12.2,0.3228,raw/svi2022_Georgia_county.csv,61
+36001,36,New York,NY,Albany County,"Albany County, New York",315041,18.4,5.2,17.5,0.4754,raw/svi2022_NewYork_county.csv,2
