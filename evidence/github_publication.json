@@ -1,0 +1,11 @@
+{
+  "repository_url": "https://github.com/zhanghr914/insurance-database-final-project",
+  "visibility": "public",
+  "verification_method": "Unauthenticated git clone followed by SHA-256 comparison with every tracked local source file.",
+  "baseline_commit": "2a1e81c5f2d8f72352610886f84cf55f4eef7876",
+  "baseline_files_compared": 364,
+  "missing_files": [],
+  "different_files": [],
+  "verified_at_utc": "2026-12-13T16:32:26.703464+00:00",
+  "note": "Final report and publication metadata are updated after this baseline verification and checked again before delivery."
+}
