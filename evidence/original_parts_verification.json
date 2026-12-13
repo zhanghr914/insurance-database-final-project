@@ -1,0 +1,165 @@
+{
+  "source_zip_sha256": {
+    "zhang_wang_p1_su26.zip": "6297f7b5a09f68e20dfbf4bacde770d4e21cd0a795e1048e158c9386499f61e3",
+    "zhang_wang_p2_su26.zip": "8830241b8cfb67e48bc1f323baab9f16e1c6adea9e6b826c3b35854f0bc81532",
+    "zhang_wang_p3_su26.zip": "ec7651af3ee4fda27478ba1699189d9fa10f67ab82249f61c6d9858f825908ce"
+  },
+  "files": [
+    {
+      "part": 1,
+      "zip_member": "zhang_wang_p1_su26/Insurance-Part1-Report.docx",
+      "repository_path": "parts/part1/Insurance-Part1-Report.docx",
+      "sha256": "d29f72f8ff3ab3dd66983ffed359531542e6566bc4ae7063dd317116286f69e0"
+    },
+    {
+      "part": 1,
+      "zip_member": "zhang_wang_p1_su26/Insurance-ER-Model.drawio",
+      "repository_path": "parts/part1/Insurance-ER-Model.drawio",
+      "sha256": "0262b5e7e7f7e56490e0c9958825bc34c1026c1904d0b1253b5f2b3050593e15"
+    },
+    {
+      "part": 1,
+      "zip_member": "zhang_wang_p1_su26/Insurance-ER-Diagrams.pdf",
+      "repository_path": "parts/part1/Insurance-ER-Diagrams.pdf",
+      "sha256": "38ca270e13f559dca16ad5a7feecc421b5b6f9ab5076dce1b9d85074c0a383e4"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/01_logical_model/Insurance_Hybrid_Model.dbml",
+      "repository_path": "parts/part2/01_logical_model/Insurance_Hybrid_Model.dbml",
+      "sha256": "e5b3eb242f6281a7e1c2270e7c4d453c5d7e27d70e4fe90a687af5bce2f2d1e1"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/01_logical_model/full_model.svg",
+      "repository_path": "parts/part2/01_logical_model/full_model.svg",
+      "sha256": "18aef7a012bf117fda7b4862ea89bb452859550c6f0ad7249b719ed71bd76b84"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/01_logical_model/hybrid_extension.svg",
+      "repository_path": "parts/part2/01_logical_model/hybrid_extension.svg",
+      "sha256": "d43038d1cc00e70e8ae2a2fef1f594325bc8389c5b50e326337b45bddae0151c"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/curated/cdi_observations.csv",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/curated/cdi_observations.csv",
+      "sha256": "077ef4751ecc4c5c27f9c1a03db8c75b62814ba8ba10b590a97159255552f3be"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/curated/svi_document_text.txt",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/curated/svi_document_text.txt",
+      "sha256": "fdba9c96fd78eb0201a419effe3e43fc5cadbb14c783e0d773a1ed46907e4ebf"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/curated/svi_selected_counties.csv",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/curated/svi_selected_counties.csv",
+      "sha256": "31c3c24f0c3d9ca7a7852158ee4afe19118ed89af77b0c2a5e78f0aecc9d8e87"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/documents/svi2022_documentation.pdf",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/documents/svi2022_documentation.pdf",
+      "sha256": "6c4624626626fb5e9d614647a0020ad8d08474b43673256ef38e04f8b6fb0051"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/documents/synthetic_claim_note.txt",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/documents/synthetic_claim_note.txt",
+      "sha256": "4680bc1b37fab61a8807f51f7959c6e947a528969c569ca4450830fe17f1a913"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/metadata/asset_catalog.json",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/metadata/asset_catalog.json",
+      "sha256": "dc86993e198015902628deda41eab06920e7d9cb631fe6b632dc039c2f240ba1"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/metadata/cdi_source_metadata.json",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/metadata/cdi_source_metadata.json",
+      "sha256": "04fef7a69f2ccb40ad20cc9ee1e12c8976e8e4e36d2a77174f4007d2af31ca16"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/metadata/source_manifest.json",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/metadata/source_manifest.json",
+      "sha256": "48c0907ea8bc5611d001e3aa76000a86c6b1427021fe85919d60aef3bd7bce24"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/cdi_2019_2022.json",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/cdi_2019_2022.json",
+      "sha256": "081c9e02f220ae862f84ef25788fce7b8d33d20fbc03945fc8474516b92619a0"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/svi2022_Alabama_county.csv",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_Alabama_county.csv",
+      "sha256": "a827af87a548eff6b8b8ccd7db060fc0036c17a92cdfc43ef2296d283f482d51"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/svi2022_Georgia_county.csv",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_Georgia_county.csv",
+      "sha256": "84cc93bf7c95fe6a46fff3d97a7448249ad7d29aab91cc954d5eb2b4ec432972"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/svi2022_NewYork_county.csv",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_NewYork_county.csv",
+      "sha256": "be9f75e46a4ead939aacc4af91de805417e129add332df4846619b110370be23"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake_data_flow.png",
+      "repository_path": "parts/part2/02_data_lake_design_implementation/lake_data_flow.png",
+      "sha256": "834a28a15d8717cf74412fc71a0dbb8c58ce0fa692944c1492611c108a4b4d61"
+    },
+    {
+      "part": 2,
+      "zip_member": "zhang_wang_p2_su26/03_report/Insurance_Project2_Report.docx",
+      "repository_path": "parts/part2/03_report/Insurance_Project2_Report.docx",
+      "sha256": "a9efbb060495efb8267190d6b903d26ace82bd9b7434d20ab5c87ab5cff0f942"
+    },
+    {
+      "part": 3,
+      "zip_member": "Machine_Learning_Models/machine_learning_models.joblib",
+      "repository_path": "parts/part3/Machine_Learning_Models/machine_learning_models.joblib",
+      "sha256": "65a50017633df499aa1f2c7f31b747a5388c95afec2ae3d29fb112874af0667f"
+    },
+    {
+      "part": 3,
+      "zip_member": "Machine_Learning_Models/train_models.py",
+      "repository_path": "parts/part3/Machine_Learning_Models/train_models.py",
+      "sha256": "4ec08aee772fb7279e427da5968aa9a9fdc54b408a9c1389da66b9c8c80bcba2"
+    },
+    {
+      "part": 3,
+      "zip_member": "Physical_Model/physical_model.sql",
+      "repository_path": "parts/part3/Physical_Model/physical_model.sql",
+      "sha256": "ae96faca9984e99b1d780c1c2ae84406863c75e281186855e38840eda5b0b0de"
+    },
+    {
+      "part": 3,
+      "zip_member": "Physical_Model/physical_model.svg",
+      "repository_path": "parts/part3/Physical_Model/physical_model.svg",
+      "sha256": "aada95404884afb7fa54bd589ee26cae18144e8253d11ee473d2ca683b0d1f88"
+    },
+    {
+      "part": 3,
+      "zip_member": "Report/Insurance_Project3_Report.docx",
+      "repository_path": "parts/part3/Report/Insurance_Project3_Report.docx",
+      "sha256": "8378ea08bf06e0e4241f39770d0282c307a4c182e13f514f581ddef12b6856ef"
+    }
+  ],
+  "counts": {
+    "part1": 3,
+    "part2": 17,
+    "part3": 5
+  },
+  "verification": "Every retained original file is byte-identical to its ZIP member; only the outer Part 1/2 ZIP folder is omitted."
+}
