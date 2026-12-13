@@ -94,7 +94,7 @@ table(['Part IV requirement','Implemented evidence'],[
  ['2.4 Database application / ORM','Authenticated Flask application; mapped p4 entities and reflected insurance ORM; transactional writes.'],
  ['2.5 Execution and optimization','Actual screenshots, PostgreSQL tests, query counts, execution plans and recovery evidence.'],
  ['2.6 Reference architecture','Business, application, DIKW, infrastructure, principles, methods and governance.']], [1.65,4.85])
-q=p('Implementation and evidence are local; the prior Part II/III cloud deployment is retained. All customers, prices, payments and policies in this demonstration are synthetic.');note(q,'Jean-Claude Franchitti, Database Systems Project Part IV, “End-to-End Solution Design and Implementation,” pp. 2–3; grading and deliverables, pp. 3–4, Fall 2026 course specification.')
+q=p('Implementation and evidence are local; the supplied Parts I–III files are preserved byte for byte. All customers, prices, payments and policies in this demonstration are synthetic.');note(q,'Jean-Claude Franchitti, Database Systems Project Part IV, “End-to-End Solution Design and Implementation,” pp. 2–3; grading and deliverables, pp. 3–4, Fall 2026 course specification.')
 if status.get('github_publication_verified'):
     repository_link()
 else:p('Submission status: GitHub publication awaits an account connection. The complete Parts I–IV repository is prepared locally; a verified, grader-accessible GitHub URL must be inserted before final submission.')
@@ -102,9 +102,9 @@ else:p('Submission status: GitHub publication awaits an account connection. The 
 page('1. Continuity from Parts I–III')
 p('The enterprise remains the group-insurance business defined in the original proposal. Existing customer/party roles, employer membership, product, policy, premium and claims structures remain intact. The final program implements a focused workflow rather than replacing the enterprise model.')
 table(['Stage','Retained artifact','Part IV integration'],[
- ['Part I','51 insurance business entities; ER model and case analysis','Original ProductGuideline and Contract structures receive application writes; Owner, Payer and Insured remain distinct.'],
- ['Part II','12 lake tables; 180 aggregate observations; 10 cataloged files','Public statistics and source provenance remain available without being treated as individual diagnoses.'],
- ['Part III','7 p3 tables; 37 CDC texts; 16 pages from one SVI PDF; trained pipelines','Original trained logistic pipeline is imported and hash-verified. Its topic suggestions populate research tasks.'],
+ ['Part I','3 original files: Word report, Draw.io ER model and diagram PDF','Original ProductGuideline and Contract structures receive application writes; Owner, Payer and Insured remain distinct.'],
+ ['Part II','17 original files: logical model, data lake and Word report','Public statistics and source provenance remain available without being treated as individual diagnoses.'],
+ ['Part III','5 original files: complete SQL, diagram, model bundle, training script and report','Original trained logistic pipeline is imported and hash-verified. Its topic suggestions populate research tasks.'],
  ['Part IV','14 p4 application tables','Adds source/model versions, approvals, quote snapshots, applications, jobs and append-only audit.']], [0.65,2.65,3.2])
 picture('docs/data_model.png','Figure 1. Selected data relationships. Full keys, checks and types are in migrations/01_part4_schema.sql.',5.0)
 p('The original analytical task is editorial topic routing, not prediction of individual disease, premiums or claims losses. A reviewed educational-guidance update is the operational outcome supported by these data. The separate synthetic ratebook supplies demonstration prices.')
@@ -139,7 +139,7 @@ table(['Step','Implemented behavior'],[
 h('Actual external-source verification')
 result=live[-1]
 p(f"A live CDC refresh completed as job {result['job_id']}: status {result['status']}, document version {result['result'].get('document_id')}, created={result['result'].get('created')}. It activated model {result['result'].get('model_id')} after the regression gate and scored {result['result'].get('scored')} current text units. The downloaded page and new extraction are distinct from the frozen Part III snapshot; this does not assert that the publisher changed a medical recommendation.")
-p('Source text/model artifacts are content-addressed or hash-verified. Original HTML/PDF and historical manifests remain under parts/. The final snapshot contains only referenced runtime files; unreferenced test artifacts and session secrets are excluded. See evidence/live_source_refresh.json and backup_restore.json.')
+p('Source text/model artifacts are content-addressed or hash-verified. Supplied PDFs and source metadata remain in the original submissions; the Part III training script embeds all 53 frozen texts. The final snapshot contains only referenced runtime files; unreferenced test artifacts and session secrets are excluded. See evidence/live_source_refresh.json and backup_restore.json.')
 
 page('5. Reused learning model and safe retraining')
 p('The imported Part III deployment artifact is TF-IDF plus multinomial logistic regression. It routes articles to diabetes, respiratory or lifestyle research. Original labels are weak publisher-family labels; the prior 26/11 grouped evaluation and limitations are retained. SVI methodology pages remain out of domain, and zero-recognized-vocabulary texts are marked methodology_or_unknown.')
@@ -162,7 +162,7 @@ table(['Workload','Before','After','Validation'],[[f"{b['rows']:,} synthetic row
 p(f"A covering status/id index uses {b['index_bytes']:,} bytes in this experiment. Times are warm local PostgreSQL execution medians, not browser latency, cloud measurements or business savings. The benchmark uses p4bench, separate from the real application and ML corpus. Complete EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) plans are retained in evidence/verification.json.")
 
 page('7. Final reference architecture')
-picture('docs/reference_architecture.png','Figure 5. Final reference architecture. Solid local components were exercised; the earlier Supabase deployment is retained as an explicitly separate historical boundary.',6.35)
+picture('docs/reference_architecture.png','Figure 5. Final reference architecture. Solid local components were exercised; Supabase is an explicitly separate historical boundary.',6.35)
 p('Foundational principles are: retain source truth; separate public evidence from synthetic/customer facts; preserve transactional correctness; keep versioned decisions reproducible; limit model decision power; apply least privilege; and grow only when measured need justifies added infrastructure.')
 p('DIKW mapping: raw public documents are Data; source-linked classifications and standardized records are Information; an analyst’s verified interpretation and approved guidance provide limited operational Knowledge; the accountable decision to publish that guidance and use it in a customer workflow applies that knowledge as Wisdom. This is a business decision trail, not a claim that a topic model discovers medical truth.')
 
@@ -204,17 +204,17 @@ h('Start the application')
 p('Use Python 3.12 and Docker Desktop. From the repository root, start the loopback-only PostgreSQL service with docker compose up -d db; create a virtual environment and install requirements.txt; run scripts/bootstrap.py; then run scripts/serve.py and scripts/worker.py in separate terminals. Open http://127.0.0.1:5084. README.md contains exact commands and test-database setup.')
 p('Fixture roles are customer, analyst, approver, underwriter and operator. The documented local-only sample password is CourseDemo!2026 unless DEMO_PASSWORD was set before bootstrap. Runtime signing secrets are generated locally and excluded from the submission. The optional compose service uses loopback-bound trust authentication for synthetic local work; do not expose it or reuse it for real records.')
 h('Repository layout and recovery')
-p('parts/ preserves final Parts I–III artifacts and the original proposal. app/ and migrations/ contain Part IV software and DDL. docs/ provides this Word report and editable diagrams. evidence/ contains actual execution results. demo_snapshot/ contains the frozen public/synthetic PostgreSQL dump and the exact referenced runtime files. Restoring a snapshot also requires those runtime files; copying only the database is insufficient for model loading.')
+p('parts/ preserves the 25 original ZIP files (3/17/5), unchanged. part4_support/ holds 11 extracted runtime inputs with provenance. app/ and migrations/ contain Part IV code and DDL; docs/ and evidence/ hold the report, diagrams and results. Recovery requires both demo_snapshot/database.dump and its referenced runtime files.')
 h('GitHub publication')
 if status.get('github_publication_verified'):
     repository_link()
-    p('All final Parts I–IV were published with their original directory structure. A public unauthenticated clone matched all 364 initially uploaded files byte for byte. Publication verification is recorded in evidence/github_publication.json.')
+    p('The 25 original files match the supplied ZIP members byte for byte; see evidence/original_parts_verification.json. Only the outer Part I/II ZIP folders are omitted. Part IV support is separate.')
 else:
     p('Outstanding external requirement: GitHub publication is not verified because no connected account or authorized repository was available during preparation. The complete local repository is ready to publish. This is not a fabricated remote link, and the final submission must not be considered ready until a real, grader-accessible GitHub URL is inserted here.')
 h('Final delivery rules')
 p('Submit one ZIP named zhang_wang_final-project_fa26.zip via Brightspace by December 18, 2026, end of day, as specified by the instructor. The report must be Microsoft Word, include this documentation and screenshots, and clearly identify the GitHub software link covering final Parts I–IV. The prepared archive has not been submitted to Brightspace. Part IV is graded as the course final exam.')
 h('Limits of the demonstrated result')
-p('Part IV was verified locally; prior Supabase artifacts remain separate. Prices, payments and policies are synthetic. Production use requires independent model evaluation, secure deployment, real identity/payment integration and the insurer’s complete business rules.')
+p('Part IV was verified locally with synthetic prices, payments and policies. Production use requires independent model evaluation, secure deployment, real identity/payment integration and complete insurer rules.')
 
 note_part._blob=etree.tostring(notes,xml_declaration=True,encoding='UTF-8',standalone=True)
 target=ROOT/'docs/Insurance_Final_Project_Report.docx';d.save(target)
