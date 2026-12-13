@@ -1,0 +1,913 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Insurance enterprise logical model</title><style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:20px;color:#172033}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#e2e8f0}section{margin:40px 0}a{color:#164e9b}code{font-size:14px}nav{columns:3}h1,h2{color:#000}</style><h1>Insurance enterprise hybrid logical model</h1><p>PostgreSQL on Supabase. 51 insurance business tables and 12 hybrid data tables. PK and FK relationships are listed explicitly. Question marks in diagrams indicate nullable attributes. Crow endpoints indicate many children; actual minimum participation is governed by constraints and business rules. See SQL for exclusion constraints, triggers and access control.</p><p><a href="hybrid_extension.svg">Hybrid extension ER diagram</a> | <a href="full_model.svg">Complete ER diagram</a> | <a href="architecture.svg">Reference architecture</a></p><nav>
+<a href="#insurance.company">insurance.company</a><br>
+<a href="#insurance.address">insurance.address</a><br>
+<a href="#insurance.party">insurance.party</a><br>
+<a href="#insurance.person">insurance.person</a><br>
+<a href="#insurance.party_address">insurance.party_address</a><br>
+<a href="#insurance.party_alias">insurance.party_alias</a><br>
+<a href="#insurance.party_relationship">insurance.party_relationship</a><br>
+<a href="#insurance.account">insurance.account</a><br>
+<a href="#insurance.account_alias">insurance.account_alias</a><br>
+<a href="#insurance.account_relationship">insurance.account_relationship</a><br>
+<a href="#insurance.account_member">insurance.account_member</a><br>
+<a href="#insurance.billing_account">insurance.billing_account</a><br>
+<a href="#insurance.line_of_business">insurance.line_of_business</a><br>
+<a href="#insurance.billing_route">insurance.billing_route</a><br>
+<a href="#insurance.administrator">insurance.administrator</a><br>
+<a href="#insurance.account_admin_assignment">insurance.account_admin_assignment</a><br>
+<a href="#insurance.associate">insurance.associate</a><br>
+<a href="#insurance.license">insurance.license</a><br>
+<a href="#insurance.writing_number">insurance.writing_number</a><br>
+<a href="#insurance.writing_authorization">insurance.writing_authorization</a><br>
+<a href="#insurance.manager_contract">insurance.manager_contract</a><br>
+<a href="#insurance.manager_upline">insurance.manager_upline</a><br>
+<a href="#insurance.account_service">insurance.account_service</a><br>
+<a href="#insurance.associate_relationship">insurance.associate_relationship</a><br>
+<a href="#insurance.commission_beneficiary">insurance.commission_beneficiary</a><br>
+<a href="#insurance.geographic_unit">insurance.geographic_unit</a><br>
+<a href="#insurance.associate_geography">insurance.associate_geography</a><br>
+<a href="#insurance.product_series">insurance.product_series</a><br>
+<a href="#insurance.product_plan">insurance.product_plan</a><br>
+<a href="#insurance.product_rider">insurance.product_rider</a><br>
+<a href="#insurance.product_guideline">insurance.product_guideline</a><br>
+<a href="#insurance.account_plan">insurance.account_plan</a><br>
+<a href="#insurance.contract">insurance.contract</a><br>
+<a href="#insurance.contract_party_role">insurance.contract_party_role</a><br>
+<a href="#insurance.contract_benefit">insurance.contract_benefit</a><br>
+<a href="#insurance.benefit_party_role">insurance.benefit_party_role</a><br>
+<a href="#insurance.contract_premium">insurance.contract_premium</a><br>
+<a href="#insurance.commission_allocation">insurance.commission_allocation</a><br>
+<a href="#insurance.production_credit">insurance.production_credit</a><br>
+<a href="#insurance.underwriting_review">insurance.underwriting_review</a><br>
+<a href="#insurance.contract_status_event">insurance.contract_status_event</a><br>
+<a href="#insurance.invoice">insurance.invoice</a><br>
+<a href="#insurance.invoice_line">insurance.invoice_line</a><br>
+<a href="#insurance.payment">insurance.payment</a><br>
+<a href="#insurance.payment_application">insurance.payment_application</a><br>
+<a href="#insurance.claim">insurance.claim</a><br>
+<a href="#insurance.claim_benefit">insurance.claim_benefit</a><br>
+<a href="#insurance.claim_event">insurance.claim_event</a><br>
+<a href="#insurance.claim_document">insurance.claim_document</a><br>
+<a href="#insurance.billing_service_agreement">insurance.billing_service_agreement</a><br>
+<a href="#insurance.contract_agreement">insurance.contract_agreement</a><br>
+<a href="#lake.data_source">lake.data_source</a><br>
+<a href="#lake.dataset">lake.dataset</a><br>
+<a href="#lake.data_asset">lake.data_asset</a><br>
+<a href="#lake.ingestion_run">lake.ingestion_run</a><br>
+<a href="#lake.asset_lineage">lake.asset_lineage</a><br>
+<a href="#lake.geography">lake.geography</a><br>
+<a href="#lake.indicator">lake.indicator</a><br>
+<a href="#lake.observation">lake.observation</a><br>
+<a href="#lake.dataset_document">lake.dataset_document</a><br>
+<a href="#lake.product_dataset">lake.product_dataset</a><br>
+<a href="#lake.account_geography">lake.account_geography</a><br>
+<a href="#lake.claim_document_asset">lake.claim_document_asset</a><br>
+</nav>
+<section id="insurance.company"><h2>insurance.company</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>company_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>company_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>company_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_company PRIMARY KEY (company_id)
+CONSTRAINT uq_company_1 UNIQUE (company_code)</pre></section>
+<section id="insurance.address"><h2>insurance.address</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>address_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>address_key</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>line1</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>line2</td><td>VARCHAR(255)</td><td>True</td><td></td></tr>
+<tr><td>city</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>state_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>postal_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>country_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_address PRIMARY KEY (address_id)
+CONSTRAINT uq_address_1 UNIQUE (address_key)</pre></section>
+<section id="insurance.party"><h2>insurance.party</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>party_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>party_kind</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>display_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_party PRIMARY KEY (party_id)
+CONSTRAINT ck_party_kind CHECK (party_kind IN (&#x27;Person&#x27;,&#x27;Organization&#x27;,&#x27;Trust&#x27;))</pre></section>
+<section id="insurance.person"><h2>insurance.person</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>party_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>given_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>family_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>birth_date</td><td>DATE</td><td>True</td><td></td></tr>
+<tr><td>preferred_language</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_person PRIMARY KEY (party_id)
+CONSTRAINT fk_person_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)</pre></section>
+<section id="insurance.party_address"><h2>insurance.party_address</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>party_address_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>address_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>address_use</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+<li>address_id → <a href="#insurance.address">insurance.address</a> (address_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_party_address PRIMARY KEY (party_address_id)
+CONSTRAINT uq_party_address_1 UNIQUE (party_id, address_id, address_use, valid_from)
+CONSTRAINT fk_party_address_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT fk_party_address_address_id FOREIGN KEY (address_id) REFERENCES insurance.address (address_id)
+CONSTRAINT ck_party_address_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.party_alias"><h2>insurance.party_alias</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>party_alias_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>source_system</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>source_row_key</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>original_payload</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_party_alias PRIMARY KEY (party_alias_id)
+CONSTRAINT uq_party_alias_1 UNIQUE (source_system, source_row_key)
+CONSTRAINT fk_party_alias_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)</pre></section>
+<section id="insurance.party_relationship"><h2>insurance.party_relationship</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>party_relationship_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>from_party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>to_party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>relationship_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>from_party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+<li>to_party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_party_relationship PRIMARY KEY (party_relationship_id)
+CONSTRAINT uq_party_relationship_1 UNIQUE (from_party_id, to_party_id, relationship_type, valid_from)
+CONSTRAINT fk_party_relationship_from_party_id FOREIGN KEY (from_party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT fk_party_relationship_to_party_id FOREIGN KEY (to_party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT ck_party_relationship_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.account"><h2>insurance.account</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>company_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>location_address_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>account_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>normalized_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>established_on</td><td>DATE</td><td>True</td><td></td></tr>
+<tr><td>status</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>company_id → <a href="#insurance.company">insurance.company</a> (company_id)</li>
+<li>location_address_id → <a href="#insurance.address">insurance.address</a> (address_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account PRIMARY KEY (account_id)
+CONSTRAINT uq_account_1 UNIQUE (company_id, normalized_name, location_address_id)
+CONSTRAINT fk_account_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)
+CONSTRAINT fk_account_location_address_id FOREIGN KEY (location_address_id) REFERENCES insurance.address (address_id)</pre></section>
+<section id="insurance.account_alias"><h2>insurance.account_alias</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_alias_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>source_system</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>source_row_key</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>original_payload</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>match_decision</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>imported_at</td><td>TIMESTAMP(0) WITHOUT TIME ZONE</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account_alias PRIMARY KEY (account_alias_id)
+CONSTRAINT uq_account_alias_1 UNIQUE (source_system, source_row_key)
+CONSTRAINT fk_account_alias_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)</pre></section>
+<section id="insurance.account_relationship"><h2>insurance.account_relationship</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_relationship_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>member_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>master_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>relationship_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>program_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>member_account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>master_account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account_relationship PRIMARY KEY (account_relationship_id)
+CONSTRAINT uq_account_relationship_1 UNIQUE (member_account_id, master_account_id, relationship_type, program_code, valid_from)
+CONSTRAINT fk_account_relationship_member_account_id FOREIGN KEY (member_account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_account_relationship_master_account_id FOREIGN KEY (master_account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT ck_account_relationship_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)
+CONSTRAINT ck_account_distinct CHECK (member_account_id &lt;&gt; master_account_id)</pre></section>
+<section id="insurance.account_member"><h2>insurance.account_member</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_member_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>member_person_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>member_class</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>member_person_id → <a href="#insurance.person">insurance.person</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account_member PRIMARY KEY (account_member_id)
+CONSTRAINT uq_account_member_1 UNIQUE (account_id, member_person_id, valid_from)
+CONSTRAINT fk_account_member_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_account_member_member_person_id FOREIGN KEY (member_person_id) REFERENCES insurance.person (party_id)
+CONSTRAINT ck_account_member_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.billing_account"><h2>insurance.billing_account</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>billing_account_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>mailing_address_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>responsible_account_id</td><td>BIGINT</td><td>True</td><td></td></tr>
+<tr><td>billing_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>billing_reference</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>mailing_address_id → <a href="#insurance.address">insurance.address</a> (address_id)</li>
+<li>responsible_account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_billing_account PRIMARY KEY (billing_account_id)
+CONSTRAINT uq_billing_account_1 UNIQUE (billing_reference)
+CONSTRAINT fk_billing_account_mailing_address_id FOREIGN KEY (mailing_address_id) REFERENCES insurance.address (address_id)
+CONSTRAINT fk_billing_account_responsible_account_id FOREIGN KEY (responsible_account_id) REFERENCES insurance.account (account_id)</pre></section>
+<section id="insurance.line_of_business"><h2>insurance.line_of_business</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>line_of_business_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>line_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_line_of_business PRIMARY KEY (line_of_business_id)
+CONSTRAINT uq_line_of_business_1 UNIQUE (line_code)</pre></section>
+<section id="insurance.billing_route"><h2>insurance.billing_route</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>billing_route_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>billing_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>line_of_business_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>employee_class</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>billing_account_id → <a href="#insurance.billing_account">insurance.billing_account</a> (billing_account_id)</li>
+<li>line_of_business_id → <a href="#insurance.line_of_business">insurance.line_of_business</a> (line_of_business_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_billing_route PRIMARY KEY (billing_route_id)
+CONSTRAINT uq_billing_route_1 UNIQUE (account_id, line_of_business_id, employee_class, valid_from)
+CONSTRAINT fk_billing_route_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_billing_route_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id)
+CONSTRAINT fk_billing_route_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)
+CONSTRAINT ck_billing_route_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.administrator"><h2>insurance.administrator</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>administrator_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>person_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>business_email</td><td>VARCHAR(255)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>person_id → <a href="#insurance.person">insurance.person</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_administrator PRIMARY KEY (administrator_id)
+CONSTRAINT uq_administrator_1 UNIQUE (person_id)
+CONSTRAINT fk_administrator_person_id FOREIGN KEY (person_id) REFERENCES insurance.person (party_id)</pre></section>
+<section id="insurance.account_admin_assignment"><h2>insurance.account_admin_assignment</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_admin_assignment_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>administrator_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>line_of_business_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>admin_role</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>administrator_id → <a href="#insurance.administrator">insurance.administrator</a> (administrator_id)</li>
+<li>line_of_business_id → <a href="#insurance.line_of_business">insurance.line_of_business</a> (line_of_business_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account_admin_assignment PRIMARY KEY (account_admin_assignment_id)
+CONSTRAINT uq_account_admin_assignment_1 UNIQUE (account_id, administrator_id, line_of_business_id, admin_role, valid_from)
+CONSTRAINT fk_account_admin_assignment_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_account_admin_assignment_administrator_id FOREIGN KEY (administrator_id) REFERENCES insurance.administrator (administrator_id)
+CONSTRAINT fk_account_admin_assignment_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)
+CONSTRAINT ck_account_admin_assignment_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.associate"><h2>insurance.associate</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>associate_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>person_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>associate_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>tenure_date</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>person_id → <a href="#insurance.person">insurance.person</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_associate PRIMARY KEY (associate_id)
+CONSTRAINT uq_associate_1 UNIQUE (associate_code)
+CONSTRAINT uq_associate_2 UNIQUE (person_id)
+CONSTRAINT fk_associate_person_id FOREIGN KEY (person_id) REFERENCES insurance.person (party_id)</pre></section>
+<section id="insurance.license"><h2>insurance.license</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>license_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>line_of_business_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>state_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>license_number</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>issued_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>expires_on</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+<li>line_of_business_id → <a href="#insurance.line_of_business">insurance.line_of_business</a> (line_of_business_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_license PRIMARY KEY (license_id)
+CONSTRAINT uq_license_1 UNIQUE (state_code, license_number, line_of_business_id, issued_on)
+CONSTRAINT fk_license_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT fk_license_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)</pre></section>
+<section id="insurance.writing_number"><h2>insurance.writing_number</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>writing_number_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>company_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>number_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>issued_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>terminated_on</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+<li>company_id → <a href="#insurance.company">insurance.company</a> (company_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_writing_number PRIMARY KEY (writing_number_id)
+CONSTRAINT uq_writing_number_1 UNIQUE (company_id, number_code)
+CONSTRAINT fk_writing_number_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT fk_writing_number_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)</pre></section>
+<section id="insurance.writing_authorization"><h2>insurance.writing_authorization</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>writing_authorization_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>writing_number_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>license_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>writing_number_id → <a href="#insurance.writing_number">insurance.writing_number</a> (writing_number_id)</li>
+<li>license_id → <a href="#insurance.license">insurance.license</a> (license_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_writing_authorization PRIMARY KEY (writing_authorization_id)
+CONSTRAINT uq_writing_authorization_1 UNIQUE (writing_number_id, license_id, valid_from)
+CONSTRAINT fk_writing_authorization_writing_number_id FOREIGN KEY (writing_number_id) REFERENCES insurance.writing_number (writing_number_id)
+CONSTRAINT fk_writing_authorization_license_id FOREIGN KEY (license_id) REFERENCES insurance.license (license_id)
+CONSTRAINT ck_writing_authorization_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.manager_contract"><h2>insurance.manager_contract</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>manager_contract_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>writing_number_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>sit_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>jurisdiction_state</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>writing_number_id → <a href="#insurance.writing_number">insurance.writing_number</a> (writing_number_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_manager_contract PRIMARY KEY (manager_contract_id)
+CONSTRAINT uq_manager_contract_1 UNIQUE (writing_number_id, sit_code, valid_from)
+CONSTRAINT fk_manager_contract_writing_number_id FOREIGN KEY (writing_number_id) REFERENCES insurance.writing_number (writing_number_id)
+CONSTRAINT ck_manager_contract_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.manager_upline"><h2>insurance.manager_upline</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>manager_upline_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>manager_contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>upline_associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>level_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>manager_contract_id → <a href="#insurance.manager_contract">insurance.manager_contract</a> (manager_contract_id)</li>
+<li>upline_associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_manager_upline PRIMARY KEY (manager_upline_id)
+CONSTRAINT uq_manager_upline_1 UNIQUE (manager_contract_id, level_code)
+CONSTRAINT fk_manager_upline_manager_contract_id FOREIGN KEY (manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id)
+CONSTRAINT fk_manager_upline_upline_associate_id FOREIGN KEY (upline_associate_id) REFERENCES insurance.associate (associate_id)</pre></section>
+<section id="insurance.account_service"><h2>insurance.account_service</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_service_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>manager_contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>service_role</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>manager_contract_id → <a href="#insurance.manager_contract">insurance.manager_contract</a> (manager_contract_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account_service PRIMARY KEY (account_service_id)
+CONSTRAINT uq_account_service_1 UNIQUE (account_id, manager_contract_id, service_role, valid_from)
+CONSTRAINT fk_account_service_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_account_service_manager_contract_id FOREIGN KEY (manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id)
+CONSTRAINT ck_account_service_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.associate_relationship"><h2>insurance.associate_relationship</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>associate_relationship_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>from_associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>to_associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>relationship_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>from_associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+<li>to_associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_associate_relationship PRIMARY KEY (associate_relationship_id)
+CONSTRAINT uq_associate_relationship_1 UNIQUE (from_associate_id, to_associate_id, relationship_type, valid_from)
+CONSTRAINT fk_associate_relationship_from_associate_id FOREIGN KEY (from_associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT fk_associate_relationship_to_associate_id FOREIGN KEY (to_associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT ck_associate_relationship_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.commission_beneficiary"><h2>insurance.commission_beneficiary</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>commission_beneficiary_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>beneficiary_party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>share_percent</td><td>DECIMAL(7,4)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+<li>beneficiary_party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_commission_beneficiary PRIMARY KEY (commission_beneficiary_id)
+CONSTRAINT uq_commission_beneficiary_1 UNIQUE (associate_id, beneficiary_party_id, valid_from)
+CONSTRAINT fk_commission_beneficiary_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT fk_commission_beneficiary_beneficiary_party_id FOREIGN KEY (beneficiary_party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT ck_commission_beneficiary_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)
+CONSTRAINT ck_commission_beneficiary_share CHECK (share_percent BETWEEN 0 AND 100)</pre></section>
+<section id="insurance.geographic_unit"><h2>insurance.geographic_unit</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>geographic_unit_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>parent_unit_id</td><td>BIGINT</td><td>True</td><td></td></tr>
+<tr><td>unit_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>unit_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>unit_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>parent_unit_id → <a href="#insurance.geographic_unit">insurance.geographic_unit</a> (geographic_unit_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_geographic_unit PRIMARY KEY (geographic_unit_id)
+CONSTRAINT uq_geographic_unit_1 UNIQUE (unit_type, unit_code, valid_from)
+CONSTRAINT fk_geographic_unit_parent_unit_id FOREIGN KEY (parent_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id)
+CONSTRAINT ck_geographic_unit_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.associate_geography"><h2>insurance.associate_geography</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>associate_geography_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>geographic_unit_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>geo_role</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+<li>geographic_unit_id → <a href="#insurance.geographic_unit">insurance.geographic_unit</a> (geographic_unit_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_associate_geography PRIMARY KEY (associate_geography_id)
+CONSTRAINT uq_associate_geography_1 UNIQUE (associate_id, geographic_unit_id, geo_role, valid_from)
+CONSTRAINT fk_associate_geography_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT fk_associate_geography_geographic_unit_id FOREIGN KEY (geographic_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id)
+CONSTRAINT ck_associate_geography_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.product_series"><h2>insurance.product_series</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>product_series_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>line_of_business_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>series_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>line_of_business_id → <a href="#insurance.line_of_business">insurance.line_of_business</a> (line_of_business_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_product_series PRIMARY KEY (product_series_id)
+CONSTRAINT uq_product_series_1 UNIQUE (line_of_business_id, series_code)
+CONSTRAINT fk_product_series_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)</pre></section>
+<section id="insurance.product_plan"><h2>insurance.product_plan</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>product_plan_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>product_series_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>plan_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>plan_name</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>ratebook_ref</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>product_series_id → <a href="#insurance.product_series">insurance.product_series</a> (product_series_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_product_plan PRIMARY KEY (product_plan_id)
+CONSTRAINT uq_product_plan_1 UNIQUE (product_series_id, plan_code, valid_from)
+CONSTRAINT fk_product_plan_product_series_id FOREIGN KEY (product_series_id) REFERENCES insurance.product_series (product_series_id)
+CONSTRAINT ck_product_plan_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.product_rider"><h2>insurance.product_rider</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>product_rider_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>product_plan_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>rider_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>description</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>ratebook_ref</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>product_plan_id → <a href="#insurance.product_plan">insurance.product_plan</a> (product_plan_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_product_rider PRIMARY KEY (product_rider_id)
+CONSTRAINT uq_product_rider_1 UNIQUE (product_plan_id, rider_code)
+CONSTRAINT fk_product_rider_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)</pre></section>
+<section id="insurance.product_guideline"><h2>insurance.product_guideline</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>product_guideline_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>product_plan_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>product_rider_id</td><td>BIGINT</td><td>True</td><td></td></tr>
+<tr><td>guideline_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>description</td><td>VARCHAR(255)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>product_plan_id → <a href="#insurance.product_plan">insurance.product_plan</a> (product_plan_id)</li>
+<li>product_rider_id → <a href="#insurance.product_rider">insurance.product_rider</a> (product_rider_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_product_guideline PRIMARY KEY (product_guideline_id)
+CONSTRAINT uq_product_guideline_1 UNIQUE (product_plan_id, guideline_code, valid_from)
+CONSTRAINT fk_product_guideline_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)
+CONSTRAINT fk_product_guideline_product_rider_id FOREIGN KEY (product_rider_id) REFERENCES insurance.product_rider (product_rider_id)
+CONSTRAINT ck_product_guideline_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.account_plan"><h2>insurance.account_plan</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_plan_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>product_plan_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>eligibility_rule</td><td>VARCHAR(255)</td><td>True</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>product_plan_id → <a href="#insurance.product_plan">insurance.product_plan</a> (product_plan_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_account_plan PRIMARY KEY (account_plan_id)
+CONSTRAINT uq_account_plan_1 UNIQUE (account_id, product_plan_id, valid_from)
+CONSTRAINT fk_account_plan_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_account_plan_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)
+CONSTRAINT ck_account_plan_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.contract"><h2>insurance.contract</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>company_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>product_plan_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>origin_account_id</td><td>BIGINT</td><td>True</td><td></td></tr>
+<tr><td>contract_number</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>issued_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>status</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>billing_method</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>company_id → <a href="#insurance.company">insurance.company</a> (company_id)</li>
+<li>product_plan_id → <a href="#insurance.product_plan">insurance.product_plan</a> (product_plan_id)</li>
+<li>origin_account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_contract PRIMARY KEY (contract_id)
+CONSTRAINT uq_contract_1 UNIQUE (company_id, contract_number)
+CONSTRAINT fk_contract_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)
+CONSTRAINT fk_contract_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)
+CONSTRAINT fk_contract_origin_account_id FOREIGN KEY (origin_account_id) REFERENCES insurance.account (account_id)</pre></section>
+<section id="insurance.contract_party_role"><h2>insurance.contract_party_role</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>contract_party_role_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>role_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_id → <a href="#insurance.contract">insurance.contract</a> (contract_id)</li>
+<li>party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_contract_party_role PRIMARY KEY (contract_party_role_id)
+CONSTRAINT uq_contract_party_role_1 UNIQUE (contract_id, party_id, role_code, valid_from)
+CONSTRAINT fk_contract_party_role_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)
+CONSTRAINT fk_contract_party_role_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT ck_contract_party_role_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.contract_benefit"><h2>insurance.contract_benefit</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>contract_benefit_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>product_rider_id</td><td>BIGINT</td><td>True</td><td></td></tr>
+<tr><td>benefit_sequence</td><td>INT</td><td>False</td><td></td></tr>
+<tr><td>benefit_kind</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_id → <a href="#insurance.contract">insurance.contract</a> (contract_id)</li>
+<li>product_rider_id → <a href="#insurance.product_rider">insurance.product_rider</a> (product_rider_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_contract_benefit PRIMARY KEY (contract_benefit_id)
+CONSTRAINT uq_contract_benefit_1 UNIQUE (contract_id, benefit_sequence)
+CONSTRAINT fk_contract_benefit_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)
+CONSTRAINT fk_contract_benefit_product_rider_id FOREIGN KEY (product_rider_id) REFERENCES insurance.product_rider (product_rider_id)
+CONSTRAINT ck_contract_benefit_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.benefit_party_role"><h2>insurance.benefit_party_role</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>benefit_party_role_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_benefit_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>role_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_benefit_id → <a href="#insurance.contract_benefit">insurance.contract_benefit</a> (contract_benefit_id)</li>
+<li>party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_benefit_party_role PRIMARY KEY (benefit_party_role_id)
+CONSTRAINT uq_benefit_party_role_1 UNIQUE (contract_benefit_id, party_id, role_code, valid_from)
+CONSTRAINT fk_benefit_party_role_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id)
+CONSTRAINT fk_benefit_party_role_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT ck_benefit_party_role_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="insurance.contract_premium"><h2>insurance.contract_premium</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>contract_premium_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_benefit_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>writer_manager_contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>premium_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>amount</td><td>DECIMAL(19,4)</td><td>False</td><td></td></tr>
+<tr><td>currency_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_benefit_id → <a href="#insurance.contract_benefit">insurance.contract_benefit</a> (contract_benefit_id)</li>
+<li>writer_manager_contract_id → <a href="#insurance.manager_contract">insurance.manager_contract</a> (manager_contract_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_contract_premium PRIMARY KEY (contract_premium_id)
+CONSTRAINT uq_contract_premium_1 UNIQUE (contract_benefit_id, premium_code, valid_from)
+CONSTRAINT fk_contract_premium_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id)
+CONSTRAINT fk_contract_premium_writer_manager_contract_id FOREIGN KEY (writer_manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id)
+CONSTRAINT ck_contract_premium_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)
+CONSTRAINT ck_contract_premium_amount CHECK (amount &gt;= 0)</pre></section>
+<section id="insurance.commission_allocation"><h2>insurance.commission_allocation</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>commission_allocation_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_premium_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>credited_associate_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>allocation_role</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>share_percent</td><td>DECIMAL(7,4)</td><td>False</td><td></td></tr>
+<tr><td>amount</td><td>DECIMAL(19,4)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_premium_id → <a href="#insurance.contract_premium">insurance.contract_premium</a> (contract_premium_id)</li>
+<li>credited_associate_id → <a href="#insurance.associate">insurance.associate</a> (associate_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_commission_allocation PRIMARY KEY (commission_allocation_id)
+CONSTRAINT uq_commission_allocation_1 UNIQUE (contract_premium_id, credited_associate_id, allocation_role)
+CONSTRAINT fk_commission_allocation_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id)
+CONSTRAINT fk_commission_allocation_credited_associate_id FOREIGN KEY (credited_associate_id) REFERENCES insurance.associate (associate_id)
+CONSTRAINT ck_commission_allocation_share CHECK (share_percent BETWEEN 0 AND 100)
+CONSTRAINT ck_commission_allocation_amount CHECK (amount &gt;= 0)</pre></section>
+<section id="insurance.production_credit"><h2>insurance.production_credit</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>production_credit_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_premium_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>geographic_unit_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>share_percent</td><td>DECIMAL(7,4)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_premium_id → <a href="#insurance.contract_premium">insurance.contract_premium</a> (contract_premium_id)</li>
+<li>geographic_unit_id → <a href="#insurance.geographic_unit">insurance.geographic_unit</a> (geographic_unit_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_production_credit PRIMARY KEY (production_credit_id)
+CONSTRAINT uq_production_credit_1 UNIQUE (contract_premium_id, geographic_unit_id)
+CONSTRAINT fk_production_credit_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id)
+CONSTRAINT fk_production_credit_geographic_unit_id FOREIGN KEY (geographic_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id)
+CONSTRAINT ck_production_credit_share CHECK (share_percent BETWEEN 0 AND 100)</pre></section>
+<section id="insurance.underwriting_review"><h2>insurance.underwriting_review</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>underwriting_review_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>reviewer_person_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>reviewed_at</td><td>TIMESTAMP(0) WITHOUT TIME ZONE</td><td>False</td><td></td></tr>
+<tr><td>decision</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>reference</td><td>VARCHAR(255)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_id → <a href="#insurance.contract">insurance.contract</a> (contract_id)</li>
+<li>reviewer_person_id → <a href="#insurance.person">insurance.person</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_underwriting_review PRIMARY KEY (underwriting_review_id)
+CONSTRAINT fk_underwriting_review_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)
+CONSTRAINT fk_underwriting_review_reviewer_person_id FOREIGN KEY (reviewer_person_id) REFERENCES insurance.person (party_id)</pre></section>
+<section id="insurance.contract_status_event"><h2>insurance.contract_status_event</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>contract_status_event_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>effective_at</td><td>TIMESTAMP(0) WITHOUT TIME ZONE</td><td>False</td><td></td></tr>
+<tr><td>status_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>reason_code</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_id → <a href="#insurance.contract">insurance.contract</a> (contract_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_contract_status_event PRIMARY KEY (contract_status_event_id)
+CONSTRAINT uq_contract_status_event_1 UNIQUE (contract_id, effective_at)
+CONSTRAINT fk_contract_status_event_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)</pre></section>
+<section id="insurance.invoice"><h2>insurance.invoice</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>invoice_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>billing_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>invoice_number</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>issued_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>due_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>currency_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>billing_account_id → <a href="#insurance.billing_account">insurance.billing_account</a> (billing_account_id)</li>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_invoice PRIMARY KEY (invoice_id)
+CONSTRAINT uq_invoice_1 UNIQUE (invoice_number)
+CONSTRAINT fk_invoice_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id)
+CONSTRAINT fk_invoice_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)</pre></section>
+<section id="insurance.invoice_line"><h2>insurance.invoice_line</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>invoice_line_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>invoice_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>contract_premium_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>line_number</td><td>INT</td><td>False</td><td></td></tr>
+<tr><td>billed_amount</td><td>DECIMAL(19,4)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>invoice_id → <a href="#insurance.invoice">insurance.invoice</a> (invoice_id)</li>
+<li>contract_premium_id → <a href="#insurance.contract_premium">insurance.contract_premium</a> (contract_premium_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_invoice_line PRIMARY KEY (invoice_line_id)
+CONSTRAINT uq_invoice_line_1 UNIQUE (invoice_id, line_number)
+CONSTRAINT fk_invoice_line_invoice_id FOREIGN KEY (invoice_id) REFERENCES insurance.invoice (invoice_id)
+CONSTRAINT fk_invoice_line_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id)
+CONSTRAINT ck_invoice_line_billed_amount CHECK (billed_amount &gt;= 0)</pre></section>
+<section id="insurance.payment"><h2>insurance.payment</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>payment_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>payer_party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>payment_reference</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>received_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>amount</td><td>DECIMAL(19,4)</td><td>False</td><td></td></tr>
+<tr><td>currency_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>method_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>payer_party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_payment PRIMARY KEY (payment_id)
+CONSTRAINT uq_payment_1 UNIQUE (payment_reference)
+CONSTRAINT fk_payment_payer_party_id FOREIGN KEY (payer_party_id) REFERENCES insurance.party (party_id)
+CONSTRAINT ck_payment_amount CHECK (amount &gt;= 0)</pre></section>
+<section id="insurance.payment_application"><h2>insurance.payment_application</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>payment_application_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>payment_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>invoice_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>applied_amount</td><td>DECIMAL(19,4)</td><td>False</td><td></td></tr>
+<tr><td>applied_at</td><td>TIMESTAMP(0) WITHOUT TIME ZONE</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>payment_id → <a href="#insurance.payment">insurance.payment</a> (payment_id)</li>
+<li>invoice_id → <a href="#insurance.invoice">insurance.invoice</a> (invoice_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_payment_application PRIMARY KEY (payment_application_id)
+CONSTRAINT uq_payment_application_1 UNIQUE (payment_id, invoice_id, applied_at)
+CONSTRAINT fk_payment_application_payment_id FOREIGN KEY (payment_id) REFERENCES insurance.payment (payment_id)
+CONSTRAINT fk_payment_application_invoice_id FOREIGN KEY (invoice_id) REFERENCES insurance.invoice (invoice_id)
+CONSTRAINT ck_payment_application_applied CHECK (applied_amount &gt; 0)</pre></section>
+<section id="insurance.claim"><h2>insurance.claim</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>claim_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>claimant_party_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>claim_number</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>filed_on</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>loss_date</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>status_code</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_id → <a href="#insurance.contract">insurance.contract</a> (contract_id)</li>
+<li>claimant_party_id → <a href="#insurance.party">insurance.party</a> (party_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_claim PRIMARY KEY (claim_id)
+CONSTRAINT uq_claim_1 UNIQUE (claim_number)
+CONSTRAINT fk_claim_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)
+CONSTRAINT fk_claim_claimant_party_id FOREIGN KEY (claimant_party_id) REFERENCES insurance.party (party_id)</pre></section>
+<section id="insurance.claim_benefit"><h2>insurance.claim_benefit</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>claim_benefit_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>claim_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>contract_benefit_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>decision_code</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+<tr><td>approved_amount</td><td>DECIMAL(19,4)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>claim_id → <a href="#insurance.claim">insurance.claim</a> (claim_id)</li>
+<li>contract_benefit_id → <a href="#insurance.contract_benefit">insurance.contract_benefit</a> (contract_benefit_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_claim_benefit PRIMARY KEY (claim_benefit_id)
+CONSTRAINT uq_claim_benefit_1 UNIQUE (claim_id, contract_benefit_id)
+CONSTRAINT fk_claim_benefit_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)
+CONSTRAINT fk_claim_benefit_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id)
+CONSTRAINT ck_claim_benefit_approved_amount CHECK (approved_amount &gt;= 0)</pre></section>
+<section id="insurance.claim_event"><h2>insurance.claim_event</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>claim_event_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>claim_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>occurred_at</td><td>TIMESTAMP(0) WITHOUT TIME ZONE</td><td>False</td><td></td></tr>
+<tr><td>event_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>notes</td><td>VARCHAR(255)</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>claim_id → <a href="#insurance.claim">insurance.claim</a> (claim_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_claim_event PRIMARY KEY (claim_event_id)
+CONSTRAINT fk_claim_event_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)</pre></section>
+<section id="insurance.claim_document"><h2>insurance.claim_document</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>claim_document_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>claim_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>document_ref</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>document_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>received_on</td><td>DATE</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>claim_id → <a href="#insurance.claim">insurance.claim</a> (claim_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_claim_document PRIMARY KEY (claim_document_id)
+CONSTRAINT uq_claim_document_1 UNIQUE (claim_id, document_ref)
+CONSTRAINT fk_claim_document_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)</pre></section>
+<section id="insurance.billing_service_agreement"><h2>insurance.billing_service_agreement</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>billing_service_agreement_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>client_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>provider_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>billing_account_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>fee_amount</td><td>DECIMAL(19,4)</td><td>True</td><td></td></tr>
+<tr><td>currency_code</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+<tr><td>fee_frequency</td><td>VARCHAR(96)</td><td>True</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>client_account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>provider_account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>billing_account_id → <a href="#insurance.billing_account">insurance.billing_account</a> (billing_account_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_billing_service_agreement PRIMARY KEY (billing_service_agreement_id)
+CONSTRAINT uq_billing_service_agreement_1 UNIQUE (client_account_id, provider_account_id, billing_account_id, valid_from)
+CONSTRAINT fk_billing_service_agreement_client_account_id FOREIGN KEY (client_account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_billing_service_agreement_provider_account_id FOREIGN KEY (provider_account_id) REFERENCES insurance.account (account_id)
+CONSTRAINT fk_billing_service_agreement_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id)
+CONSTRAINT ck_billing_service_agreement_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)
+CONSTRAINT ck_billing_service_agreement_fee_amount CHECK (fee_amount &gt;= 0)</pre></section>
+<section id="insurance.contract_agreement"><h2>insurance.contract_agreement</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>contract_agreement_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>contract_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>agreement_type</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>agreement_reference</td><td>VARCHAR(96)</td><td>False</td><td></td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td></td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>contract_id → <a href="#insurance.contract">insurance.contract</a> (contract_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">CONSTRAINT pk_contract_agreement PRIMARY KEY (contract_agreement_id)
+CONSTRAINT uq_contract_agreement_1 UNIQUE (contract_id, agreement_type, agreement_reference, valid_from)
+CONSTRAINT fk_contract_agreement_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)
+CONSTRAINT ck_contract_agreement_period CHECK (valid_to IS NULL OR valid_to &gt; valid_from)</pre></section>
+<section id="lake.data_source"><h2>lake.data_source</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>source_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>source_code</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>publisher</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>landing_url</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>usage_notes</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (source_id)</pre></section>
+<section id="lake.dataset"><h2>lake.dataset</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>dataset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>source_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>dataset_code</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>version_label</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>title</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>grain_description</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>temporal_notes</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>limitations</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>source_id → <a href="#lake.data_source">lake.data_source</a> (source_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (dataset_id)
+UNIQUE(source_id,dataset_code,version_label)</pre></section>
+<section id="lake.data_asset"><h2>lake.data_asset</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>asset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>dataset_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>bucket_name</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>object_path</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>zone</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>media_type</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>sha256</td><td>CHAR(64)</td><td>False</td><td></td></tr>
+<tr><td>byte_size</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>retrieved_at</td><td>TIMESTAMPTZ</td><td>False</td><td></td></tr>
+<tr><td>source_url</td><td>TEXT</td><td>True</td><td></td></tr>
+<tr><td>is_synthetic</td><td>BOOLEAN</td><td>False</td><td></td></tr>
+<tr><td>upload_status</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>dataset_id → <a href="#lake.dataset">lake.dataset</a> (dataset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (asset_id)
+UNIQUE(bucket_name,object_path)
+UNIQUE(asset_id,dataset_id)</pre></section>
+<section id="lake.ingestion_run"><h2>lake.ingestion_run</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>run_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>asset_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>started_at</td><td>TIMESTAMPTZ</td><td>False</td><td></td></tr>
+<tr><td>completed_at</td><td>TIMESTAMPTZ</td><td>True</td><td></td></tr>
+<tr><td>status</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>rows_read</td><td>INTEGER</td><td>False</td><td></td></tr>
+<tr><td>rows_loaded</td><td>INTEGER</td><td>False</td><td></td></tr>
+<tr><td>processing_notes</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>asset_id → <a href="#lake.data_asset">lake.data_asset</a> (asset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (run_id)
+CHECK(completed_at IS NULL OR completed_at&gt;=started_at)</pre></section>
+<section id="lake.asset_lineage"><h2>lake.asset_lineage</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>parent_asset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>child_asset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>transformation</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>parent_asset_id → <a href="#lake.data_asset">lake.data_asset</a> (asset_id)</li>
+<li>child_asset_id → <a href="#lake.data_asset">lake.data_asset</a> (asset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY(parent_asset_id,child_asset_id)
+CHECK(parent_asset_id&lt;&gt;child_asset_id)</pre></section>
+<section id="lake.geography"><h2>lake.geography</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>geo_id</td><td>TEXT</td><td>False</td><td>PK</td></tr>
+<tr><td>geo_level</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>state_fips</td><td>CHAR(2)</td><td>False</td><td></td></tr>
+<tr><td>county_fips</td><td>CHAR(3)</td><td>True</td><td></td></tr>
+<tr><td>state_abbr</td><td>CHAR(2)</td><td>False</td><td></td></tr>
+<tr><td>geo_name</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>parent_geo_id</td><td>TEXT</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>parent_geo_id → <a href="#lake.geography">lake.geography</a> (geo_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (geo_id)
+CHECK((geo_level=&#x27;state&#x27; AND county_fips IS NULL AND geo_id=state_fips AND parent_geo_id IS NULL)
+    OR (geo_level=&#x27;county&#x27; AND county_fips ~ &#x27;^[0-9]{3}$&#x27; AND geo_id=state_fips||county_fips AND parent_geo_id=state_fips))
+UNIQUE(geo_level,state_fips,county_fips)</pre></section>
+<section id="lake.indicator"><h2>lake.indicator</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>indicator_id</td><td>TEXT</td><td>False</td><td>PK</td></tr>
+<tr><td>source_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>source_code</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>label</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>topic</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>unit</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>definition_notes</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>source_id → <a href="#lake.data_source">lake.data_source</a> (source_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (indicator_id)
+UNIQUE(source_id,source_code)</pre></section>
+<section id="lake.observation"><h2>lake.observation</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>observation_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>dataset_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>asset_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>source_row_key</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>indicator_id</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>geo_id</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>period_start</td><td>SMALLINT</td><td>False</td><td></td></tr>
+<tr><td>period_end</td><td>SMALLINT</td><td>False</td><td></td></tr>
+<tr><td>estimate_type</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>population_group</td><td>TEXT</td><td>False</td><td></td></tr>
+<tr><td>value</td><td>NUMERIC(16,6)</td><td>True</td><td></td></tr>
+<tr><td>lower_ci</td><td>NUMERIC(16,6)</td><td>True</td><td></td></tr>
+<tr><td>upper_ci</td><td>NUMERIC(16,6)</td><td>True</td><td></td></tr>
+<tr><td>quality_note</td><td>TEXT</td><td>True</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>dataset_id → <a href="#lake.dataset">lake.dataset</a> (dataset_id)</li>
+<li>indicator_id → <a href="#lake.indicator">lake.indicator</a> (indicator_id)</li>
+<li>geo_id → <a href="#lake.geography">lake.geography</a> (geo_id)</li>
+<li>asset_id, dataset_id → <a href="#lake.data_asset">lake.data_asset</a> (asset_id, dataset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (observation_id)
+FOREIGN KEY(asset_id,dataset_id) REFERENCES lake.data_asset(asset_id,dataset_id)
+UNIQUE(dataset_id,source_row_key)
+UNIQUE(dataset_id,indicator_id,geo_id,period_start,period_end,estimate_type,population_group)
+CHECK(period_end&gt;=period_start)
+CHECK(lower_ci IS NULL OR upper_ci IS NULL OR lower_ci&lt;=upper_ci)
+CHECK(value IS NOT NULL OR quality_note IS NOT NULL)</pre></section>
+<section id="lake.dataset_document"><h2>lake.dataset_document</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>dataset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>asset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>document_role</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>dataset_id → <a href="#lake.dataset">lake.dataset</a> (dataset_id)</li>
+<li>asset_id → <a href="#lake.data_asset">lake.data_asset</a> (asset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY(dataset_id,asset_id)</pre></section>
+<section id="lake.product_dataset"><h2>lake.product_dataset</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>product_plan_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>dataset_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>intended_use</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>product_plan_id → <a href="#insurance.product_plan">insurance.product_plan</a> (product_plan_id)</li>
+<li>dataset_id → <a href="#lake.dataset">lake.dataset</a> (dataset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY(product_plan_id,dataset_id)</pre></section>
+<section id="lake.account_geography"><h2>lake.account_geography</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>account_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>geo_id</td><td>TEXT</td><td>False</td><td>PK</td></tr>
+<tr><td>valid_from</td><td>DATE</td><td>False</td><td>PK</td></tr>
+<tr><td>valid_to</td><td>DATE</td><td>True</td><td></td></tr>
+<tr><td>mapping_basis</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>account_id → <a href="#insurance.account">insurance.account</a> (account_id)</li>
+<li>geo_id → <a href="#lake.geography">lake.geography</a> (geo_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY(account_id,geo_id,valid_from)
+CHECK(valid_to IS NULL OR valid_to&gt;valid_from)</pre></section>
+<section id="lake.claim_document_asset"><h2>lake.claim_document_asset</h2><table><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Key</th></tr>
+<tr><td>claim_document_id</td><td>BIGINT</td><td>False</td><td>PK</td></tr>
+<tr><td>asset_id</td><td>BIGINT</td><td>False</td><td></td></tr>
+<tr><td>relation_notes</td><td>TEXT</td><td>False</td><td></td></tr>
+</table><p>Foreign keys</p><ul>
+<li>claim_document_id → <a href="#insurance.claim_document">insurance.claim_document</a> (claim_document_id)</li>
+<li>asset_id → <a href="#lake.data_asset">lake.data_asset</a> (asset_id)</li>
+</ul><p>Table constraints</p><pre style="white-space:pre-wrap">PRIMARY KEY (claim_document_id)</pre></section>
+</html>

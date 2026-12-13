@@ -1,0 +1,4478 @@
+[
+  {
+    "schema": "insurance",
+    "name": "company",
+    "qualified": "insurance.company",
+    "columns": [
+      {
+        "name": "company_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "company_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "company_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "company_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "company_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "company_name VARCHAR(255) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [],
+    "constraints": [
+      "CONSTRAINT pk_company PRIMARY KEY (company_id)",
+      "CONSTRAINT uq_company_1 UNIQUE (company_code)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "address",
+    "qualified": "insurance.address",
+    "columns": [
+      {
+        "name": "address_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "address_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "address_key",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "address_key VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "line1",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "line1 VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "line2",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "definition": "line2 VARCHAR(255) NULL",
+        "pk": false
+      },
+      {
+        "name": "city",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "city VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "state_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "state_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "postal_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "postal_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "country_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "country_code VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [],
+    "constraints": [
+      "CONSTRAINT pk_address PRIMARY KEY (address_id)",
+      "CONSTRAINT uq_address_1 UNIQUE (address_key)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "party",
+    "qualified": "insurance.party",
+    "columns": [
+      {
+        "name": "party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "party_kind",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "party_kind VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "display_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "display_name VARCHAR(255) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [],
+    "constraints": [
+      "CONSTRAINT pk_party PRIMARY KEY (party_id)",
+      "CONSTRAINT ck_party_kind CHECK (party_kind IN ('Person','Organization','Trust'))"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "person",
+    "qualified": "insurance.person",
+    "columns": [
+      {
+        "name": "party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "given_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "given_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "family_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "family_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "birth_date",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "birth_date DATE NULL",
+        "pk": false
+      },
+      {
+        "name": "preferred_language",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "preferred_language VARCHAR(96) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_person PRIMARY KEY (party_id)",
+      "CONSTRAINT fk_person_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "party_address",
+    "qualified": "insurance.party_address",
+    "columns": [
+      {
+        "name": "party_address_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_address_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "address_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "address_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "address_use",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "address_use VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      },
+      {
+        "columns": [
+          "address_id"
+        ],
+        "target": "insurance.address",
+        "target_columns": [
+          "address_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_party_address PRIMARY KEY (party_address_id)",
+      "CONSTRAINT uq_party_address_1 UNIQUE (party_id, address_id, address_use, valid_from)",
+      "CONSTRAINT fk_party_address_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT fk_party_address_address_id FOREIGN KEY (address_id) REFERENCES insurance.address (address_id)",
+      "CONSTRAINT ck_party_address_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "party_alias",
+    "qualified": "insurance.party_alias",
+    "columns": [
+      {
+        "name": "party_alias_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_alias_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "source_system",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "source_system VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "source_row_key",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "source_row_key VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "original_payload",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "original_payload TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_party_alias PRIMARY KEY (party_alias_id)",
+      "CONSTRAINT uq_party_alias_1 UNIQUE (source_system, source_row_key)",
+      "CONSTRAINT fk_party_alias_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "party_relationship",
+    "qualified": "insurance.party_relationship",
+    "columns": [
+      {
+        "name": "party_relationship_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_relationship_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "from_party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "from_party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "to_party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "to_party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "relationship_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "relationship_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "from_party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      },
+      {
+        "columns": [
+          "to_party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_party_relationship PRIMARY KEY (party_relationship_id)",
+      "CONSTRAINT uq_party_relationship_1 UNIQUE (from_party_id, to_party_id, relationship_type, valid_from)",
+      "CONSTRAINT fk_party_relationship_from_party_id FOREIGN KEY (from_party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT fk_party_relationship_to_party_id FOREIGN KEY (to_party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT ck_party_relationship_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account",
+    "qualified": "insurance.account",
+    "columns": [
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "company_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "company_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "location_address_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "location_address_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "account_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "account_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "normalized_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "normalized_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "established_on",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "established_on DATE NULL",
+        "pk": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "status VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "company_id"
+        ],
+        "target": "insurance.company",
+        "target_columns": [
+          "company_id"
+        ]
+      },
+      {
+        "columns": [
+          "location_address_id"
+        ],
+        "target": "insurance.address",
+        "target_columns": [
+          "address_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account PRIMARY KEY (account_id)",
+      "CONSTRAINT uq_account_1 UNIQUE (company_id, normalized_name, location_address_id)",
+      "CONSTRAINT fk_account_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)",
+      "CONSTRAINT fk_account_location_address_id FOREIGN KEY (location_address_id) REFERENCES insurance.address (address_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account_alias",
+    "qualified": "insurance.account_alias",
+    "columns": [
+      {
+        "name": "account_alias_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_alias_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "source_system",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "source_system VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "source_row_key",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "source_row_key VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "original_payload",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "original_payload TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "match_decision",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "match_decision VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "imported_at",
+        "type": "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "nullable": false,
+        "definition": "imported_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account_alias PRIMARY KEY (account_alias_id)",
+      "CONSTRAINT uq_account_alias_1 UNIQUE (source_system, source_row_key)",
+      "CONSTRAINT fk_account_alias_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account_relationship",
+    "qualified": "insurance.account_relationship",
+    "columns": [
+      {
+        "name": "account_relationship_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_relationship_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "member_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "member_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "master_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "master_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "relationship_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "relationship_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "program_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "program_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "member_account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "master_account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account_relationship PRIMARY KEY (account_relationship_id)",
+      "CONSTRAINT uq_account_relationship_1 UNIQUE (member_account_id, master_account_id, relationship_type, program_code, valid_from)",
+      "CONSTRAINT fk_account_relationship_member_account_id FOREIGN KEY (member_account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_account_relationship_master_account_id FOREIGN KEY (master_account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT ck_account_relationship_period CHECK (valid_to IS NULL OR valid_to > valid_from)",
+      "CONSTRAINT ck_account_distinct CHECK (member_account_id <> master_account_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account_member",
+    "qualified": "insurance.account_member",
+    "columns": [
+      {
+        "name": "account_member_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_member_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "member_person_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "member_person_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "member_class",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "member_class VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "member_person_id"
+        ],
+        "target": "insurance.person",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account_member PRIMARY KEY (account_member_id)",
+      "CONSTRAINT uq_account_member_1 UNIQUE (account_id, member_person_id, valid_from)",
+      "CONSTRAINT fk_account_member_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_account_member_member_person_id FOREIGN KEY (member_person_id) REFERENCES insurance.person (party_id)",
+      "CONSTRAINT ck_account_member_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "billing_account",
+    "qualified": "insurance.billing_account",
+    "columns": [
+      {
+        "name": "billing_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "billing_account_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "mailing_address_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "mailing_address_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "responsible_account_id",
+        "type": "BIGINT",
+        "nullable": true,
+        "definition": "responsible_account_id BIGINT NULL",
+        "pk": false
+      },
+      {
+        "name": "billing_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "billing_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "billing_reference",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "billing_reference VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "mailing_address_id"
+        ],
+        "target": "insurance.address",
+        "target_columns": [
+          "address_id"
+        ]
+      },
+      {
+        "columns": [
+          "responsible_account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_billing_account PRIMARY KEY (billing_account_id)",
+      "CONSTRAINT uq_billing_account_1 UNIQUE (billing_reference)",
+      "CONSTRAINT fk_billing_account_mailing_address_id FOREIGN KEY (mailing_address_id) REFERENCES insurance.address (address_id)",
+      "CONSTRAINT fk_billing_account_responsible_account_id FOREIGN KEY (responsible_account_id) REFERENCES insurance.account (account_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "line_of_business",
+    "qualified": "insurance.line_of_business",
+    "columns": [
+      {
+        "name": "line_of_business_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "line_of_business_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "line_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "line_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "name VARCHAR(255) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [],
+    "constraints": [
+      "CONSTRAINT pk_line_of_business PRIMARY KEY (line_of_business_id)",
+      "CONSTRAINT uq_line_of_business_1 UNIQUE (line_code)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "billing_route",
+    "qualified": "insurance.billing_route",
+    "columns": [
+      {
+        "name": "billing_route_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "billing_route_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "billing_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "billing_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "line_of_business_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "line_of_business_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "employee_class",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "employee_class VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "billing_account_id"
+        ],
+        "target": "insurance.billing_account",
+        "target_columns": [
+          "billing_account_id"
+        ]
+      },
+      {
+        "columns": [
+          "line_of_business_id"
+        ],
+        "target": "insurance.line_of_business",
+        "target_columns": [
+          "line_of_business_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_billing_route PRIMARY KEY (billing_route_id)",
+      "CONSTRAINT uq_billing_route_1 UNIQUE (account_id, line_of_business_id, employee_class, valid_from)",
+      "CONSTRAINT fk_billing_route_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_billing_route_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id)",
+      "CONSTRAINT fk_billing_route_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)",
+      "CONSTRAINT ck_billing_route_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "administrator",
+    "qualified": "insurance.administrator",
+    "columns": [
+      {
+        "name": "administrator_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "administrator_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "person_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "person_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "business_email",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "definition": "business_email VARCHAR(255) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "person_id"
+        ],
+        "target": "insurance.person",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_administrator PRIMARY KEY (administrator_id)",
+      "CONSTRAINT uq_administrator_1 UNIQUE (person_id)",
+      "CONSTRAINT fk_administrator_person_id FOREIGN KEY (person_id) REFERENCES insurance.person (party_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account_admin_assignment",
+    "qualified": "insurance.account_admin_assignment",
+    "columns": [
+      {
+        "name": "account_admin_assignment_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_admin_assignment_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "administrator_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "administrator_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "line_of_business_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "line_of_business_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "admin_role",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "admin_role VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "administrator_id"
+        ],
+        "target": "insurance.administrator",
+        "target_columns": [
+          "administrator_id"
+        ]
+      },
+      {
+        "columns": [
+          "line_of_business_id"
+        ],
+        "target": "insurance.line_of_business",
+        "target_columns": [
+          "line_of_business_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account_admin_assignment PRIMARY KEY (account_admin_assignment_id)",
+      "CONSTRAINT uq_account_admin_assignment_1 UNIQUE (account_id, administrator_id, line_of_business_id, admin_role, valid_from)",
+      "CONSTRAINT fk_account_admin_assignment_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_account_admin_assignment_administrator_id FOREIGN KEY (administrator_id) REFERENCES insurance.administrator (administrator_id)",
+      "CONSTRAINT fk_account_admin_assignment_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)",
+      "CONSTRAINT ck_account_admin_assignment_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "associate",
+    "qualified": "insurance.associate",
+    "columns": [
+      {
+        "name": "associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "person_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "person_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "associate_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "associate_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "tenure_date",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "tenure_date DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "person_id"
+        ],
+        "target": "insurance.person",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_associate PRIMARY KEY (associate_id)",
+      "CONSTRAINT uq_associate_1 UNIQUE (associate_code)",
+      "CONSTRAINT uq_associate_2 UNIQUE (person_id)",
+      "CONSTRAINT fk_associate_person_id FOREIGN KEY (person_id) REFERENCES insurance.person (party_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "license",
+    "qualified": "insurance.license",
+    "columns": [
+      {
+        "name": "license_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "license_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "line_of_business_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "line_of_business_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "state_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "state_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "license_number",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "license_number VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "issued_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "issued_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "expires_on",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "expires_on DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      },
+      {
+        "columns": [
+          "line_of_business_id"
+        ],
+        "target": "insurance.line_of_business",
+        "target_columns": [
+          "line_of_business_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_license PRIMARY KEY (license_id)",
+      "CONSTRAINT uq_license_1 UNIQUE (state_code, license_number, line_of_business_id, issued_on)",
+      "CONSTRAINT fk_license_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT fk_license_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "writing_number",
+    "qualified": "insurance.writing_number",
+    "columns": [
+      {
+        "name": "writing_number_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "writing_number_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "company_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "company_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "number_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "number_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "issued_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "issued_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "terminated_on",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "terminated_on DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "target": "insurance.company",
+        "target_columns": [
+          "company_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_writing_number PRIMARY KEY (writing_number_id)",
+      "CONSTRAINT uq_writing_number_1 UNIQUE (company_id, number_code)",
+      "CONSTRAINT fk_writing_number_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT fk_writing_number_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "writing_authorization",
+    "qualified": "insurance.writing_authorization",
+    "columns": [
+      {
+        "name": "writing_authorization_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "writing_authorization_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "writing_number_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "writing_number_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "license_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "license_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "writing_number_id"
+        ],
+        "target": "insurance.writing_number",
+        "target_columns": [
+          "writing_number_id"
+        ]
+      },
+      {
+        "columns": [
+          "license_id"
+        ],
+        "target": "insurance.license",
+        "target_columns": [
+          "license_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_writing_authorization PRIMARY KEY (writing_authorization_id)",
+      "CONSTRAINT uq_writing_authorization_1 UNIQUE (writing_number_id, license_id, valid_from)",
+      "CONSTRAINT fk_writing_authorization_writing_number_id FOREIGN KEY (writing_number_id) REFERENCES insurance.writing_number (writing_number_id)",
+      "CONSTRAINT fk_writing_authorization_license_id FOREIGN KEY (license_id) REFERENCES insurance.license (license_id)",
+      "CONSTRAINT ck_writing_authorization_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "manager_contract",
+    "qualified": "insurance.manager_contract",
+    "columns": [
+      {
+        "name": "manager_contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "manager_contract_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "writing_number_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "writing_number_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "sit_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "sit_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "jurisdiction_state",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "jurisdiction_state VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "writing_number_id"
+        ],
+        "target": "insurance.writing_number",
+        "target_columns": [
+          "writing_number_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_manager_contract PRIMARY KEY (manager_contract_id)",
+      "CONSTRAINT uq_manager_contract_1 UNIQUE (writing_number_id, sit_code, valid_from)",
+      "CONSTRAINT fk_manager_contract_writing_number_id FOREIGN KEY (writing_number_id) REFERENCES insurance.writing_number (writing_number_id)",
+      "CONSTRAINT ck_manager_contract_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "manager_upline",
+    "qualified": "insurance.manager_upline",
+    "columns": [
+      {
+        "name": "manager_upline_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "manager_upline_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "manager_contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "manager_contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "upline_associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "upline_associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "level_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "level_code VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "manager_contract_id"
+        ],
+        "target": "insurance.manager_contract",
+        "target_columns": [
+          "manager_contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "upline_associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_manager_upline PRIMARY KEY (manager_upline_id)",
+      "CONSTRAINT uq_manager_upline_1 UNIQUE (manager_contract_id, level_code)",
+      "CONSTRAINT fk_manager_upline_manager_contract_id FOREIGN KEY (manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id)",
+      "CONSTRAINT fk_manager_upline_upline_associate_id FOREIGN KEY (upline_associate_id) REFERENCES insurance.associate (associate_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account_service",
+    "qualified": "insurance.account_service",
+    "columns": [
+      {
+        "name": "account_service_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_service_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "manager_contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "manager_contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "service_role",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "service_role VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "manager_contract_id"
+        ],
+        "target": "insurance.manager_contract",
+        "target_columns": [
+          "manager_contract_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account_service PRIMARY KEY (account_service_id)",
+      "CONSTRAINT uq_account_service_1 UNIQUE (account_id, manager_contract_id, service_role, valid_from)",
+      "CONSTRAINT fk_account_service_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_account_service_manager_contract_id FOREIGN KEY (manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id)",
+      "CONSTRAINT ck_account_service_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "associate_relationship",
+    "qualified": "insurance.associate_relationship",
+    "columns": [
+      {
+        "name": "associate_relationship_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_relationship_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "from_associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "from_associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "to_associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "to_associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "relationship_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "relationship_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "from_associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      },
+      {
+        "columns": [
+          "to_associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_associate_relationship PRIMARY KEY (associate_relationship_id)",
+      "CONSTRAINT uq_associate_relationship_1 UNIQUE (from_associate_id, to_associate_id, relationship_type, valid_from)",
+      "CONSTRAINT fk_associate_relationship_from_associate_id FOREIGN KEY (from_associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT fk_associate_relationship_to_associate_id FOREIGN KEY (to_associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT ck_associate_relationship_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "commission_beneficiary",
+    "qualified": "insurance.commission_beneficiary",
+    "columns": [
+      {
+        "name": "commission_beneficiary_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "commission_beneficiary_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "beneficiary_party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "beneficiary_party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "share_percent",
+        "type": "DECIMAL(7,4)",
+        "nullable": false,
+        "definition": "share_percent DECIMAL(7,4) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      },
+      {
+        "columns": [
+          "beneficiary_party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_commission_beneficiary PRIMARY KEY (commission_beneficiary_id)",
+      "CONSTRAINT uq_commission_beneficiary_1 UNIQUE (associate_id, beneficiary_party_id, valid_from)",
+      "CONSTRAINT fk_commission_beneficiary_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT fk_commission_beneficiary_beneficiary_party_id FOREIGN KEY (beneficiary_party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT ck_commission_beneficiary_period CHECK (valid_to IS NULL OR valid_to > valid_from)",
+      "CONSTRAINT ck_commission_beneficiary_share CHECK (share_percent BETWEEN 0 AND 100)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "geographic_unit",
+    "qualified": "insurance.geographic_unit",
+    "columns": [
+      {
+        "name": "geographic_unit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "geographic_unit_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "parent_unit_id",
+        "type": "BIGINT",
+        "nullable": true,
+        "definition": "parent_unit_id BIGINT NULL",
+        "pk": false
+      },
+      {
+        "name": "unit_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "unit_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "unit_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "unit_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "unit_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "unit_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "parent_unit_id"
+        ],
+        "target": "insurance.geographic_unit",
+        "target_columns": [
+          "geographic_unit_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_geographic_unit PRIMARY KEY (geographic_unit_id)",
+      "CONSTRAINT uq_geographic_unit_1 UNIQUE (unit_type, unit_code, valid_from)",
+      "CONSTRAINT fk_geographic_unit_parent_unit_id FOREIGN KEY (parent_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id)",
+      "CONSTRAINT ck_geographic_unit_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "associate_geography",
+    "qualified": "insurance.associate_geography",
+    "columns": [
+      {
+        "name": "associate_geography_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_geography_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "geographic_unit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "geographic_unit_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "geo_role",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "geo_role VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      },
+      {
+        "columns": [
+          "geographic_unit_id"
+        ],
+        "target": "insurance.geographic_unit",
+        "target_columns": [
+          "geographic_unit_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_associate_geography PRIMARY KEY (associate_geography_id)",
+      "CONSTRAINT uq_associate_geography_1 UNIQUE (associate_id, geographic_unit_id, geo_role, valid_from)",
+      "CONSTRAINT fk_associate_geography_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT fk_associate_geography_geographic_unit_id FOREIGN KEY (geographic_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id)",
+      "CONSTRAINT ck_associate_geography_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "product_series",
+    "qualified": "insurance.product_series",
+    "columns": [
+      {
+        "name": "product_series_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_series_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "line_of_business_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "line_of_business_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "series_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "series_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "name VARCHAR(255) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "line_of_business_id"
+        ],
+        "target": "insurance.line_of_business",
+        "target_columns": [
+          "line_of_business_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_product_series PRIMARY KEY (product_series_id)",
+      "CONSTRAINT uq_product_series_1 UNIQUE (line_of_business_id, series_code)",
+      "CONSTRAINT fk_product_series_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "product_plan",
+    "qualified": "insurance.product_plan",
+    "columns": [
+      {
+        "name": "product_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_plan_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "product_series_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_series_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "plan_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "plan_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "plan_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "plan_name VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "ratebook_ref",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "ratebook_ref VARCHAR(96) NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "product_series_id"
+        ],
+        "target": "insurance.product_series",
+        "target_columns": [
+          "product_series_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_product_plan PRIMARY KEY (product_plan_id)",
+      "CONSTRAINT uq_product_plan_1 UNIQUE (product_series_id, plan_code, valid_from)",
+      "CONSTRAINT fk_product_plan_product_series_id FOREIGN KEY (product_series_id) REFERENCES insurance.product_series (product_series_id)",
+      "CONSTRAINT ck_product_plan_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "product_rider",
+    "qualified": "insurance.product_rider",
+    "columns": [
+      {
+        "name": "product_rider_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_rider_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "product_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_plan_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "rider_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "rider_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "description",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "description VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "ratebook_ref",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "ratebook_ref VARCHAR(96) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "product_plan_id"
+        ],
+        "target": "insurance.product_plan",
+        "target_columns": [
+          "product_plan_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_product_rider PRIMARY KEY (product_rider_id)",
+      "CONSTRAINT uq_product_rider_1 UNIQUE (product_plan_id, rider_code)",
+      "CONSTRAINT fk_product_rider_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "product_guideline",
+    "qualified": "insurance.product_guideline",
+    "columns": [
+      {
+        "name": "product_guideline_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_guideline_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "product_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_plan_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "product_rider_id",
+        "type": "BIGINT",
+        "nullable": true,
+        "definition": "product_rider_id BIGINT NULL",
+        "pk": false
+      },
+      {
+        "name": "guideline_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "guideline_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "description",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "definition": "description VARCHAR(255) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "product_plan_id"
+        ],
+        "target": "insurance.product_plan",
+        "target_columns": [
+          "product_plan_id"
+        ]
+      },
+      {
+        "columns": [
+          "product_rider_id"
+        ],
+        "target": "insurance.product_rider",
+        "target_columns": [
+          "product_rider_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_product_guideline PRIMARY KEY (product_guideline_id)",
+      "CONSTRAINT uq_product_guideline_1 UNIQUE (product_plan_id, guideline_code, valid_from)",
+      "CONSTRAINT fk_product_guideline_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)",
+      "CONSTRAINT fk_product_guideline_product_rider_id FOREIGN KEY (product_rider_id) REFERENCES insurance.product_rider (product_rider_id)",
+      "CONSTRAINT ck_product_guideline_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "account_plan",
+    "qualified": "insurance.account_plan",
+    "columns": [
+      {
+        "name": "account_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_plan_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "product_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_plan_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "eligibility_rule",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "definition": "eligibility_rule VARCHAR(255) NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "product_plan_id"
+        ],
+        "target": "insurance.product_plan",
+        "target_columns": [
+          "product_plan_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_account_plan PRIMARY KEY (account_plan_id)",
+      "CONSTRAINT uq_account_plan_1 UNIQUE (account_id, product_plan_id, valid_from)",
+      "CONSTRAINT fk_account_plan_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_account_plan_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)",
+      "CONSTRAINT ck_account_plan_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "contract",
+    "qualified": "insurance.contract",
+    "columns": [
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "company_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "company_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "product_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_plan_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "origin_account_id",
+        "type": "BIGINT",
+        "nullable": true,
+        "definition": "origin_account_id BIGINT NULL",
+        "pk": false
+      },
+      {
+        "name": "contract_number",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "contract_number VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "issued_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "issued_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "status VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "billing_method",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "billing_method VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "company_id"
+        ],
+        "target": "insurance.company",
+        "target_columns": [
+          "company_id"
+        ]
+      },
+      {
+        "columns": [
+          "product_plan_id"
+        ],
+        "target": "insurance.product_plan",
+        "target_columns": [
+          "product_plan_id"
+        ]
+      },
+      {
+        "columns": [
+          "origin_account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_contract PRIMARY KEY (contract_id)",
+      "CONSTRAINT uq_contract_1 UNIQUE (company_id, contract_number)",
+      "CONSTRAINT fk_contract_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)",
+      "CONSTRAINT fk_contract_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)",
+      "CONSTRAINT fk_contract_origin_account_id FOREIGN KEY (origin_account_id) REFERENCES insurance.account (account_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_party_role",
+    "qualified": "insurance.contract_party_role",
+    "columns": [
+      {
+        "name": "contract_party_role_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_party_role_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "role_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "role_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "target": "insurance.contract",
+        "target_columns": [
+          "contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_contract_party_role PRIMARY KEY (contract_party_role_id)",
+      "CONSTRAINT uq_contract_party_role_1 UNIQUE (contract_id, party_id, role_code, valid_from)",
+      "CONSTRAINT fk_contract_party_role_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)",
+      "CONSTRAINT fk_contract_party_role_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT ck_contract_party_role_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_benefit",
+    "qualified": "insurance.contract_benefit",
+    "columns": [
+      {
+        "name": "contract_benefit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_benefit_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "product_rider_id",
+        "type": "BIGINT",
+        "nullable": true,
+        "definition": "product_rider_id BIGINT NULL",
+        "pk": false
+      },
+      {
+        "name": "benefit_sequence",
+        "type": "INT",
+        "nullable": false,
+        "definition": "benefit_sequence INT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "benefit_kind",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "benefit_kind VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "target": "insurance.contract",
+        "target_columns": [
+          "contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "product_rider_id"
+        ],
+        "target": "insurance.product_rider",
+        "target_columns": [
+          "product_rider_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_contract_benefit PRIMARY KEY (contract_benefit_id)",
+      "CONSTRAINT uq_contract_benefit_1 UNIQUE (contract_id, benefit_sequence)",
+      "CONSTRAINT fk_contract_benefit_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)",
+      "CONSTRAINT fk_contract_benefit_product_rider_id FOREIGN KEY (product_rider_id) REFERENCES insurance.product_rider (product_rider_id)",
+      "CONSTRAINT ck_contract_benefit_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "benefit_party_role",
+    "qualified": "insurance.benefit_party_role",
+    "columns": [
+      {
+        "name": "benefit_party_role_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "benefit_party_role_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_benefit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_benefit_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "role_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "role_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_benefit_id"
+        ],
+        "target": "insurance.contract_benefit",
+        "target_columns": [
+          "contract_benefit_id"
+        ]
+      },
+      {
+        "columns": [
+          "party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_benefit_party_role PRIMARY KEY (benefit_party_role_id)",
+      "CONSTRAINT uq_benefit_party_role_1 UNIQUE (contract_benefit_id, party_id, role_code, valid_from)",
+      "CONSTRAINT fk_benefit_party_role_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id)",
+      "CONSTRAINT fk_benefit_party_role_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT ck_benefit_party_role_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_premium",
+    "qualified": "insurance.contract_premium",
+    "columns": [
+      {
+        "name": "contract_premium_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_premium_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_benefit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_benefit_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "writer_manager_contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "writer_manager_contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "premium_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "premium_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": false,
+        "definition": "amount DECIMAL(19,4) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "currency_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "currency_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_benefit_id"
+        ],
+        "target": "insurance.contract_benefit",
+        "target_columns": [
+          "contract_benefit_id"
+        ]
+      },
+      {
+        "columns": [
+          "writer_manager_contract_id"
+        ],
+        "target": "insurance.manager_contract",
+        "target_columns": [
+          "manager_contract_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_contract_premium PRIMARY KEY (contract_premium_id)",
+      "CONSTRAINT uq_contract_premium_1 UNIQUE (contract_benefit_id, premium_code, valid_from)",
+      "CONSTRAINT fk_contract_premium_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id)",
+      "CONSTRAINT fk_contract_premium_writer_manager_contract_id FOREIGN KEY (writer_manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id)",
+      "CONSTRAINT ck_contract_premium_period CHECK (valid_to IS NULL OR valid_to > valid_from)",
+      "CONSTRAINT ck_contract_premium_amount CHECK (amount >= 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "commission_allocation",
+    "qualified": "insurance.commission_allocation",
+    "columns": [
+      {
+        "name": "commission_allocation_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "commission_allocation_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_premium_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_premium_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "credited_associate_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "credited_associate_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "allocation_role",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "allocation_role VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "share_percent",
+        "type": "DECIMAL(7,4)",
+        "nullable": false,
+        "definition": "share_percent DECIMAL(7,4) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": false,
+        "definition": "amount DECIMAL(19,4) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_premium_id"
+        ],
+        "target": "insurance.contract_premium",
+        "target_columns": [
+          "contract_premium_id"
+        ]
+      },
+      {
+        "columns": [
+          "credited_associate_id"
+        ],
+        "target": "insurance.associate",
+        "target_columns": [
+          "associate_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_commission_allocation PRIMARY KEY (commission_allocation_id)",
+      "CONSTRAINT uq_commission_allocation_1 UNIQUE (contract_premium_id, credited_associate_id, allocation_role)",
+      "CONSTRAINT fk_commission_allocation_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id)",
+      "CONSTRAINT fk_commission_allocation_credited_associate_id FOREIGN KEY (credited_associate_id) REFERENCES insurance.associate (associate_id)",
+      "CONSTRAINT ck_commission_allocation_share CHECK (share_percent BETWEEN 0 AND 100)",
+      "CONSTRAINT ck_commission_allocation_amount CHECK (amount >= 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "production_credit",
+    "qualified": "insurance.production_credit",
+    "columns": [
+      {
+        "name": "production_credit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "production_credit_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_premium_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_premium_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "geographic_unit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "geographic_unit_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "share_percent",
+        "type": "DECIMAL(7,4)",
+        "nullable": false,
+        "definition": "share_percent DECIMAL(7,4) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_premium_id"
+        ],
+        "target": "insurance.contract_premium",
+        "target_columns": [
+          "contract_premium_id"
+        ]
+      },
+      {
+        "columns": [
+          "geographic_unit_id"
+        ],
+        "target": "insurance.geographic_unit",
+        "target_columns": [
+          "geographic_unit_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_production_credit PRIMARY KEY (production_credit_id)",
+      "CONSTRAINT uq_production_credit_1 UNIQUE (contract_premium_id, geographic_unit_id)",
+      "CONSTRAINT fk_production_credit_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id)",
+      "CONSTRAINT fk_production_credit_geographic_unit_id FOREIGN KEY (geographic_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id)",
+      "CONSTRAINT ck_production_credit_share CHECK (share_percent BETWEEN 0 AND 100)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "underwriting_review",
+    "qualified": "insurance.underwriting_review",
+    "columns": [
+      {
+        "name": "underwriting_review_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "underwriting_review_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "reviewer_person_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "reviewer_person_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "reviewed_at",
+        "type": "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "nullable": false,
+        "definition": "reviewed_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "decision",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "decision VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "reference",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "definition": "reference VARCHAR(255) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "target": "insurance.contract",
+        "target_columns": [
+          "contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "reviewer_person_id"
+        ],
+        "target": "insurance.person",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_underwriting_review PRIMARY KEY (underwriting_review_id)",
+      "CONSTRAINT fk_underwriting_review_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)",
+      "CONSTRAINT fk_underwriting_review_reviewer_person_id FOREIGN KEY (reviewer_person_id) REFERENCES insurance.person (party_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_status_event",
+    "qualified": "insurance.contract_status_event",
+    "columns": [
+      {
+        "name": "contract_status_event_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_status_event_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "effective_at",
+        "type": "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "nullable": false,
+        "definition": "effective_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "status_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "status_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "reason_code",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "reason_code VARCHAR(96) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "target": "insurance.contract",
+        "target_columns": [
+          "contract_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_contract_status_event PRIMARY KEY (contract_status_event_id)",
+      "CONSTRAINT uq_contract_status_event_1 UNIQUE (contract_id, effective_at)",
+      "CONSTRAINT fk_contract_status_event_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "invoice",
+    "qualified": "insurance.invoice",
+    "columns": [
+      {
+        "name": "invoice_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "invoice_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "billing_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "billing_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "invoice_number",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "invoice_number VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "issued_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "issued_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "due_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "due_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "currency_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "currency_code VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "billing_account_id"
+        ],
+        "target": "insurance.billing_account",
+        "target_columns": [
+          "billing_account_id"
+        ]
+      },
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_invoice PRIMARY KEY (invoice_id)",
+      "CONSTRAINT uq_invoice_1 UNIQUE (invoice_number)",
+      "CONSTRAINT fk_invoice_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id)",
+      "CONSTRAINT fk_invoice_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "invoice_line",
+    "qualified": "insurance.invoice_line",
+    "columns": [
+      {
+        "name": "invoice_line_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "invoice_line_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "invoice_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "invoice_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "contract_premium_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_premium_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "line_number",
+        "type": "INT",
+        "nullable": false,
+        "definition": "line_number INT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "billed_amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": false,
+        "definition": "billed_amount DECIMAL(19,4) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "invoice_id"
+        ],
+        "target": "insurance.invoice",
+        "target_columns": [
+          "invoice_id"
+        ]
+      },
+      {
+        "columns": [
+          "contract_premium_id"
+        ],
+        "target": "insurance.contract_premium",
+        "target_columns": [
+          "contract_premium_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_invoice_line PRIMARY KEY (invoice_line_id)",
+      "CONSTRAINT uq_invoice_line_1 UNIQUE (invoice_id, line_number)",
+      "CONSTRAINT fk_invoice_line_invoice_id FOREIGN KEY (invoice_id) REFERENCES insurance.invoice (invoice_id)",
+      "CONSTRAINT fk_invoice_line_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id)",
+      "CONSTRAINT ck_invoice_line_billed_amount CHECK (billed_amount >= 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "payment",
+    "qualified": "insurance.payment",
+    "columns": [
+      {
+        "name": "payment_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "payment_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "payer_party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "payer_party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "payment_reference",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "payment_reference VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "received_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "received_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": false,
+        "definition": "amount DECIMAL(19,4) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "currency_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "currency_code VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "method_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "method_code VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "payer_party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_payment PRIMARY KEY (payment_id)",
+      "CONSTRAINT uq_payment_1 UNIQUE (payment_reference)",
+      "CONSTRAINT fk_payment_payer_party_id FOREIGN KEY (payer_party_id) REFERENCES insurance.party (party_id)",
+      "CONSTRAINT ck_payment_amount CHECK (amount >= 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "payment_application",
+    "qualified": "insurance.payment_application",
+    "columns": [
+      {
+        "name": "payment_application_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "payment_application_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "payment_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "payment_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "invoice_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "invoice_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "applied_amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": false,
+        "definition": "applied_amount DECIMAL(19,4) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "applied_at",
+        "type": "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "nullable": false,
+        "definition": "applied_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "payment_id"
+        ],
+        "target": "insurance.payment",
+        "target_columns": [
+          "payment_id"
+        ]
+      },
+      {
+        "columns": [
+          "invoice_id"
+        ],
+        "target": "insurance.invoice",
+        "target_columns": [
+          "invoice_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_payment_application PRIMARY KEY (payment_application_id)",
+      "CONSTRAINT uq_payment_application_1 UNIQUE (payment_id, invoice_id, applied_at)",
+      "CONSTRAINT fk_payment_application_payment_id FOREIGN KEY (payment_id) REFERENCES insurance.payment (payment_id)",
+      "CONSTRAINT fk_payment_application_invoice_id FOREIGN KEY (invoice_id) REFERENCES insurance.invoice (invoice_id)",
+      "CONSTRAINT ck_payment_application_applied CHECK (applied_amount > 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "claim",
+    "qualified": "insurance.claim",
+    "columns": [
+      {
+        "name": "claim_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "claimant_party_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claimant_party_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "claim_number",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "claim_number VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "filed_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "filed_on DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "loss_date",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "loss_date DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "status_code",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "status_code VARCHAR(96) NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "target": "insurance.contract",
+        "target_columns": [
+          "contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "claimant_party_id"
+        ],
+        "target": "insurance.party",
+        "target_columns": [
+          "party_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_claim PRIMARY KEY (claim_id)",
+      "CONSTRAINT uq_claim_1 UNIQUE (claim_number)",
+      "CONSTRAINT fk_claim_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)",
+      "CONSTRAINT fk_claim_claimant_party_id FOREIGN KEY (claimant_party_id) REFERENCES insurance.party (party_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "claim_benefit",
+    "qualified": "insurance.claim_benefit",
+    "columns": [
+      {
+        "name": "claim_benefit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_benefit_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "claim_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "contract_benefit_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_benefit_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "decision_code",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "decision_code VARCHAR(96) NULL",
+        "pk": false
+      },
+      {
+        "name": "approved_amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": true,
+        "definition": "approved_amount DECIMAL(19,4) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "claim_id"
+        ],
+        "target": "insurance.claim",
+        "target_columns": [
+          "claim_id"
+        ]
+      },
+      {
+        "columns": [
+          "contract_benefit_id"
+        ],
+        "target": "insurance.contract_benefit",
+        "target_columns": [
+          "contract_benefit_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_claim_benefit PRIMARY KEY (claim_benefit_id)",
+      "CONSTRAINT uq_claim_benefit_1 UNIQUE (claim_id, contract_benefit_id)",
+      "CONSTRAINT fk_claim_benefit_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)",
+      "CONSTRAINT fk_claim_benefit_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id)",
+      "CONSTRAINT ck_claim_benefit_approved_amount CHECK (approved_amount >= 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "claim_event",
+    "qualified": "insurance.claim_event",
+    "columns": [
+      {
+        "name": "claim_event_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_event_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "claim_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "occurred_at",
+        "type": "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "nullable": false,
+        "definition": "occurred_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "event_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "event_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "notes",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "definition": "notes VARCHAR(255) NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "claim_id"
+        ],
+        "target": "insurance.claim",
+        "target_columns": [
+          "claim_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_claim_event PRIMARY KEY (claim_event_id)",
+      "CONSTRAINT fk_claim_event_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "claim_document",
+    "qualified": "insurance.claim_document",
+    "columns": [
+      {
+        "name": "claim_document_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_document_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "claim_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "document_ref",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "document_ref VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "document_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "document_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "received_on",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "received_on DATE NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "claim_id"
+        ],
+        "target": "insurance.claim",
+        "target_columns": [
+          "claim_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_claim_document PRIMARY KEY (claim_document_id)",
+      "CONSTRAINT uq_claim_document_1 UNIQUE (claim_id, document_ref)",
+      "CONSTRAINT fk_claim_document_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "billing_service_agreement",
+    "qualified": "insurance.billing_service_agreement",
+    "columns": [
+      {
+        "name": "billing_service_agreement_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "billing_service_agreement_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "client_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "client_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "provider_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "provider_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "billing_account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "billing_account_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "fee_amount",
+        "type": "DECIMAL(19,4)",
+        "nullable": true,
+        "definition": "fee_amount DECIMAL(19,4) NULL",
+        "pk": false
+      },
+      {
+        "name": "currency_code",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "currency_code VARCHAR(96) NULL",
+        "pk": false
+      },
+      {
+        "name": "fee_frequency",
+        "type": "VARCHAR(96)",
+        "nullable": true,
+        "definition": "fee_frequency VARCHAR(96) NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "client_account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "provider_account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "billing_account_id"
+        ],
+        "target": "insurance.billing_account",
+        "target_columns": [
+          "billing_account_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_billing_service_agreement PRIMARY KEY (billing_service_agreement_id)",
+      "CONSTRAINT uq_billing_service_agreement_1 UNIQUE (client_account_id, provider_account_id, billing_account_id, valid_from)",
+      "CONSTRAINT fk_billing_service_agreement_client_account_id FOREIGN KEY (client_account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_billing_service_agreement_provider_account_id FOREIGN KEY (provider_account_id) REFERENCES insurance.account (account_id)",
+      "CONSTRAINT fk_billing_service_agreement_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id)",
+      "CONSTRAINT ck_billing_service_agreement_period CHECK (valid_to IS NULL OR valid_to > valid_from)",
+      "CONSTRAINT ck_billing_service_agreement_fee_amount CHECK (fee_amount >= 0)"
+    ]
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_agreement",
+    "qualified": "insurance.contract_agreement",
+    "columns": [
+      {
+        "name": "contract_agreement_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_agreement_id BIGINT NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "contract_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "contract_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "agreement_type",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "agreement_type VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "agreement_reference",
+        "type": "VARCHAR(96)",
+        "nullable": false,
+        "definition": "agreement_reference VARCHAR(96) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "target": "insurance.contract",
+        "target_columns": [
+          "contract_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT pk_contract_agreement PRIMARY KEY (contract_agreement_id)",
+      "CONSTRAINT uq_contract_agreement_1 UNIQUE (contract_id, agreement_type, agreement_reference, valid_from)",
+      "CONSTRAINT fk_contract_agreement_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)",
+      "CONSTRAINT ck_contract_agreement_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "data_source",
+    "qualified": "lake.data_source",
+    "columns": [
+      {
+        "name": "source_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "source_id BIGINT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "source_code",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "source_code TEXT NOT NULL UNIQUE",
+        "pk": false
+      },
+      {
+        "name": "publisher",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "publisher TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "landing_url",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "landing_url TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "usage_notes",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "usage_notes TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [],
+    "constraints": [
+      "PRIMARY KEY (source_id)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "dataset",
+    "qualified": "lake.dataset",
+    "columns": [
+      {
+        "name": "dataset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "dataset_id BIGINT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "source_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "source_id BIGINT NOT NULL REFERENCES lake.data_source",
+        "pk": false
+      },
+      {
+        "name": "dataset_code",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "dataset_code TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "version_label",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "version_label TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "title",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "title TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "grain_description",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "grain_description TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "temporal_notes",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "temporal_notes TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "limitations",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "limitations TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "source_id"
+        ],
+        "target": "lake.data_source",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (dataset_id)",
+      "UNIQUE(source_id,dataset_code,version_label)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "data_asset",
+    "qualified": "lake.data_asset",
+    "columns": [
+      {
+        "name": "asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "asset_id BIGINT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "dataset_id BIGINT NOT NULL REFERENCES lake.dataset",
+        "pk": false
+      },
+      {
+        "name": "bucket_name",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "bucket_name TEXT NOT NULL DEFAULT 'insurance-lake'",
+        "pk": false
+      },
+      {
+        "name": "object_path",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "object_path TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "zone",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "zone TEXT NOT NULL CHECK(zone IN ('raw','curated','documents','metadata'))",
+        "pk": false
+      },
+      {
+        "name": "media_type",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "media_type TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "sha256",
+        "type": "CHAR(64)",
+        "nullable": false,
+        "definition": "sha256 CHAR(64) NOT NULL CHECK(sha256 ~ '^[a-f0-9]{64}$')",
+        "pk": false
+      },
+      {
+        "name": "byte_size",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "byte_size BIGINT NOT NULL CHECK(byte_size>=0)",
+        "pk": false
+      },
+      {
+        "name": "retrieved_at",
+        "type": "TIMESTAMPTZ",
+        "nullable": false,
+        "definition": "retrieved_at TIMESTAMPTZ NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "source_url",
+        "type": "TEXT",
+        "nullable": true,
+        "definition": "source_url TEXT",
+        "pk": false
+      },
+      {
+        "name": "is_synthetic",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "definition": "is_synthetic BOOLEAN NOT NULL DEFAULT false",
+        "pk": false
+      },
+      {
+        "name": "upload_status",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "upload_status TEXT NOT NULL DEFAULT 'local_only' CHECK(upload_status IN ('local_only','verified'))",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "target": "lake.dataset",
+        "target_columns": [
+          "dataset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (asset_id)",
+      "UNIQUE(bucket_name,object_path)",
+      "UNIQUE(asset_id,dataset_id)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "ingestion_run",
+    "qualified": "lake.ingestion_run",
+    "columns": [
+      {
+        "name": "run_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "run_id BIGINT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "asset_id BIGINT NOT NULL REFERENCES lake.data_asset",
+        "pk": false
+      },
+      {
+        "name": "started_at",
+        "type": "TIMESTAMPTZ",
+        "nullable": false,
+        "definition": "started_at TIMESTAMPTZ NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "completed_at",
+        "type": "TIMESTAMPTZ",
+        "nullable": true,
+        "definition": "completed_at TIMESTAMPTZ",
+        "pk": false
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "status TEXT NOT NULL CHECK(status IN ('succeeded','failed'))",
+        "pk": false
+      },
+      {
+        "name": "rows_read",
+        "type": "INTEGER",
+        "nullable": false,
+        "definition": "rows_read INTEGER NOT NULL CHECK(rows_read>=0)",
+        "pk": false
+      },
+      {
+        "name": "rows_loaded",
+        "type": "INTEGER",
+        "nullable": false,
+        "definition": "rows_loaded INTEGER NOT NULL CHECK(rows_loaded>=0 AND rows_loaded<=rows_read)",
+        "pk": false
+      },
+      {
+        "name": "processing_notes",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "processing_notes TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "asset_id"
+        ],
+        "target": "lake.data_asset",
+        "target_columns": [
+          "asset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (run_id)",
+      "CHECK(completed_at IS NULL OR completed_at>=started_at)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "asset_lineage",
+    "qualified": "lake.asset_lineage",
+    "columns": [
+      {
+        "name": "parent_asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "parent_asset_id BIGINT NOT NULL REFERENCES lake.data_asset",
+        "pk": true
+      },
+      {
+        "name": "child_asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "child_asset_id BIGINT NOT NULL REFERENCES lake.data_asset",
+        "pk": true
+      },
+      {
+        "name": "transformation",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "transformation TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "parent_asset_id"
+        ],
+        "target": "lake.data_asset",
+        "target_columns": [
+          "asset_id"
+        ]
+      },
+      {
+        "columns": [
+          "child_asset_id"
+        ],
+        "target": "lake.data_asset",
+        "target_columns": [
+          "asset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY(parent_asset_id,child_asset_id)",
+      "CHECK(parent_asset_id<>child_asset_id)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "geography",
+    "qualified": "lake.geography",
+    "columns": [
+      {
+        "name": "geo_id",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "geo_id TEXT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "geo_level",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "geo_level TEXT NOT NULL CHECK(geo_level IN ('state','county'))",
+        "pk": false
+      },
+      {
+        "name": "state_fips",
+        "type": "CHAR(2)",
+        "nullable": false,
+        "definition": "state_fips CHAR(2) NOT NULL CHECK(state_fips ~ '^[0-9]{2}$')",
+        "pk": false
+      },
+      {
+        "name": "county_fips",
+        "type": "CHAR(3)",
+        "nullable": true,
+        "definition": "county_fips CHAR(3)",
+        "pk": false
+      },
+      {
+        "name": "state_abbr",
+        "type": "CHAR(2)",
+        "nullable": false,
+        "definition": "state_abbr CHAR(2) NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "geo_name",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "geo_name TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "parent_geo_id",
+        "type": "TEXT",
+        "nullable": true,
+        "definition": "parent_geo_id TEXT REFERENCES lake.geography",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "parent_geo_id"
+        ],
+        "target": "lake.geography",
+        "target_columns": [
+          "geo_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (geo_id)",
+      "CHECK((geo_level='state' AND county_fips IS NULL AND geo_id=state_fips AND parent_geo_id IS NULL)\n    OR (geo_level='county' AND county_fips ~ '^[0-9]{3}$' AND geo_id=state_fips||county_fips AND parent_geo_id=state_fips))",
+      "UNIQUE(geo_level,state_fips,county_fips)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "indicator",
+    "qualified": "lake.indicator",
+    "columns": [
+      {
+        "name": "indicator_id",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "indicator_id TEXT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "source_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "source_id BIGINT NOT NULL REFERENCES lake.data_source",
+        "pk": false
+      },
+      {
+        "name": "source_code",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "source_code TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "label",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "label TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "topic",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "topic TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "unit",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "unit TEXT NOT NULL CHECK(unit IN ('percent','number','rank_0_1'))",
+        "pk": false
+      },
+      {
+        "name": "definition_notes",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "definition_notes TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "source_id"
+        ],
+        "target": "lake.data_source",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (indicator_id)",
+      "UNIQUE(source_id,source_code)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "observation",
+    "qualified": "lake.observation",
+    "columns": [
+      {
+        "name": "observation_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "observation_id BIGINT PRIMARY KEY",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "dataset_id BIGINT NOT NULL REFERENCES lake.dataset",
+        "pk": false
+      },
+      {
+        "name": "asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "asset_id BIGINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "source_row_key",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "source_row_key TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "indicator_id",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "indicator_id TEXT NOT NULL REFERENCES lake.indicator",
+        "pk": false
+      },
+      {
+        "name": "geo_id",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "geo_id TEXT NOT NULL REFERENCES lake.geography",
+        "pk": false
+      },
+      {
+        "name": "period_start",
+        "type": "SMALLINT",
+        "nullable": false,
+        "definition": "period_start SMALLINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "period_end",
+        "type": "SMALLINT",
+        "nullable": false,
+        "definition": "period_end SMALLINT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "estimate_type",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "estimate_type TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "population_group",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "population_group TEXT NOT NULL",
+        "pk": false
+      },
+      {
+        "name": "value",
+        "type": "NUMERIC(16,6)",
+        "nullable": true,
+        "definition": "value NUMERIC(16,6)",
+        "pk": false
+      },
+      {
+        "name": "lower_ci",
+        "type": "NUMERIC(16,6)",
+        "nullable": true,
+        "definition": "lower_ci NUMERIC(16,6)",
+        "pk": false
+      },
+      {
+        "name": "upper_ci",
+        "type": "NUMERIC(16,6)",
+        "nullable": true,
+        "definition": "upper_ci NUMERIC(16,6)",
+        "pk": false
+      },
+      {
+        "name": "quality_note",
+        "type": "TEXT",
+        "nullable": true,
+        "definition": "quality_note TEXT",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "target": "lake.dataset",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "indicator_id"
+        ],
+        "target": "lake.indicator",
+        "target_columns": [
+          "indicator_id"
+        ]
+      },
+      {
+        "columns": [
+          "geo_id"
+        ],
+        "target": "lake.geography",
+        "target_columns": [
+          "geo_id"
+        ]
+      },
+      {
+        "columns": [
+          "asset_id",
+          "dataset_id"
+        ],
+        "target": "lake.data_asset",
+        "target_columns": [
+          "asset_id",
+          "dataset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (observation_id)",
+      "FOREIGN KEY(asset_id,dataset_id) REFERENCES lake.data_asset(asset_id,dataset_id)",
+      "UNIQUE(dataset_id,source_row_key)",
+      "UNIQUE(dataset_id,indicator_id,geo_id,period_start,period_end,estimate_type,population_group)",
+      "CHECK(period_end>=period_start)",
+      "CHECK(lower_ci IS NULL OR upper_ci IS NULL OR lower_ci<=upper_ci)",
+      "CHECK(value IS NOT NULL OR quality_note IS NOT NULL)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "dataset_document",
+    "qualified": "lake.dataset_document",
+    "columns": [
+      {
+        "name": "dataset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "dataset_id BIGINT NOT NULL REFERENCES lake.dataset",
+        "pk": true
+      },
+      {
+        "name": "asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "asset_id BIGINT NOT NULL REFERENCES lake.data_asset",
+        "pk": true
+      },
+      {
+        "name": "document_role",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "document_role TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "target": "lake.dataset",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "asset_id"
+        ],
+        "target": "lake.data_asset",
+        "target_columns": [
+          "asset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY(dataset_id,asset_id)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "product_dataset",
+    "qualified": "lake.product_dataset",
+    "columns": [
+      {
+        "name": "product_plan_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "product_plan_id BIGINT NOT NULL REFERENCES insurance.product_plan",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "dataset_id BIGINT NOT NULL REFERENCES lake.dataset",
+        "pk": true
+      },
+      {
+        "name": "intended_use",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "intended_use TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "product_plan_id"
+        ],
+        "target": "insurance.product_plan",
+        "target_columns": [
+          "product_plan_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "target": "lake.dataset",
+        "target_columns": [
+          "dataset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY(product_plan_id,dataset_id)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "account_geography",
+    "qualified": "lake.account_geography",
+    "columns": [
+      {
+        "name": "account_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "account_id BIGINT NOT NULL REFERENCES insurance.account",
+        "pk": true
+      },
+      {
+        "name": "geo_id",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "geo_id TEXT NOT NULL REFERENCES lake.geography",
+        "pk": true
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "nullable": false,
+        "definition": "valid_from DATE NOT NULL",
+        "pk": true
+      },
+      {
+        "name": "valid_to",
+        "type": "DATE",
+        "nullable": true,
+        "definition": "valid_to DATE",
+        "pk": false
+      },
+      {
+        "name": "mapping_basis",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "mapping_basis TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "account_id"
+        ],
+        "target": "insurance.account",
+        "target_columns": [
+          "account_id"
+        ]
+      },
+      {
+        "columns": [
+          "geo_id"
+        ],
+        "target": "lake.geography",
+        "target_columns": [
+          "geo_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY(account_id,geo_id,valid_from)",
+      "CHECK(valid_to IS NULL OR valid_to>valid_from)"
+    ]
+  },
+  {
+    "schema": "lake",
+    "name": "claim_document_asset",
+    "qualified": "lake.claim_document_asset",
+    "columns": [
+      {
+        "name": "claim_document_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "claim_document_id BIGINT PRIMARY KEY REFERENCES insurance.claim_document",
+        "pk": true
+      },
+      {
+        "name": "asset_id",
+        "type": "BIGINT",
+        "nullable": false,
+        "definition": "asset_id BIGINT NOT NULL REFERENCES lake.data_asset",
+        "pk": false
+      },
+      {
+        "name": "relation_notes",
+        "type": "TEXT",
+        "nullable": false,
+        "definition": "relation_notes TEXT NOT NULL",
+        "pk": false
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "claim_document_id"
+        ],
+        "target": "insurance.claim_document",
+        "target_columns": [
+          "claim_document_id"
+        ]
+      },
+      {
+        "columns": [
+          "asset_id"
+        ],
+        "target": "lake.data_asset",
+        "target_columns": [
+          "asset_id"
+        ]
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY (claim_document_id)"
+    ]
+  }
+]

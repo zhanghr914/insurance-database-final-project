@@ -1,0 +1,2408 @@
+[
+  {
+    "schema": "insurance",
+    "name": "company",
+    "old": "Company",
+    "columns": [
+      [
+        "company_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "company_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "company_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [],
+    "body": "\n    company_id BIGINT NOT NULL,\n    company_code VARCHAR(96) NOT NULL,\n    company_name VARCHAR(255) NOT NULL,\n    CONSTRAINT pk_company PRIMARY KEY (company_id),\n    CONSTRAINT uq_company_1 UNIQUE (company_code)"
+  },
+  {
+    "schema": "insurance",
+    "name": "address",
+    "old": "Address",
+    "columns": [
+      [
+        "address_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "address_key",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "line1",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "line2",
+        "VARCHAR(255)",
+        "NULL"
+      ],
+      [
+        "city",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "state_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "postal_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "country_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [],
+    "body": "\n    address_id BIGINT NOT NULL,\n    address_key VARCHAR(96) NOT NULL,\n    line1 VARCHAR(255) NOT NULL,\n    line2 VARCHAR(255) NULL,\n    city VARCHAR(255) NOT NULL,\n    state_code VARCHAR(96) NOT NULL,\n    postal_code VARCHAR(96) NOT NULL,\n    country_code VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_address PRIMARY KEY (address_id),\n    CONSTRAINT uq_address_1 UNIQUE (address_key)"
+  },
+  {
+    "schema": "insurance",
+    "name": "party",
+    "old": "Party",
+    "columns": [
+      [
+        "party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "party_kind",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "display_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [],
+    "body": "\n    party_id BIGINT NOT NULL,\n    party_kind VARCHAR(96) NOT NULL,\n    display_name VARCHAR(255) NOT NULL,\n    CONSTRAINT pk_party PRIMARY KEY (party_id),\n    CONSTRAINT ck_party_kind CHECK (party_kind IN ('Person','Organization','Trust'))"
+  },
+  {
+    "schema": "insurance",
+    "name": "person",
+    "old": "Person",
+    "columns": [
+      [
+        "party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "given_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "family_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "birth_date",
+        "DATE",
+        "NULL"
+      ],
+      [
+        "preferred_language",
+        "VARCHAR(96)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    party_id BIGINT NOT NULL,\n    given_name VARCHAR(255) NOT NULL,\n    family_name VARCHAR(255) NOT NULL,\n    birth_date DATE NULL,\n    preferred_language VARCHAR(96) NULL,\n    CONSTRAINT pk_person PRIMARY KEY (party_id),\n    CONSTRAINT fk_person_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "party_address",
+    "old": "PartyAddress",
+    "columns": [
+      [
+        "party_address_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "address_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "address_use",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "party_id",
+        "insurance.party",
+        "party_id"
+      ],
+      [
+        "address_id",
+        "insurance.address",
+        "address_id"
+      ]
+    ],
+    "body": "\n    party_address_id BIGINT NOT NULL,\n    party_id BIGINT NOT NULL,\n    address_id BIGINT NOT NULL,\n    address_use VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_party_address PRIMARY KEY (party_address_id),\n    CONSTRAINT uq_party_address_1 UNIQUE (party_id, address_id, address_use, valid_from),\n    CONSTRAINT fk_party_address_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT fk_party_address_address_id FOREIGN KEY (address_id) REFERENCES insurance.address (address_id),\n    CONSTRAINT ck_party_address_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "party_alias",
+    "old": "PartyAlias",
+    "columns": [
+      [
+        "party_alias_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "source_system",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "source_row_key",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "original_payload",
+        "TEXT",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    party_alias_id BIGINT NOT NULL,\n    party_id BIGINT NOT NULL,\n    source_system VARCHAR(96) NOT NULL,\n    source_row_key VARCHAR(96) NOT NULL,\n    original_payload TEXT NOT NULL,\n    CONSTRAINT pk_party_alias PRIMARY KEY (party_alias_id),\n    CONSTRAINT uq_party_alias_1 UNIQUE (source_system, source_row_key),\n    CONSTRAINT fk_party_alias_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "party_relationship",
+    "old": "PartyRelationship",
+    "columns": [
+      [
+        "party_relationship_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "from_party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "to_party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "relationship_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "from_party_id",
+        "insurance.party",
+        "party_id"
+      ],
+      [
+        "to_party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    party_relationship_id BIGINT NOT NULL,\n    from_party_id BIGINT NOT NULL,\n    to_party_id BIGINT NOT NULL,\n    relationship_type VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_party_relationship PRIMARY KEY (party_relationship_id),\n    CONSTRAINT uq_party_relationship_1 UNIQUE (from_party_id, to_party_id, relationship_type, valid_from),\n    CONSTRAINT fk_party_relationship_from_party_id FOREIGN KEY (from_party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT fk_party_relationship_to_party_id FOREIGN KEY (to_party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT ck_party_relationship_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account",
+    "old": "Account",
+    "columns": [
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "company_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "location_address_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "normalized_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "established_on",
+        "DATE",
+        "NULL"
+      ],
+      [
+        "status",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "company_id",
+        "insurance.company",
+        "company_id"
+      ],
+      [
+        "location_address_id",
+        "insurance.address",
+        "address_id"
+      ]
+    ],
+    "body": "\n    account_id BIGINT NOT NULL,\n    company_id BIGINT NOT NULL,\n    location_address_id BIGINT NOT NULL,\n    account_name VARCHAR(255) NOT NULL,\n    normalized_name VARCHAR(255) NOT NULL,\n    established_on DATE NULL,\n    status VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_account PRIMARY KEY (account_id),\n    CONSTRAINT uq_account_1 UNIQUE (company_id, normalized_name, location_address_id),\n    CONSTRAINT fk_account_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id),\n    CONSTRAINT fk_account_location_address_id FOREIGN KEY (location_address_id) REFERENCES insurance.address (address_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account_alias",
+    "old": "AccountAlias",
+    "columns": [
+      [
+        "account_alias_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "source_system",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "source_row_key",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "original_payload",
+        "TEXT",
+        "NOT NULL"
+      ],
+      [
+        "match_decision",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "imported_at",
+        "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ]
+    ],
+    "body": "\n    account_alias_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    source_system VARCHAR(96) NOT NULL,\n    source_row_key VARCHAR(96) NOT NULL,\n    original_payload TEXT NOT NULL,\n    match_decision VARCHAR(96) NOT NULL,\n    imported_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,\n    CONSTRAINT pk_account_alias PRIMARY KEY (account_alias_id),\n    CONSTRAINT uq_account_alias_1 UNIQUE (source_system, source_row_key),\n    CONSTRAINT fk_account_alias_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account_relationship",
+    "old": "AccountRelationship",
+    "columns": [
+      [
+        "account_relationship_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "member_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "master_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "relationship_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "program_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "member_account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "master_account_id",
+        "insurance.account",
+        "account_id"
+      ]
+    ],
+    "body": "\n    account_relationship_id BIGINT NOT NULL,\n    member_account_id BIGINT NOT NULL,\n    master_account_id BIGINT NOT NULL,\n    relationship_type VARCHAR(96) NOT NULL,\n    program_code VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_account_relationship PRIMARY KEY (account_relationship_id),\n    CONSTRAINT uq_account_relationship_1 UNIQUE (member_account_id, master_account_id, relationship_type, program_code, valid_from),\n    CONSTRAINT fk_account_relationship_member_account_id FOREIGN KEY (member_account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_account_relationship_master_account_id FOREIGN KEY (master_account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT ck_account_relationship_period CHECK (valid_to IS NULL OR valid_to > valid_from),\n    CONSTRAINT ck_account_distinct CHECK (member_account_id <> master_account_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account_member",
+    "old": "AccountMember",
+    "columns": [
+      [
+        "account_member_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "member_person_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "member_class",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "member_person_id",
+        "insurance.person",
+        "party_id"
+      ]
+    ],
+    "body": "\n    account_member_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    member_person_id BIGINT NOT NULL,\n    member_class VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_account_member PRIMARY KEY (account_member_id),\n    CONSTRAINT uq_account_member_1 UNIQUE (account_id, member_person_id, valid_from),\n    CONSTRAINT fk_account_member_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_account_member_member_person_id FOREIGN KEY (member_person_id) REFERENCES insurance.person (party_id),\n    CONSTRAINT ck_account_member_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "billing_account",
+    "old": "BillingAccount",
+    "columns": [
+      [
+        "billing_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "mailing_address_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "responsible_account_id",
+        "BIGINT",
+        "NULL"
+      ],
+      [
+        "billing_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "billing_reference",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "mailing_address_id",
+        "insurance.address",
+        "address_id"
+      ],
+      [
+        "responsible_account_id",
+        "insurance.account",
+        "account_id"
+      ]
+    ],
+    "body": "\n    billing_account_id BIGINT NOT NULL,\n    mailing_address_id BIGINT NOT NULL,\n    responsible_account_id BIGINT NULL,\n    billing_name VARCHAR(255) NOT NULL,\n    billing_reference VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_billing_account PRIMARY KEY (billing_account_id),\n    CONSTRAINT uq_billing_account_1 UNIQUE (billing_reference),\n    CONSTRAINT fk_billing_account_mailing_address_id FOREIGN KEY (mailing_address_id) REFERENCES insurance.address (address_id),\n    CONSTRAINT fk_billing_account_responsible_account_id FOREIGN KEY (responsible_account_id) REFERENCES insurance.account (account_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "line_of_business",
+    "old": "LineOfBusiness",
+    "columns": [
+      [
+        "line_of_business_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "line_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [],
+    "body": "\n    line_of_business_id BIGINT NOT NULL,\n    line_code VARCHAR(96) NOT NULL,\n    name VARCHAR(255) NOT NULL,\n    CONSTRAINT pk_line_of_business PRIMARY KEY (line_of_business_id),\n    CONSTRAINT uq_line_of_business_1 UNIQUE (line_code)"
+  },
+  {
+    "schema": "insurance",
+    "name": "billing_route",
+    "old": "BillingRoute",
+    "columns": [
+      [
+        "billing_route_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "billing_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "line_of_business_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "employee_class",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "billing_account_id",
+        "insurance.billing_account",
+        "billing_account_id"
+      ],
+      [
+        "line_of_business_id",
+        "insurance.line_of_business",
+        "line_of_business_id"
+      ]
+    ],
+    "body": "\n    billing_route_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    billing_account_id BIGINT NOT NULL,\n    line_of_business_id BIGINT NOT NULL,\n    employee_class VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_billing_route PRIMARY KEY (billing_route_id),\n    CONSTRAINT uq_billing_route_1 UNIQUE (account_id, line_of_business_id, employee_class, valid_from),\n    CONSTRAINT fk_billing_route_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_billing_route_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id),\n    CONSTRAINT fk_billing_route_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id),\n    CONSTRAINT ck_billing_route_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "administrator",
+    "old": "Administrator",
+    "columns": [
+      [
+        "administrator_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "person_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "business_email",
+        "VARCHAR(255)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "person_id",
+        "insurance.person",
+        "party_id"
+      ]
+    ],
+    "body": "\n    administrator_id BIGINT NOT NULL,\n    person_id BIGINT NOT NULL,\n    business_email VARCHAR(255) NULL,\n    CONSTRAINT pk_administrator PRIMARY KEY (administrator_id),\n    CONSTRAINT uq_administrator_1 UNIQUE (person_id),\n    CONSTRAINT fk_administrator_person_id FOREIGN KEY (person_id) REFERENCES insurance.person (party_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account_admin_assignment",
+    "old": "AccountAdminAssignment",
+    "columns": [
+      [
+        "account_admin_assignment_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "administrator_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "line_of_business_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "admin_role",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "administrator_id",
+        "insurance.administrator",
+        "administrator_id"
+      ],
+      [
+        "line_of_business_id",
+        "insurance.line_of_business",
+        "line_of_business_id"
+      ]
+    ],
+    "body": "\n    account_admin_assignment_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    administrator_id BIGINT NOT NULL,\n    line_of_business_id BIGINT NOT NULL,\n    admin_role VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_account_admin_assignment PRIMARY KEY (account_admin_assignment_id),\n    CONSTRAINT uq_account_admin_assignment_1 UNIQUE (account_id, administrator_id, line_of_business_id, admin_role, valid_from),\n    CONSTRAINT fk_account_admin_assignment_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_account_admin_assignment_administrator_id FOREIGN KEY (administrator_id) REFERENCES insurance.administrator (administrator_id),\n    CONSTRAINT fk_account_admin_assignment_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id),\n    CONSTRAINT ck_account_admin_assignment_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "associate",
+    "old": "Associate",
+    "columns": [
+      [
+        "associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "person_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "associate_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "tenure_date",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "person_id",
+        "insurance.person",
+        "party_id"
+      ]
+    ],
+    "body": "\n    associate_id BIGINT NOT NULL,\n    person_id BIGINT NOT NULL,\n    associate_code VARCHAR(96) NOT NULL,\n    tenure_date DATE NULL,\n    CONSTRAINT pk_associate PRIMARY KEY (associate_id),\n    CONSTRAINT uq_associate_1 UNIQUE (associate_code),\n    CONSTRAINT uq_associate_2 UNIQUE (person_id),\n    CONSTRAINT fk_associate_person_id FOREIGN KEY (person_id) REFERENCES insurance.person (party_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "license",
+    "old": "License",
+    "columns": [
+      [
+        "license_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "line_of_business_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "state_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "license_number",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "issued_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "expires_on",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "associate_id",
+        "insurance.associate",
+        "associate_id"
+      ],
+      [
+        "line_of_business_id",
+        "insurance.line_of_business",
+        "line_of_business_id"
+      ]
+    ],
+    "body": "\n    license_id BIGINT NOT NULL,\n    associate_id BIGINT NOT NULL,\n    line_of_business_id BIGINT NOT NULL,\n    state_code VARCHAR(96) NOT NULL,\n    license_number VARCHAR(96) NOT NULL,\n    issued_on DATE NOT NULL,\n    expires_on DATE NULL,\n    CONSTRAINT pk_license PRIMARY KEY (license_id),\n    CONSTRAINT uq_license_1 UNIQUE (state_code, license_number, line_of_business_id, issued_on),\n    CONSTRAINT fk_license_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT fk_license_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "writing_number",
+    "old": "WritingNumber",
+    "columns": [
+      [
+        "writing_number_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "company_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "number_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "issued_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "terminated_on",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "associate_id",
+        "insurance.associate",
+        "associate_id"
+      ],
+      [
+        "company_id",
+        "insurance.company",
+        "company_id"
+      ]
+    ],
+    "body": "\n    writing_number_id BIGINT NOT NULL,\n    associate_id BIGINT NOT NULL,\n    company_id BIGINT NOT NULL,\n    number_code VARCHAR(96) NOT NULL,\n    issued_on DATE NOT NULL,\n    terminated_on DATE NULL,\n    CONSTRAINT pk_writing_number PRIMARY KEY (writing_number_id),\n    CONSTRAINT uq_writing_number_1 UNIQUE (company_id, number_code),\n    CONSTRAINT fk_writing_number_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT fk_writing_number_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "writing_authorization",
+    "old": "WritingAuthorization",
+    "columns": [
+      [
+        "writing_authorization_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "writing_number_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "license_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "writing_number_id",
+        "insurance.writing_number",
+        "writing_number_id"
+      ],
+      [
+        "license_id",
+        "insurance.license",
+        "license_id"
+      ]
+    ],
+    "body": "\n    writing_authorization_id BIGINT NOT NULL,\n    writing_number_id BIGINT NOT NULL,\n    license_id BIGINT NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_writing_authorization PRIMARY KEY (writing_authorization_id),\n    CONSTRAINT uq_writing_authorization_1 UNIQUE (writing_number_id, license_id, valid_from),\n    CONSTRAINT fk_writing_authorization_writing_number_id FOREIGN KEY (writing_number_id) REFERENCES insurance.writing_number (writing_number_id),\n    CONSTRAINT fk_writing_authorization_license_id FOREIGN KEY (license_id) REFERENCES insurance.license (license_id),\n    CONSTRAINT ck_writing_authorization_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "manager_contract",
+    "old": "ManagerContract",
+    "columns": [
+      [
+        "manager_contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "writing_number_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "sit_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "jurisdiction_state",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "writing_number_id",
+        "insurance.writing_number",
+        "writing_number_id"
+      ]
+    ],
+    "body": "\n    manager_contract_id BIGINT NOT NULL,\n    writing_number_id BIGINT NOT NULL,\n    sit_code VARCHAR(96) NOT NULL,\n    jurisdiction_state VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_manager_contract PRIMARY KEY (manager_contract_id),\n    CONSTRAINT uq_manager_contract_1 UNIQUE (writing_number_id, sit_code, valid_from),\n    CONSTRAINT fk_manager_contract_writing_number_id FOREIGN KEY (writing_number_id) REFERENCES insurance.writing_number (writing_number_id),\n    CONSTRAINT ck_manager_contract_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "manager_upline",
+    "old": "ManagerUpline",
+    "columns": [
+      [
+        "manager_upline_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "manager_contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "upline_associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "level_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "manager_contract_id",
+        "insurance.manager_contract",
+        "manager_contract_id"
+      ],
+      [
+        "upline_associate_id",
+        "insurance.associate",
+        "associate_id"
+      ]
+    ],
+    "body": "\n    manager_upline_id BIGINT NOT NULL,\n    manager_contract_id BIGINT NOT NULL,\n    upline_associate_id BIGINT NOT NULL,\n    level_code VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_manager_upline PRIMARY KEY (manager_upline_id),\n    CONSTRAINT uq_manager_upline_1 UNIQUE (manager_contract_id, level_code),\n    CONSTRAINT fk_manager_upline_manager_contract_id FOREIGN KEY (manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id),\n    CONSTRAINT fk_manager_upline_upline_associate_id FOREIGN KEY (upline_associate_id) REFERENCES insurance.associate (associate_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account_service",
+    "old": "AccountService",
+    "columns": [
+      [
+        "account_service_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "manager_contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "service_role",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "manager_contract_id",
+        "insurance.manager_contract",
+        "manager_contract_id"
+      ]
+    ],
+    "body": "\n    account_service_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    manager_contract_id BIGINT NOT NULL,\n    service_role VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_account_service PRIMARY KEY (account_service_id),\n    CONSTRAINT uq_account_service_1 UNIQUE (account_id, manager_contract_id, service_role, valid_from),\n    CONSTRAINT fk_account_service_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_account_service_manager_contract_id FOREIGN KEY (manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id),\n    CONSTRAINT ck_account_service_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "associate_relationship",
+    "old": "AssociateRelationship",
+    "columns": [
+      [
+        "associate_relationship_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "from_associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "to_associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "relationship_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "from_associate_id",
+        "insurance.associate",
+        "associate_id"
+      ],
+      [
+        "to_associate_id",
+        "insurance.associate",
+        "associate_id"
+      ]
+    ],
+    "body": "\n    associate_relationship_id BIGINT NOT NULL,\n    from_associate_id BIGINT NOT NULL,\n    to_associate_id BIGINT NOT NULL,\n    relationship_type VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_associate_relationship PRIMARY KEY (associate_relationship_id),\n    CONSTRAINT uq_associate_relationship_1 UNIQUE (from_associate_id, to_associate_id, relationship_type, valid_from),\n    CONSTRAINT fk_associate_relationship_from_associate_id FOREIGN KEY (from_associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT fk_associate_relationship_to_associate_id FOREIGN KEY (to_associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT ck_associate_relationship_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "commission_beneficiary",
+    "old": "CommissionBeneficiary",
+    "columns": [
+      [
+        "commission_beneficiary_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "beneficiary_party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "share_percent",
+        "DECIMAL(7,4)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "associate_id",
+        "insurance.associate",
+        "associate_id"
+      ],
+      [
+        "beneficiary_party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    commission_beneficiary_id BIGINT NOT NULL,\n    associate_id BIGINT NOT NULL,\n    beneficiary_party_id BIGINT NOT NULL,\n    share_percent DECIMAL(7,4) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_commission_beneficiary PRIMARY KEY (commission_beneficiary_id),\n    CONSTRAINT uq_commission_beneficiary_1 UNIQUE (associate_id, beneficiary_party_id, valid_from),\n    CONSTRAINT fk_commission_beneficiary_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT fk_commission_beneficiary_beneficiary_party_id FOREIGN KEY (beneficiary_party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT ck_commission_beneficiary_period CHECK (valid_to IS NULL OR valid_to > valid_from),\n    CONSTRAINT ck_commission_beneficiary_share CHECK (share_percent BETWEEN 0 AND 100)"
+  },
+  {
+    "schema": "insurance",
+    "name": "geographic_unit",
+    "old": "GeographicUnit",
+    "columns": [
+      [
+        "geographic_unit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "parent_unit_id",
+        "BIGINT",
+        "NULL"
+      ],
+      [
+        "unit_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "unit_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "unit_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "parent_unit_id",
+        "insurance.geographic_unit",
+        "geographic_unit_id"
+      ]
+    ],
+    "body": "\n    geographic_unit_id BIGINT NOT NULL,\n    parent_unit_id BIGINT NULL,\n    unit_code VARCHAR(96) NOT NULL,\n    unit_name VARCHAR(255) NOT NULL,\n    unit_type VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_geographic_unit PRIMARY KEY (geographic_unit_id),\n    CONSTRAINT uq_geographic_unit_1 UNIQUE (unit_type, unit_code, valid_from),\n    CONSTRAINT fk_geographic_unit_parent_unit_id FOREIGN KEY (parent_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id),\n    CONSTRAINT ck_geographic_unit_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "associate_geography",
+    "old": "AssociateGeography",
+    "columns": [
+      [
+        "associate_geography_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "geographic_unit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "geo_role",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "associate_id",
+        "insurance.associate",
+        "associate_id"
+      ],
+      [
+        "geographic_unit_id",
+        "insurance.geographic_unit",
+        "geographic_unit_id"
+      ]
+    ],
+    "body": "\n    associate_geography_id BIGINT NOT NULL,\n    associate_id BIGINT NOT NULL,\n    geographic_unit_id BIGINT NOT NULL,\n    geo_role VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_associate_geography PRIMARY KEY (associate_geography_id),\n    CONSTRAINT uq_associate_geography_1 UNIQUE (associate_id, geographic_unit_id, geo_role, valid_from),\n    CONSTRAINT fk_associate_geography_associate_id FOREIGN KEY (associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT fk_associate_geography_geographic_unit_id FOREIGN KEY (geographic_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id),\n    CONSTRAINT ck_associate_geography_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "product_series",
+    "old": "ProductSeries",
+    "columns": [
+      [
+        "product_series_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "line_of_business_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "series_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "line_of_business_id",
+        "insurance.line_of_business",
+        "line_of_business_id"
+      ]
+    ],
+    "body": "\n    product_series_id BIGINT NOT NULL,\n    line_of_business_id BIGINT NOT NULL,\n    series_code VARCHAR(96) NOT NULL,\n    name VARCHAR(255) NOT NULL,\n    CONSTRAINT pk_product_series PRIMARY KEY (product_series_id),\n    CONSTRAINT uq_product_series_1 UNIQUE (line_of_business_id, series_code),\n    CONSTRAINT fk_product_series_line_of_business_id FOREIGN KEY (line_of_business_id) REFERENCES insurance.line_of_business (line_of_business_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "product_plan",
+    "old": "ProductPlan",
+    "columns": [
+      [
+        "product_plan_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_series_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "plan_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "plan_name",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "ratebook_ref",
+        "VARCHAR(96)",
+        "NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "product_series_id",
+        "insurance.product_series",
+        "product_series_id"
+      ]
+    ],
+    "body": "\n    product_plan_id BIGINT NOT NULL,\n    product_series_id BIGINT NOT NULL,\n    plan_code VARCHAR(96) NOT NULL,\n    plan_name VARCHAR(255) NOT NULL,\n    ratebook_ref VARCHAR(96) NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_product_plan PRIMARY KEY (product_plan_id),\n    CONSTRAINT uq_product_plan_1 UNIQUE (product_series_id, plan_code, valid_from),\n    CONSTRAINT fk_product_plan_product_series_id FOREIGN KEY (product_series_id) REFERENCES insurance.product_series (product_series_id),\n    CONSTRAINT ck_product_plan_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "product_rider",
+    "old": "ProductRider",
+    "columns": [
+      [
+        "product_rider_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_plan_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "rider_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "description",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "ratebook_ref",
+        "VARCHAR(96)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "product_plan_id",
+        "insurance.product_plan",
+        "product_plan_id"
+      ]
+    ],
+    "body": "\n    product_rider_id BIGINT NOT NULL,\n    product_plan_id BIGINT NOT NULL,\n    rider_code VARCHAR(96) NOT NULL,\n    description VARCHAR(255) NOT NULL,\n    ratebook_ref VARCHAR(96) NULL,\n    CONSTRAINT pk_product_rider PRIMARY KEY (product_rider_id),\n    CONSTRAINT uq_product_rider_1 UNIQUE (product_plan_id, rider_code),\n    CONSTRAINT fk_product_rider_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "product_guideline",
+    "old": "ProductGuideline",
+    "columns": [
+      [
+        "product_guideline_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_plan_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_rider_id",
+        "BIGINT",
+        "NULL"
+      ],
+      [
+        "guideline_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "description",
+        "VARCHAR(255)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "product_plan_id",
+        "insurance.product_plan",
+        "product_plan_id"
+      ],
+      [
+        "product_rider_id",
+        "insurance.product_rider",
+        "product_rider_id"
+      ]
+    ],
+    "body": "\n    product_guideline_id BIGINT NOT NULL,\n    product_plan_id BIGINT NOT NULL,\n    product_rider_id BIGINT NULL,\n    guideline_code VARCHAR(96) NOT NULL,\n    description VARCHAR(255) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_product_guideline PRIMARY KEY (product_guideline_id),\n    CONSTRAINT uq_product_guideline_1 UNIQUE (product_plan_id, guideline_code, valid_from),\n    CONSTRAINT fk_product_guideline_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id),\n    CONSTRAINT fk_product_guideline_product_rider_id FOREIGN KEY (product_rider_id) REFERENCES insurance.product_rider (product_rider_id),\n    CONSTRAINT ck_product_guideline_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "account_plan",
+    "old": "AccountPlan",
+    "columns": [
+      [
+        "account_plan_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_plan_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "eligibility_rule",
+        "VARCHAR(255)",
+        "NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "product_plan_id",
+        "insurance.product_plan",
+        "product_plan_id"
+      ]
+    ],
+    "body": "\n    account_plan_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    product_plan_id BIGINT NOT NULL,\n    eligibility_rule VARCHAR(255) NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_account_plan PRIMARY KEY (account_plan_id),\n    CONSTRAINT uq_account_plan_1 UNIQUE (account_id, product_plan_id, valid_from),\n    CONSTRAINT fk_account_plan_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_account_plan_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id),\n    CONSTRAINT ck_account_plan_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "contract",
+    "old": "Contract",
+    "columns": [
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "company_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_plan_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "origin_account_id",
+        "BIGINT",
+        "NULL"
+      ],
+      [
+        "contract_number",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "issued_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "status",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "billing_method",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "company_id",
+        "insurance.company",
+        "company_id"
+      ],
+      [
+        "product_plan_id",
+        "insurance.product_plan",
+        "product_plan_id"
+      ],
+      [
+        "origin_account_id",
+        "insurance.account",
+        "account_id"
+      ]
+    ],
+    "body": "\n    contract_id BIGINT NOT NULL,\n    company_id BIGINT NOT NULL,\n    product_plan_id BIGINT NOT NULL,\n    origin_account_id BIGINT NULL,\n    contract_number VARCHAR(96) NOT NULL,\n    issued_on DATE NOT NULL,\n    status VARCHAR(96) NOT NULL,\n    billing_method VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_contract PRIMARY KEY (contract_id),\n    CONSTRAINT uq_contract_1 UNIQUE (company_id, contract_number),\n    CONSTRAINT fk_contract_company_id FOREIGN KEY (company_id) REFERENCES insurance.company (company_id),\n    CONSTRAINT fk_contract_product_plan_id FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan (product_plan_id),\n    CONSTRAINT fk_contract_origin_account_id FOREIGN KEY (origin_account_id) REFERENCES insurance.account (account_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_party_role",
+    "old": "ContractPartyRole",
+    "columns": [
+      [
+        "contract_party_role_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "role_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_id",
+        "insurance.contract",
+        "contract_id"
+      ],
+      [
+        "party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    contract_party_role_id BIGINT NOT NULL,\n    contract_id BIGINT NOT NULL,\n    party_id BIGINT NOT NULL,\n    role_code VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_contract_party_role PRIMARY KEY (contract_party_role_id),\n    CONSTRAINT uq_contract_party_role_1 UNIQUE (contract_id, party_id, role_code, valid_from),\n    CONSTRAINT fk_contract_party_role_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id),\n    CONSTRAINT fk_contract_party_role_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT ck_contract_party_role_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_benefit",
+    "old": "ContractBenefit",
+    "columns": [
+      [
+        "contract_benefit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "product_rider_id",
+        "BIGINT",
+        "NULL"
+      ],
+      [
+        "benefit_sequence",
+        "INT",
+        "NOT NULL"
+      ],
+      [
+        "benefit_kind",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_id",
+        "insurance.contract",
+        "contract_id"
+      ],
+      [
+        "product_rider_id",
+        "insurance.product_rider",
+        "product_rider_id"
+      ]
+    ],
+    "body": "\n    contract_benefit_id BIGINT NOT NULL,\n    contract_id BIGINT NOT NULL,\n    product_rider_id BIGINT NULL,\n    benefit_sequence INT NOT NULL,\n    benefit_kind VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_contract_benefit PRIMARY KEY (contract_benefit_id),\n    CONSTRAINT uq_contract_benefit_1 UNIQUE (contract_id, benefit_sequence),\n    CONSTRAINT fk_contract_benefit_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id),\n    CONSTRAINT fk_contract_benefit_product_rider_id FOREIGN KEY (product_rider_id) REFERENCES insurance.product_rider (product_rider_id),\n    CONSTRAINT ck_contract_benefit_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "benefit_party_role",
+    "old": "BenefitPartyRole",
+    "columns": [
+      [
+        "benefit_party_role_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_benefit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "role_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_benefit_id",
+        "insurance.contract_benefit",
+        "contract_benefit_id"
+      ],
+      [
+        "party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    benefit_party_role_id BIGINT NOT NULL,\n    contract_benefit_id BIGINT NOT NULL,\n    party_id BIGINT NOT NULL,\n    role_code VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_benefit_party_role PRIMARY KEY (benefit_party_role_id),\n    CONSTRAINT uq_benefit_party_role_1 UNIQUE (contract_benefit_id, party_id, role_code, valid_from),\n    CONSTRAINT fk_benefit_party_role_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id),\n    CONSTRAINT fk_benefit_party_role_party_id FOREIGN KEY (party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT ck_benefit_party_role_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_premium",
+    "old": "ContractPremium",
+    "columns": [
+      [
+        "contract_premium_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_benefit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "writer_manager_contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "premium_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "amount",
+        "DECIMAL(19,4)",
+        "NOT NULL"
+      ],
+      [
+        "currency_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_benefit_id",
+        "insurance.contract_benefit",
+        "contract_benefit_id"
+      ],
+      [
+        "writer_manager_contract_id",
+        "insurance.manager_contract",
+        "manager_contract_id"
+      ]
+    ],
+    "body": "\n    contract_premium_id BIGINT NOT NULL,\n    contract_benefit_id BIGINT NOT NULL,\n    writer_manager_contract_id BIGINT NOT NULL,\n    premium_code VARCHAR(96) NOT NULL,\n    amount DECIMAL(19,4) NOT NULL,\n    currency_code VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_contract_premium PRIMARY KEY (contract_premium_id),\n    CONSTRAINT uq_contract_premium_1 UNIQUE (contract_benefit_id, premium_code, valid_from),\n    CONSTRAINT fk_contract_premium_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id),\n    CONSTRAINT fk_contract_premium_writer_manager_contract_id FOREIGN KEY (writer_manager_contract_id) REFERENCES insurance.manager_contract (manager_contract_id),\n    CONSTRAINT ck_contract_premium_period CHECK (valid_to IS NULL OR valid_to > valid_from),\n    CONSTRAINT ck_contract_premium_amount CHECK (amount >= 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "commission_allocation",
+    "old": "CommissionAllocation",
+    "columns": [
+      [
+        "commission_allocation_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_premium_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "credited_associate_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "allocation_role",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "share_percent",
+        "DECIMAL(7,4)",
+        "NOT NULL"
+      ],
+      [
+        "amount",
+        "DECIMAL(19,4)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_premium_id",
+        "insurance.contract_premium",
+        "contract_premium_id"
+      ],
+      [
+        "credited_associate_id",
+        "insurance.associate",
+        "associate_id"
+      ]
+    ],
+    "body": "\n    commission_allocation_id BIGINT NOT NULL,\n    contract_premium_id BIGINT NOT NULL,\n    credited_associate_id BIGINT NOT NULL,\n    allocation_role VARCHAR(96) NOT NULL,\n    share_percent DECIMAL(7,4) NOT NULL,\n    amount DECIMAL(19,4) NOT NULL,\n    CONSTRAINT pk_commission_allocation PRIMARY KEY (commission_allocation_id),\n    CONSTRAINT uq_commission_allocation_1 UNIQUE (contract_premium_id, credited_associate_id, allocation_role),\n    CONSTRAINT fk_commission_allocation_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id),\n    CONSTRAINT fk_commission_allocation_credited_associate_id FOREIGN KEY (credited_associate_id) REFERENCES insurance.associate (associate_id),\n    CONSTRAINT ck_commission_allocation_share CHECK (share_percent BETWEEN 0 AND 100),\n    CONSTRAINT ck_commission_allocation_amount CHECK (amount >= 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "production_credit",
+    "old": "ProductionCredit",
+    "columns": [
+      [
+        "production_credit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_premium_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "geographic_unit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "share_percent",
+        "DECIMAL(7,4)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_premium_id",
+        "insurance.contract_premium",
+        "contract_premium_id"
+      ],
+      [
+        "geographic_unit_id",
+        "insurance.geographic_unit",
+        "geographic_unit_id"
+      ]
+    ],
+    "body": "\n    production_credit_id BIGINT NOT NULL,\n    contract_premium_id BIGINT NOT NULL,\n    geographic_unit_id BIGINT NOT NULL,\n    share_percent DECIMAL(7,4) NOT NULL,\n    CONSTRAINT pk_production_credit PRIMARY KEY (production_credit_id),\n    CONSTRAINT uq_production_credit_1 UNIQUE (contract_premium_id, geographic_unit_id),\n    CONSTRAINT fk_production_credit_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id),\n    CONSTRAINT fk_production_credit_geographic_unit_id FOREIGN KEY (geographic_unit_id) REFERENCES insurance.geographic_unit (geographic_unit_id),\n    CONSTRAINT ck_production_credit_share CHECK (share_percent BETWEEN 0 AND 100)"
+  },
+  {
+    "schema": "insurance",
+    "name": "underwriting_review",
+    "old": "UnderwritingReview",
+    "columns": [
+      [
+        "underwriting_review_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "reviewer_person_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "reviewed_at",
+        "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "NOT NULL"
+      ],
+      [
+        "decision",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "reference",
+        "VARCHAR(255)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_id",
+        "insurance.contract",
+        "contract_id"
+      ],
+      [
+        "reviewer_person_id",
+        "insurance.person",
+        "party_id"
+      ]
+    ],
+    "body": "\n    underwriting_review_id BIGINT NOT NULL,\n    contract_id BIGINT NOT NULL,\n    reviewer_person_id BIGINT NOT NULL,\n    reviewed_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,\n    decision VARCHAR(96) NOT NULL,\n    reference VARCHAR(255) NULL,\n    CONSTRAINT pk_underwriting_review PRIMARY KEY (underwriting_review_id),\n    CONSTRAINT fk_underwriting_review_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id),\n    CONSTRAINT fk_underwriting_review_reviewer_person_id FOREIGN KEY (reviewer_person_id) REFERENCES insurance.person (party_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_status_event",
+    "old": "ContractStatusEvent",
+    "columns": [
+      [
+        "contract_status_event_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "effective_at",
+        "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "NOT NULL"
+      ],
+      [
+        "status_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "reason_code",
+        "VARCHAR(96)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_id",
+        "insurance.contract",
+        "contract_id"
+      ]
+    ],
+    "body": "\n    contract_status_event_id BIGINT NOT NULL,\n    contract_id BIGINT NOT NULL,\n    effective_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,\n    status_code VARCHAR(96) NOT NULL,\n    reason_code VARCHAR(96) NULL,\n    CONSTRAINT pk_contract_status_event PRIMARY KEY (contract_status_event_id),\n    CONSTRAINT uq_contract_status_event_1 UNIQUE (contract_id, effective_at),\n    CONSTRAINT fk_contract_status_event_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "invoice",
+    "old": "Invoice",
+    "columns": [
+      [
+        "invoice_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "billing_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "invoice_number",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "issued_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "due_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "currency_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "billing_account_id",
+        "insurance.billing_account",
+        "billing_account_id"
+      ],
+      [
+        "account_id",
+        "insurance.account",
+        "account_id"
+      ]
+    ],
+    "body": "\n    invoice_id BIGINT NOT NULL,\n    billing_account_id BIGINT NOT NULL,\n    account_id BIGINT NOT NULL,\n    invoice_number VARCHAR(96) NOT NULL,\n    issued_on DATE NOT NULL,\n    due_on DATE NOT NULL,\n    currency_code VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_invoice PRIMARY KEY (invoice_id),\n    CONSTRAINT uq_invoice_1 UNIQUE (invoice_number),\n    CONSTRAINT fk_invoice_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id),\n    CONSTRAINT fk_invoice_account_id FOREIGN KEY (account_id) REFERENCES insurance.account (account_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "invoice_line",
+    "old": "InvoiceLine",
+    "columns": [
+      [
+        "invoice_line_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "invoice_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_premium_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "line_number",
+        "INT",
+        "NOT NULL"
+      ],
+      [
+        "billed_amount",
+        "DECIMAL(19,4)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "invoice_id",
+        "insurance.invoice",
+        "invoice_id"
+      ],
+      [
+        "contract_premium_id",
+        "insurance.contract_premium",
+        "contract_premium_id"
+      ]
+    ],
+    "body": "\n    invoice_line_id BIGINT NOT NULL,\n    invoice_id BIGINT NOT NULL,\n    contract_premium_id BIGINT NOT NULL,\n    line_number INT NOT NULL,\n    billed_amount DECIMAL(19,4) NOT NULL,\n    CONSTRAINT pk_invoice_line PRIMARY KEY (invoice_line_id),\n    CONSTRAINT uq_invoice_line_1 UNIQUE (invoice_id, line_number),\n    CONSTRAINT fk_invoice_line_invoice_id FOREIGN KEY (invoice_id) REFERENCES insurance.invoice (invoice_id),\n    CONSTRAINT fk_invoice_line_contract_premium_id FOREIGN KEY (contract_premium_id) REFERENCES insurance.contract_premium (contract_premium_id),\n    CONSTRAINT ck_invoice_line_billed_amount CHECK (billed_amount >= 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "payment",
+    "old": "Payment",
+    "columns": [
+      [
+        "payment_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "payer_party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "payment_reference",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "received_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "amount",
+        "DECIMAL(19,4)",
+        "NOT NULL"
+      ],
+      [
+        "currency_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "method_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "payer_party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    payment_id BIGINT NOT NULL,\n    payer_party_id BIGINT NOT NULL,\n    payment_reference VARCHAR(96) NOT NULL,\n    received_on DATE NOT NULL,\n    amount DECIMAL(19,4) NOT NULL,\n    currency_code VARCHAR(96) NOT NULL,\n    method_code VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_payment PRIMARY KEY (payment_id),\n    CONSTRAINT uq_payment_1 UNIQUE (payment_reference),\n    CONSTRAINT fk_payment_payer_party_id FOREIGN KEY (payer_party_id) REFERENCES insurance.party (party_id),\n    CONSTRAINT ck_payment_amount CHECK (amount >= 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "payment_application",
+    "old": "PaymentApplication",
+    "columns": [
+      [
+        "payment_application_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "payment_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "invoice_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "applied_amount",
+        "DECIMAL(19,4)",
+        "NOT NULL"
+      ],
+      [
+        "applied_at",
+        "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "payment_id",
+        "insurance.payment",
+        "payment_id"
+      ],
+      [
+        "invoice_id",
+        "insurance.invoice",
+        "invoice_id"
+      ]
+    ],
+    "body": "\n    payment_application_id BIGINT NOT NULL,\n    payment_id BIGINT NOT NULL,\n    invoice_id BIGINT NOT NULL,\n    applied_amount DECIMAL(19,4) NOT NULL,\n    applied_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,\n    CONSTRAINT pk_payment_application PRIMARY KEY (payment_application_id),\n    CONSTRAINT uq_payment_application_1 UNIQUE (payment_id, invoice_id, applied_at),\n    CONSTRAINT fk_payment_application_payment_id FOREIGN KEY (payment_id) REFERENCES insurance.payment (payment_id),\n    CONSTRAINT fk_payment_application_invoice_id FOREIGN KEY (invoice_id) REFERENCES insurance.invoice (invoice_id),\n    CONSTRAINT ck_payment_application_applied CHECK (applied_amount > 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "claim",
+    "old": "Claim",
+    "columns": [
+      [
+        "claim_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "claimant_party_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "claim_number",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "filed_on",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "loss_date",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "status_code",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_id",
+        "insurance.contract",
+        "contract_id"
+      ],
+      [
+        "claimant_party_id",
+        "insurance.party",
+        "party_id"
+      ]
+    ],
+    "body": "\n    claim_id BIGINT NOT NULL,\n    contract_id BIGINT NOT NULL,\n    claimant_party_id BIGINT NOT NULL,\n    claim_number VARCHAR(96) NOT NULL,\n    filed_on DATE NOT NULL,\n    loss_date DATE NOT NULL,\n    status_code VARCHAR(96) NOT NULL,\n    CONSTRAINT pk_claim PRIMARY KEY (claim_id),\n    CONSTRAINT uq_claim_1 UNIQUE (claim_number),\n    CONSTRAINT fk_claim_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id),\n    CONSTRAINT fk_claim_claimant_party_id FOREIGN KEY (claimant_party_id) REFERENCES insurance.party (party_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "claim_benefit",
+    "old": "ClaimBenefit",
+    "columns": [
+      [
+        "claim_benefit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "claim_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_benefit_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "decision_code",
+        "VARCHAR(96)",
+        "NULL"
+      ],
+      [
+        "approved_amount",
+        "DECIMAL(19,4)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "claim_id",
+        "insurance.claim",
+        "claim_id"
+      ],
+      [
+        "contract_benefit_id",
+        "insurance.contract_benefit",
+        "contract_benefit_id"
+      ]
+    ],
+    "body": "\n    claim_benefit_id BIGINT NOT NULL,\n    claim_id BIGINT NOT NULL,\n    contract_benefit_id BIGINT NOT NULL,\n    decision_code VARCHAR(96) NULL,\n    approved_amount DECIMAL(19,4) NULL,\n    CONSTRAINT pk_claim_benefit PRIMARY KEY (claim_benefit_id),\n    CONSTRAINT uq_claim_benefit_1 UNIQUE (claim_id, contract_benefit_id),\n    CONSTRAINT fk_claim_benefit_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id),\n    CONSTRAINT fk_claim_benefit_contract_benefit_id FOREIGN KEY (contract_benefit_id) REFERENCES insurance.contract_benefit (contract_benefit_id),\n    CONSTRAINT ck_claim_benefit_approved_amount CHECK (approved_amount >= 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "claim_event",
+    "old": "ClaimEvent",
+    "columns": [
+      [
+        "claim_event_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "claim_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "occurred_at",
+        "TIMESTAMP(0) WITHOUT TIME ZONE",
+        "NOT NULL"
+      ],
+      [
+        "event_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "notes",
+        "VARCHAR(255)",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "claim_id",
+        "insurance.claim",
+        "claim_id"
+      ]
+    ],
+    "body": "\n    claim_event_id BIGINT NOT NULL,\n    claim_id BIGINT NOT NULL,\n    occurred_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,\n    event_type VARCHAR(96) NOT NULL,\n    notes VARCHAR(255) NULL,\n    CONSTRAINT pk_claim_event PRIMARY KEY (claim_event_id),\n    CONSTRAINT fk_claim_event_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "claim_document",
+    "old": "ClaimDocument",
+    "columns": [
+      [
+        "claim_document_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "claim_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "document_ref",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "document_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "received_on",
+        "DATE",
+        "NOT NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "claim_id",
+        "insurance.claim",
+        "claim_id"
+      ]
+    ],
+    "body": "\n    claim_document_id BIGINT NOT NULL,\n    claim_id BIGINT NOT NULL,\n    document_ref VARCHAR(96) NOT NULL,\n    document_type VARCHAR(96) NOT NULL,\n    received_on DATE NOT NULL,\n    CONSTRAINT pk_claim_document PRIMARY KEY (claim_document_id),\n    CONSTRAINT uq_claim_document_1 UNIQUE (claim_id, document_ref),\n    CONSTRAINT fk_claim_document_claim_id FOREIGN KEY (claim_id) REFERENCES insurance.claim (claim_id)"
+  },
+  {
+    "schema": "insurance",
+    "name": "billing_service_agreement",
+    "old": "BillingServiceAgreement",
+    "columns": [
+      [
+        "billing_service_agreement_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "client_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "provider_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "billing_account_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "fee_amount",
+        "DECIMAL(19,4)",
+        "NULL"
+      ],
+      [
+        "currency_code",
+        "VARCHAR(96)",
+        "NULL"
+      ],
+      [
+        "fee_frequency",
+        "VARCHAR(96)",
+        "NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "client_account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "provider_account_id",
+        "insurance.account",
+        "account_id"
+      ],
+      [
+        "billing_account_id",
+        "insurance.billing_account",
+        "billing_account_id"
+      ]
+    ],
+    "body": "\n    billing_service_agreement_id BIGINT NOT NULL,\n    client_account_id BIGINT NOT NULL,\n    provider_account_id BIGINT NOT NULL,\n    billing_account_id BIGINT NOT NULL,\n    fee_amount DECIMAL(19,4) NULL,\n    currency_code VARCHAR(96) NULL,\n    fee_frequency VARCHAR(96) NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_billing_service_agreement PRIMARY KEY (billing_service_agreement_id),\n    CONSTRAINT uq_billing_service_agreement_1 UNIQUE (client_account_id, provider_account_id, billing_account_id, valid_from),\n    CONSTRAINT fk_billing_service_agreement_client_account_id FOREIGN KEY (client_account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_billing_service_agreement_provider_account_id FOREIGN KEY (provider_account_id) REFERENCES insurance.account (account_id),\n    CONSTRAINT fk_billing_service_agreement_billing_account_id FOREIGN KEY (billing_account_id) REFERENCES insurance.billing_account (billing_account_id),\n    CONSTRAINT ck_billing_service_agreement_period CHECK (valid_to IS NULL OR valid_to > valid_from),\n    CONSTRAINT ck_billing_service_agreement_fee_amount CHECK (fee_amount >= 0)"
+  },
+  {
+    "schema": "insurance",
+    "name": "contract_agreement",
+    "old": "ContractAgreement",
+    "columns": [
+      [
+        "contract_agreement_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "contract_id",
+        "BIGINT",
+        "NOT NULL"
+      ],
+      [
+        "agreement_type",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "agreement_reference",
+        "VARCHAR(96)",
+        "NOT NULL"
+      ],
+      [
+        "valid_from",
+        "DATE",
+        "NOT NULL"
+      ],
+      [
+        "valid_to",
+        "DATE",
+        "NULL"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "contract_id",
+        "insurance.contract",
+        "contract_id"
+      ]
+    ],
+    "body": "\n    contract_agreement_id BIGINT NOT NULL,\n    contract_id BIGINT NOT NULL,\n    agreement_type VARCHAR(96) NOT NULL,\n    agreement_reference VARCHAR(96) NOT NULL,\n    valid_from DATE NOT NULL,\n    valid_to DATE NULL,\n    CONSTRAINT pk_contract_agreement PRIMARY KEY (contract_agreement_id),\n    CONSTRAINT uq_contract_agreement_1 UNIQUE (contract_id, agreement_type, agreement_reference, valid_from),\n    CONSTRAINT fk_contract_agreement_contract_id FOREIGN KEY (contract_id) REFERENCES insurance.contract (contract_id),\n    CONSTRAINT ck_contract_agreement_period CHECK (valid_to IS NULL OR valid_to > valid_from)"
+  }
+]

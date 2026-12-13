@@ -1,0 +1,27 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=0.25,nodesep=0.35,ranksep=0.5,fontname=Arial];
+ node [shape=box,style="rounded,filled",fillcolor="#edf2f7",fontname=Arial,fontsize=13,margin="0.18,0.14",color="#94a3b8"];
+ edge [color="#64748b",arrowsize=0.7,fontname=Arial,fontsize=10];
+ sources [label="Public sources
+CDC CDI and CDC ATSDR SVI
+Statistics and PDF methodology"];
+ ingest [label="Versioned collection and processing
+Download, validate, hash, select and record lineage"];
+ store [label="Supabase Storage
+Private insurance-lake bucket
+raw | curated | documents | metadata",fillcolor="#dbeafe"];
+ db [label="Supabase PostgreSQL
+insurance: 51 business tables
+lake: 12 catalog and integration tables
+analytics: 2 contextual views",fillcolor="#dcfce7"];
+ use [label="Future insurance uses
+Claims capacity planning and product research
+Human review before actuarial or underwriting use"];
+ governance [label="Governance across all layers
+Provenance, units, temporal and geographic grain
+RLS, private files, quality controls and retention review"];
+ sources -> ingest; ingest -> store [label="files"]; ingest -> db [label="metadata and observations"];
+ store -> db [dir=both,label="bucket and object path"];
+ db -> use [style=dashed,label="future analysis"];
+ governance -> ingest [style=dotted,arrowhead=none];governance -> db [style=dotted,arrowhead=none];
+}
