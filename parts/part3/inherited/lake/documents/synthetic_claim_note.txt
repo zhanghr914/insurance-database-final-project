@@ -1,4 +1,0 @@
-SYNTHETIC COURSE DEMONSTRATION ONLY
-Claim DEMO-CLM-001
-Policy DEMO-POL-001
-This invented attachment demonstrates a typed link between an insurance claim and a cloud object. It contains no real patient information, diagnosis, medical evidence, or benefit decision.

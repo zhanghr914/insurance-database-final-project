@@ -1,7 +1,0 @@
-{
-  "object_path": "documents/synthetic_claim_note.txt",
-  "download_bytes": 264,
-  "sha256": "4680bc1b37fab61a8807f51f7959c6e947a528969c569ca4450830fe17f1a913",
-  "matches_packaged_original": true,
-  "verification": "Downloaded through authenticated Supabase Storage dashboard; byte hash equals packaged original."
-}

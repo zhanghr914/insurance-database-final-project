@@ -1,4 +1,0 @@
-model_id,predicted_label,document_count,review_count,mean_uncalibrated_probability,last_score_at
-cdc-topic-lr-v1,diabetes,30,29,0.508959413574987,2026-12-02 16:55:33.561249+00
-cdc-topic-lr-v1,lifestyle,14,9,0.625237492013902,2026-12-02 16:55:33.561249+00
-cdc-topic-lr-v1,respiratory,9,9,0.486109881399922,2026-12-02 16:55:33.561249+00
