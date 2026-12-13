@@ -259,7 +259,7 @@ def test_reviewed_data_change_trains_and_scores_new_version():
         eval_sources=set(s.scalars(select(Source.source_key).join(Document,Document.source_id==Source.id).where(Document.id.in_(active.metrics['evaluation_training_version_ids']))))
         import json
         from app.db import ROOT
-        frozen=json.loads((ROOT/'parts/part3/lake/curated/documents.json').read_text())
+        frozen=json.loads((ROOT/'part4_support/model/documents.json').read_text())
         holdout_urls={d['url'] for d in frozen if d['document_id'] in active.metrics['holdout_document_ids']}
         assert eval_sources.isdisjoint(holdout_urls)
         assert j.result['scored']>=53
