@@ -1,0 +1,82 @@
+[
+  {
+    "test_name": "aggregate_context",
+    "passed": true,
+    "details": "180 contextual rows for three explicitly mapped synthetic accounts"
+  },
+  {
+    "test_name": "asset_catalog",
+    "passed": true,
+    "details": "10 assets"
+  },
+  {
+    "test_name": "business_tables",
+    "passed": true,
+    "details": "51 business tables"
+  },
+  {
+    "test_name": "hybrid_tables",
+    "passed": true,
+    "details": "12 hybrid tables"
+  },
+  {
+    "test_name": "lineage",
+    "passed": true,
+    "details": "5 parent to derivative links"
+  },
+  {
+    "test_name": "observations",
+    "passed": true,
+    "details": "180 observations"
+  },
+  {
+    "test_name": "reject_duplicate_observation",
+    "passed": true,
+    "details": "SQLSTATE 23505"
+  },
+  {
+    "test_name": "reject_invalid_period",
+    "passed": true,
+    "details": "SQLSTATE 23514"
+  },
+  {
+    "test_name": "reject_orphan_document",
+    "passed": true,
+    "details": "SQLSTATE 23503"
+  },
+  {
+    "test_name": "reject_overlap",
+    "passed": true,
+    "details": "SQLSTATE 23P01"
+  },
+  {
+    "test_name": "reject_percent_over_100",
+    "passed": true,
+    "details": "SQLSTATE 23514"
+  },
+  {
+    "test_name": "reject_source_mismatch",
+    "passed": true,
+    "details": "SQLSTATE 23514"
+  },
+  {
+    "test_name": "reject_unexplained_missing",
+    "passed": true,
+    "details": "SQLSTATE 23514"
+  },
+  {
+    "test_name": "rls_enabled",
+    "passed": true,
+    "details": "63 tables protected by RLS"
+  },
+  {
+    "test_name": "source_document",
+    "passed": true,
+    "details": "2 dataset to document links"
+  },
+  {
+    "test_name": "unstructured_claim_link",
+    "passed": true,
+    "details": "1 synthetic claim to file links"
+  }
+]
