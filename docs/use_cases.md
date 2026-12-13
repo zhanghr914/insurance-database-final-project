@@ -14,7 +14,7 @@ All parties, prices, payment results and issued policies in this application are
 | UC-08 Issue policy | Underwriter; approved + simulated payment confirmed; eligibility rechecked | Row-locked transaction writes inherited Contract, Owner/Payer, benefits, insured roles, premiums and status event; unique application link | Retry returns same contract; concurrent calls serialize; any failure rolls back all writes |
 | UC-09 Refresh/restore model | Worker or operator; trusted hash-verified artifacts | Candidate uses current eligible versions; frozen holdout regression gate precedes activation; operator can restore a previously accepted model | Low-quality or failed candidate leaves prior model active; pending research tasks may rescore, published evidence remains frozen |
 
-`workflows.dot` is an actor-labeled activity graph. It is not claimed to be a formally validated BPMN 2.0 document. Part IV permits a modeling notation of choice.
+`workflows.png` is an actor-labeled activity graph. It is not claimed to be a formally validated BPMN 2.0 document. Part IV permits a modeling notation of choice.
 
 ## State transitions
 
