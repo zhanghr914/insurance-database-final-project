@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050">
+<rect width="1200" height="100%" fill="white"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#527a6d"/></marker></defs>
+<text x="30" y="40" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">BUSINESS — people, capabilities and accountable decisions</text>
+<rect x="30" y="60" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="90" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Research and product teams</text>
+<text x="48" y="117" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Analyst verifies source/topic</text>
+<text x="48" y="144" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Approver publishes guidance</text>
+<rect x="420" y="60" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="90" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Customer / employer</text>
+<text x="438" y="117" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Select product and request quote</text>
+<text x="438" y="144" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Accept exact offer version</text>
+<rect x="810" y="60" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="90" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Insurance operations</text>
+<text x="828" y="117" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Underwriter reviews and issues</text>
+<text x="828" y="144" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Operator simulates payment</text>
+<text x="30" y="270" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">APPLICATION — interfaces, services and lifecycle automation</text>
+<rect x="30" y="290" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="320" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Authenticated Flask UI</text>
+<text x="48" y="347" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Role and owner checks; CSRF</text>
+<text x="48" y="374" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Desktop and mobile layouts</text>
+<rect x="420" y="290" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="320" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">SQLAlchemy business services</text>
+<text x="438" y="347" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Versioned quotes and approvals</text>
+<text x="438" y="374" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Atomic, idempotent issuance</text>
+<rect x="810" y="290" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="320" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Durable background worker</text>
+<text x="828" y="347" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Periodic bounded source refresh</text>
+<text x="828" y="374" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Classify / train / gate / activate</text>
+<text x="30" y="500" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">DIKW — traceable sources, information and reviewed decisions</text>
+<rect x="30" y="520" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="550" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Source and model evidence</text>
+<text x="48" y="577" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Raw bytes, text, URLs and hashes</text>
+<text x="48" y="604" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Frozen data and model versions</text>
+<rect x="420" y="520" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="550" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Part IV workflow information</text>
+<text x="438" y="577" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Predictions and review tasks</text>
+<text x="438" y="604" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Guidance and quote snapshots</text>
+<rect x="810" y="520" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="550" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Inherited insurance OLTP/ODS</text>
+<text x="828" y="577" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">ProductGuideline and Contract</text>
+<text x="828" y="604" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Roles, benefits and premiums</text>
+<text x="30" y="730" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">INFRASTRUCTURE — verified deployment and recovery boundaries</text>
+<rect x="30" y="750" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="780" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Local PostgreSQL 17.12</text>
+<text x="48" y="807" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">51 insurance + 12 lake tables</text>
+<text x="48" y="834" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">7 p3 + 14 p4 tables</text>
+<rect x="420" y="750" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="780" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Private runtime files</text>
+<text x="438" y="807" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Content-addressed source files</text>
+<text x="438" y="834" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Model hashes; tested restore</text>
+<rect x="810" y="750" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="780" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Prior Supabase deployment</text>
+<text x="828" y="807" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Part II/III artifacts retained</text>
+<text x="828" y="834" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">No Part IV cloud redeployment</text>
+<path d="M210 188L210 245" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M600 188L600 245" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M990 188L990 245" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M210 418L210 475" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M600 418L600 475" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M990 418L990 475" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M210 648L210 705" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M600 648L600 705" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M990 648L990 705" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="965" width="1140" height="65" rx="8" fill="#e1eada"/>
+<text x="50" y="991" font-family="Arial,sans-serif" font-size="19" fill="#294738">Governance: source attribution, restricted backend role, immutable evidence, human publication approval.</text>
+<text x="50" y="1014" font-family="Arial,sans-serif" font-size="19" fill="#294738">Model topics support research; synthetic rates are separate. No individual medical or actuarial claims.</text>
+</svg>

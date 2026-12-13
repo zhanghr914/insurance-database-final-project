@@ -1,0 +1,27 @@
+digraph RA {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.3",ranksep="0.5",fontname="Arial"];
+ node [shape=box,style="rounded,filled",fillcolor="#edf4f1",color="#8daaa1",fontname="Arial",fontsize=12,margin="0.18,0.13"];
+ edge [color="#64867d",fontname="Arial",fontsize=10];
+ subgraph cluster_b {label="BUSINESS: reviewed product research and quote-to-policy operations";color="#d6e1dc";
+ analyst [label="Research analyst"];approver [label="Product approver"];customer [label="Customer / employer"];underwriter [label="Underwriter"];operator [label="Data operator\nSimulated payment adapter"];}
+ subgraph cluster_a {label="APPLICATION: Flask UI, SQLAlchemy services and durable worker";color="#d6e1dc";
+ ui [label="Authenticated workflow UI\nRole + owner checks + CSRF"];
+ service [label="Business transactions\nApprove / quote / accept / issue"];
+ worker [label="Periodic source refresh\nVersion / classify / retrain / gate"];
+ ui->service;}
+ subgraph cluster_d {label="DIKW: source evidence, linked information and accountable decisions";color="#d6e1dc";
+ lake [label="Raw bytes + extracted text\nURLs / hashes / version history"];
+ models [label="Part III TF-IDF + logistic model\nImmutable artifacts + evaluation"];
+ p4 [label="p4 workflow records\nPredictions / proposals / releases\nQuote snapshots / jobs / audit"];
+ insurance [label="Inherited insurance OLTP / ODS\nProductGuideline / Contract\nRoles / benefits / premiums"];
+ lake->models;models->p4;p4->insurance [label="approved / transactional writes"];}
+ subgraph cluster_i {label="INFRASTRUCTURE: verified local runtime; prior cloud artifacts retained";color="#d6e1dc";
+ pg [label="PostgreSQL 17.12 in Docker\n51 insurance + 12 lake + 7 p3 + 14 p4 tables"];
+ files [label="Private local content-addressed files\nBackup + restore verification"];
+ cloud [label="Prior Part II / III Supabase deployment\nRetained evidence; no Part IV cloud redeployment",fillcolor="#f4f4f4",color="#b7b7b7"];}
+ analyst->ui;approver->ui;customer->ui;underwriter->ui;operator->ui;operator->worker;
+ sources [label="Public CDC HTML\nAllowlisted HTTPS collection",fillcolor="#fff5df"];
+ sources->worker;worker->lake;worker->models;worker->p4;service->p4;service->insurance;insurance->pg;p4->pg;lake->files;models->files;
+ governance [label="CROSS-CUTTING GOVERNANCE\nPublic vs synthetic separation • Human approval • RLS/service role\nImmutable evidence • Model rollback • Source attribution • No clinical/actuarial claims",fillcolor="#e3ede1"];
+ pg->governance [style=dashed];files->governance [style=dashed];cloud->governance [style=dashed];
+}

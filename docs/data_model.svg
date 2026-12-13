@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<rect width="1200" height="100%" fill="white"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#527a6d"/></marker></defs>
+<text x="30" y="40" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">SOURCE AND ANALYSIS VERSIONS</text>
+<rect x="30" y="60" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="90" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">SourceDocument</text>
+<text x="48" y="117" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Stable source identity</text>
+<text x="48" y="144" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">One source → many versions</text>
+<rect x="420" y="60" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="90" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Document / model versions</text>
+<text x="438" y="117" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Immutable text and model hash</text>
+<text x="438" y="144" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Current eligible training snapshot</text>
+<rect x="810" y="60" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="90" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Prediction</text>
+<text x="828" y="117" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Document-version + model pair</text>
+<text x="828" y="144" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Topic, score and review flag</text>
+<text x="30" y="290" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">REVIEWED BUSINESS PUBLICATION</text>
+<rect x="30" y="310" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="340" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">ResearchTask</text>
+<text x="48" y="367" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Article + model evidence</text>
+<text x="48" y="394" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Analyst proposal and status</text>
+<rect x="420" y="310" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="340" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">GuidelineRelease</text>
+<text x="438" y="367" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Approver, full content and source</text>
+<text x="438" y="394" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Immutable publication version</text>
+<rect x="810" y="310" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="340" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">insurance.ProductGuideline</text>
+<text x="828" y="367" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Existing business table</text>
+<text x="828" y="394" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Product link and effective date</text>
+<text x="30" y="540" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#183f37">CUSTOMER TRANSACTION SNAPSHOTS</text>
+<rect x="30" y="560" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="48" y="590" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">Quote snapshots + coverage</text>
+<text x="48" y="617" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Owner, payer and employer</text>
+<text x="48" y="644" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Ratebook + guidance snapshots</text>
+<rect x="420" y="560" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="438" y="590" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">PolicyApplication</text>
+<text x="438" y="617" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Exact accepted quote version</text>
+<text x="438" y="644" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Review, payment and idempotency</text>
+<rect x="810" y="560" width="360" height="128" rx="10" fill="#edf4ef" stroke="#94b1a1"/>
+<text x="828" y="590" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#213c36">insurance.Contract + children</text>
+<text x="828" y="617" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Policy, roles and benefits</text>
+<text x="828" y="644" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#213c36">Insured parties, premiums, status</text>
+<path d="M390 124L420 124" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M780 124L810 124" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M390 374L420 374" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M780 374L810 374" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M390 624L420 624" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M780 624L810 624" stroke="#527a6d" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="765" width="1140" height="65" rx="8" fill="#e1eada"/>
+<text x="50" y="791" font-family="Arial,sans-serif" font-size="19" fill="#294738">Control records: AppUser, PipelineJob and append-only AuditEvent connect actors and execution history.</text>
+<text x="50" y="814" font-family="Arial,sans-serif" font-size="19" fill="#294738">Complete physical DDL, keys, checks and indexes are supplied in migrations/01_part4_schema.sql.</text>
+</svg>
