@@ -1,0 +1,18 @@
+services:
+  db:
+    container_name: insurance-p4-local
+    image: postgres:17
+    environment:
+      POSTGRES_DB: insurance_final
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - insurance_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d insurance_final"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  insurance_data:
