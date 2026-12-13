@@ -4,7 +4,7 @@ Repository: https://github.com/zhanghr914/insurance-database-final-project
 
 The user selected public visibility so the instructor can open the link without an invitation. The repository was created and populated through the signed-in GitHub web interface; no plugin, personal access token or extracted browser credential was used.
 
-All 364 initially published files were downloaded through an unauthenticated Git clone and compared byte for byte with the local repository. The directory structure includes final Parts I–IV, original public research sources, models, application code, tests, evidence and the demonstration snapshot. Session secrets, live runtime files and real .env files are excluded.
+Parts I–III now contain exactly the 25 original files supplied in the three ZIPs (3/17/5). Part IV support inputs are separately identified under `part4_support/`; expanded historical reports, duplicate source trees and auxiliary engineering files were removed from the current repository tree. Original-file verification is recorded in `evidence/original_parts_verification.json`. Live secrets, caches and real .env files are excluded.
 
 The final Word/PDF report and publication metadata have been updated with this real URL. `evidence/github_publication.json` records verification. Brightspace submission is still for the user to perform after reviewing the final report and ZIP.
 
