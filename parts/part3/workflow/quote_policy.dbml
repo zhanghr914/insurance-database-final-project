@@ -1,0 +1,43 @@
+// Proposed application data extension; workflow design only, not a running application.
+Table quote {
+ quote_id bigint [pk]
+ applicant_party_id bigint [not null, note: 'FK to inherited insurance.party']
+ origin_account_id bigint [note: 'FK to insurance.account when employer-based']
+ created_at timestamptz [not null]
+ status varchar(24) [not null, note: 'draft, offered, accepted, expired, withdrawn']
+}
+Table quote_version {
+ quote_id bigint [not null, ref: > quote.quote_id]
+ version_no int [not null]
+ product_plan_id bigint [not null, note: 'FK to insurance.product_plan']
+ ratebook_version varchar(96) [not null]
+ currency char(3) [not null]
+ total_premium decimal(12,2) [not null]
+ valid_until timestamptz [not null]
+ created_at timestamptz [not null]
+ indexes { (quote_id,version_no) [pk] }
+}
+Table quote_coverage {
+ quote_id bigint [not null]
+ version_no int [not null]
+ coverage_no int [not null]
+ product_rider_id bigint [note: 'FK to insurance.product_rider; NULL base cover']
+ insured_party_id bigint [not null, note: 'FK to insurance.party']
+ coverage_amount decimal(12,2) [not null]
+ premium decimal(12,2) [not null]
+ indexes { (quote_id,version_no,coverage_no) [pk] }
+}
+Ref: quote_coverage.(quote_id,version_no) > quote_version.(quote_id,version_no)
+Table application {
+ application_id bigint [pk]
+ quote_id bigint [not null]
+ accepted_version_no int [not null]
+ submitted_at timestamptz [not null]
+ underwriting_status varchar(24) [not null]
+ acceptance_record_ref text [not null]
+ payment_status varchar(24) [not null]
+ issued_contract_id bigint [unique, note: 'FK to insurance.contract after successful issue']
+ idempotency_key varchar(96) [not null, unique]
+ indexes { (quote_id,accepted_version_no) [unique] }
+}
+Ref: application.(quote_id,accepted_version_no) > quote_version.(quote_id,version_no)

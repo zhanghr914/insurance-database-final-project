@@ -1,0 +1,35 @@
+QUOTE TO POLICY WORKFLOW
+Scope: documented design required by Part III section 2.2. No live quotation, underwriting or payment application is implemented.
+
+UC-01 Request a quote
+Actors: applicant (customer or employer representative), policy administration service.
+Preconditions: identifiable applicant; valid product availability rules for the effective date; authorized collection of required information.
+Flow: find/create Party; identify employer Account where applicable; validate eligibility and requested effective date; select ProductPlan, riders and insured parties; create Quote and immutable QuoteVersion with currency, itemized cover, ratebook version and expiration.
+Postcondition: offered quote can be retrieved without issuing a Contract.
+Alternatives: missing information -> draft/incomplete; no available plan -> explain inability to quote; customer edits cover -> new version; customer abandons -> withdrawn/expired.
+
+UC-02 Accept a quote and submit an application
+Actors: applicant, workflow service.
+Preconditions: quote version still valid and current eligibility checks pass.
+Flow: show price, benefits and disclosures; record explicit acceptance of exact version; create Application referring to that version; submit for underwriting review; freeze accepted quote details.
+Alternatives: expired quote -> regenerate, no silent acceptance of changed price; declined acceptance -> no application; duplicate request -> same Application by idempotency key.
+Postcondition: pending application; no active policy inferred from acceptance alone.
+
+UC-03 Review and issue a policy
+Actors: underwriter, policy administration service, payment provider.
+Flow: review required information; approve, request more information or decline with recorded reason; if approved, confirm signature/acceptance and required initial payment conditions; atomically create Contract, ContractPartyRole, ContractBenefit, BenefitPartyRole, ContractPremium and ContractStatusEvent; bind issued Contract to Application; deliver policy document/reference.
+Alternatives: incomplete evidence -> pending information; underwriting rejection -> declined, no Contract issuance; payment fails -> pending payment; authorization expires -> recheck; concurrent issue retry -> unique application/contract link prevents double issuance.
+Postcondition: policy becomes active only when effective date and all issue conditions are met. Future-dated issue can remain scheduled.
+
+BUSINESS INVARIANTS AND DATABASE MAPPING
+1. QuoteVersion is immutable after offering/acceptance; revised cover creates another version.
+2. The accepted version, ratebook reference, currency and benefit breakdown are preserved. This course project contains no real rating engine or rate recommendations.
+3. Applicant, owner, payer and insured are distinct roles; the payer may be a trust. Use inherited Party/ContractPartyRole/BenefitPartyRole, not one ambiguous customer ID.
+4. Employer eligibility uses effective AccountMember intervals, including concurrent employers and rehire history.
+5. Selected rider must belong to selected plan; benefit-party periods lie within benefit periods. Some inherited rules remain application/transaction requirements rather than enforced current constraints.
+6. Issue writes occur in one future application transaction with row locking or serializable retry and a unique idempotency key; partial benefit/premium inserts cannot expose an active incomplete contract.
+7. Payment provider reference is retained; no card or bank account details are added.
+8. Public-health document ML does not determine individual eligibility, underwriting, cover or premium. Product research is a separate human-reviewed workflow.
+
+DESIGN WALKTHROUGH
+An employee requests base cover and a spouse rider. Version 1 is offered. Changing the rider creates version 2. An attempt to accept expired version 1 returns a requote requirement. Acceptance of valid version 2 creates one pending application. Missing underwriting information returns to collection; approval plus required payment confirmation allows one atomic issuance. A repeated issue request returns the same issued contract. The owner and trust payer receive separate party-role records. This is a design walkthrough, not execution of a live application.
