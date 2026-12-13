@@ -1,0 +1,44 @@
+{
+  "method": "Packaged training script executed in a separate relocated directory using the frozen documents; no network collection or database writes",
+  "checks": [
+    {
+      "artifact": "portable_model.json",
+      "byte_identical": true,
+      "sha256": "f9b79f21ac0b7a58507c0bd48af6a975cb7a46221be4410a3e9e0965ca39f2bf"
+    },
+    {
+      "artifact": "split_manifest.csv",
+      "byte_identical": true,
+      "sha256": "4aac28e93b349359dcd8e3c4740e67c4556e7790c32754735c4d5a4598995e1b"
+    },
+    {
+      "artifact": "test_predictions.csv",
+      "byte_identical": true,
+      "sha256": "68348996c88dfc7d23489f6ed689e69bf715852ba6bfc751b0f3b42a5415e4c9"
+    },
+    {
+      "artifact": "document_features.csv",
+      "byte_identical": true,
+      "sha256": "e631ce9bc5ebb9c44267c4db9e4a63ff1b79b13347758f6590e414990566c2da"
+    },
+    {
+      "artifact": "document_scores.json",
+      "byte_identical": true,
+      "sha256": "32c16ecb00a5f8477628649faff4f091e2e3fe16daca4421c4c26bf4e9b27e77"
+    },
+    {
+      "artifact": "clustering.json",
+      "byte_identical": true,
+      "sha256": "3ec34cf4f8cd626003155047c0a8c67f7d819f686bc1dfa6f9132e845756a611"
+    },
+    {
+      "artifact": "cluster_assignments.csv",
+      "byte_identical": true,
+      "sha256": "f04717bdab1ba491f70fd9c4b261b527b212f6dd44e25ad2363ada6b158c8e08"
+    },
+    {
+      "artifact": "metrics.json",
+      "same_values": true
+    }
+  ]
+}

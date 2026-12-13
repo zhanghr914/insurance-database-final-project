@@ -1,0 +1,472 @@
+{
+  "checks": [
+    {
+      "check": "source_manifest_count",
+      "passed": true,
+      "details": 37
+    },
+    {
+      "check": "source_hash_CDC-001",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-001",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-002",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-002",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-003",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-003",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-004",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-004",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-005",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-005",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-006",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-006",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-007",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-007",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-008",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-008",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-009",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-009",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-010",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-010",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-011",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-011",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-012",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-012",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-013",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-013",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-014",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-014",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-015",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-015",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-016",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-016",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-017",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-017",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-018",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-018",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-019",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-019",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-020",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-020",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-021",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-021",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-022",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-022",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-023",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-023",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-024",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-024",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-025",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-025",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-026",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-026",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-027",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-027",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-028",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-028",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-029",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-029",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-030",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-030",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-031",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-031",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-032",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-032",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-033",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-033",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-034",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-034",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-035",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-035",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-036",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-036",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "source_hash_CDC-037",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_hash_CDC-037",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "text_units",
+      "passed": true,
+      "details": 53
+    },
+    {
+      "check": "single_pdf_group",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "deployed_model_hash",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "coefficient_count",
+      "passed": true,
+      "details": 25512
+    },
+    {
+      "check": "features_count",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "validation_local.json",
+      "passed": true,
+      "details": 14
+    },
+    {
+      "check": "inherited_validation_local.json",
+      "passed": true,
+      "details": 16
+    },
+    {
+      "check": "relocated_retraining",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_collect_corpus.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_train_models.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_build_report.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_verify_database.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_build_payload.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_predict_document.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "script_syntax_build_figures.py",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "report_pages",
+      "passed": true,
+      "details": 13
+    },
+    {
+      "check": "no_empty_pages",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "report_no_draft_markers",
+      "passed": true,
+      "details": ""
+    }
+  ],
+  "status": "all passed",
+  "report_visual_review": "All 13 pages inspected at full rendered resolution; unchanged pages compared against previously inspected images after limited revisions.",
+  "scope_note": "Supabase/AWS-hosted PostgreSQL analytics used; no hyperscaler-native analytics workspace claimed."
+}

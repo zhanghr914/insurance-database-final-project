@@ -1,0 +1,68 @@
+[
+  {
+    "schema": "p3",
+    "table": "document",
+    "index": "document_pkey",
+    "definition": "CREATE UNIQUE INDEX document_pkey ON p3.document USING btree (document_id)"
+  },
+  {
+    "schema": "p3",
+    "table": "document",
+    "index": "ix_p3_document_search",
+    "definition": "CREATE INDEX ix_p3_document_search ON p3.document USING gin (to_tsvector('english'::regconfig, body_text))"
+  },
+  {
+    "schema": "p3",
+    "table": "document_feature",
+    "index": "document_feature_pkey",
+    "definition": "CREATE UNIQUE INDEX document_feature_pkey ON p3.document_feature USING btree (model_id, document_id, term_id)"
+  },
+  {
+    "schema": "p3",
+    "table": "document_feature",
+    "index": "ix_p3_feature_term",
+    "definition": "CREATE INDEX ix_p3_feature_term ON p3.document_feature USING btree (model_id, term_id) INCLUDE (document_id, tfidf)"
+  },
+  {
+    "schema": "p3",
+    "table": "document_prediction",
+    "index": "document_prediction_pkey",
+    "definition": "CREATE UNIQUE INDEX document_prediction_pkey ON p3.document_prediction USING btree (model_id, document_id)"
+  },
+  {
+    "schema": "p3",
+    "table": "document_prediction",
+    "index": "ix_p3_prediction_review",
+    "definition": "CREATE INDEX ix_p3_prediction_review ON p3.document_prediction USING btree (model_id, document_id) WHERE review_required"
+  },
+  {
+    "schema": "p3",
+    "table": "model_class",
+    "index": "model_class_pkey",
+    "definition": "CREATE UNIQUE INDEX model_class_pkey ON p3.model_class USING btree (model_id, class_label)"
+  },
+  {
+    "schema": "p3",
+    "table": "model_coefficient",
+    "index": "model_coefficient_pkey",
+    "definition": "CREATE UNIQUE INDEX model_coefficient_pkey ON p3.model_coefficient USING btree (model_id, term_id, class_label)"
+  },
+  {
+    "schema": "p3",
+    "table": "model_run",
+    "index": "model_run_pkey",
+    "definition": "CREATE UNIQUE INDEX model_run_pkey ON p3.model_run USING btree (model_id)"
+  },
+  {
+    "schema": "p3",
+    "table": "product_research_run",
+    "index": "product_research_run_pkey",
+    "definition": "CREATE UNIQUE INDEX product_research_run_pkey ON p3.product_research_run USING btree (product_plan_id, model_id)"
+  },
+  {
+    "schema": "p3",
+    "table": "topic_dashboard",
+    "index": "uq_p3_topic_dashboard",
+    "definition": "CREATE UNIQUE INDEX uq_p3_topic_dashboard ON p3.topic_dashboard USING btree (model_id, predicted_label)"
+  }
+]

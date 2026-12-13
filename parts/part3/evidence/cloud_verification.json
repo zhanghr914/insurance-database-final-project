@@ -1,0 +1,51 @@
+{
+  "verification_method": "Actual Supabase SQL Editor query; result copied as JSON through the authenticated UI; parity compared with frozen Python scores",
+  "verified_project_ref": "mdlnqiovxlfsttugiaxz",
+  "features": 13559,
+  "documents": 53,
+  "p3_tables": 7,
+  "all_p3_rls": true,
+  "model_hash": "f9b79f21ac0b7a58507c0bd48af6a975cb7a46221be4410a3e9e0965ca39f2bf",
+  "lake_tables": 12,
+  "predictions": 53,
+  "coefficients": 25512,
+  "product_links": 1,
+  "server_version": "17.12",
+  "business_tables": 51,
+  "pdf_review_count": 16,
+  "anon_schema_usage": false,
+  "inherited_observations": 180,
+  "authenticated_schema_usage": false,
+  "cloud_scored_at": "2026-12-02T16:55:33.561249+00:00",
+  "parity": {
+    "rows": 53,
+    "all_labels_agree": true,
+    "all_review_flags_agree": true,
+    "max_probability_error": 5.551115123125783e-16
+  },
+  "scope": "Local model training and TF-IDF preprocessing; actual cloud PostgreSQL linear inference, persistence, aggregation, and result presentation. No Azure/AWS-native analytics workspace or stream service was used. No original binary/model file upload to Storage is claimed in Part III.",
+  "reused_pdf_original_retrieved_at": "2026-11-18T21:32:22.866346+00:00",
+  "research_queues": [
+    {
+      "queue": "diabetes",
+      "documents": 14,
+      "review": 13
+    },
+    {
+      "queue": "lifestyle",
+      "documents": 14,
+      "review": 9
+    },
+    {
+      "queue": "respiratory",
+      "documents": 9,
+      "review": 9
+    },
+    {
+      "queue": "methodology: review only",
+      "documents": 16,
+      "review": 16
+    }
+  ],
+  "inherited_contract_index_verified": "CREATE INDEX ix_p3_contract_account_status_issued ON insurance.contract USING btree (origin_account_id, status, issued_on DESC, contract_id DESC) INCLUDE (contract_number, product_plan_id)"
+}
