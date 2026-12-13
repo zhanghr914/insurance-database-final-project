@@ -147,7 +147,7 @@
   {
     "path": "docs/use_cases.md",
     "bytes": 3992,
-    "sha256": "a059b5fa8db0f40b26bfbafadba332a6e30a1b8177a0643b960cd868a3c78989"
+    "sha256": "f61beed886ee8163afc2d89b882052396d30efd9d4c7a6fcfe9167b54479e1e0"
   },
   {
     "path": "docs/workflows.png",
@@ -161,8 +161,8 @@
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 72545,
-    "sha256": "40c1cff9b20c3b88dff2976a386bada4cdec88f2d3696660c412441dced78df6"
+    "bytes": 73192,
+    "sha256": "840f10d57259c0e74f2e143e3b169007da21667aba95bc5d99aa918e18b39b63"
   },
   {
     "path": "migrations/01_part4_schema.sql",

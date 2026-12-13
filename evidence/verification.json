@@ -2082,6 +2082,25 @@
       "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
     },
     "delivery_project_files": 83,
-    "part4_related_files": 58
+    "part4_related_files": 58,
+    "final_zip_requirement_audit": {
+      "source": "Final ZIP extracted into an independent work directory; tests executed from extracted code.",
+      "fresh_database": "insurance_zip_audit_test",
+      "fresh_bootstrap": "passed",
+      "integration_tests_passed": 23,
+      "backup_members_verified": 58,
+      "original_files_preserved": 25,
+      "word_embedded_images": 7,
+      "requirements_checked": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6"
+      ],
+      "missing_required_content": [],
+      "corrected_document_reference": "docs/use_cases.md: workflows.dot → workflows.png"
+    }
   }
 }
