@@ -1,0 +1,412 @@
+[
+  {
+    "path": ".env.example",
+    "bytes": 348,
+    "sha256": "a8e1e41273a9bd673842e5980d63243208e130345dc8cd38af1138fc4e972ca8"
+  },
+  {
+    "path": ".github/workflows/verify.yml",
+    "bytes": 947,
+    "sha256": "67a52ba8fc33620dd92cd5c5c2adf096976bed1e686c76af404a950074727aca"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 97,
+    "sha256": "15228f6f1af5c417ab540f9d298809998296bdf8c5f7d857cceb7689ea6f738f"
+  },
+  {
+    "path": "README.md",
+    "bytes": 10309,
+    "sha256": "0f2723ef09b1465cbf5105648025f9bcf06b20471c09a4547fce03a2feabf9a8"
+  },
+  {
+    "path": "app/__init__.py",
+    "bytes": 14186,
+    "sha256": "30044a75ccf1df0e6c99ceec3c60b3f27d268b2ba21d0807be12a524ef560c65"
+  },
+  {
+    "path": "app/db.py",
+    "bytes": 1076,
+    "sha256": "4a6d7fbf3dfa0031769208fde5824581fd0b855ecc47f745f13c293653bb4482"
+  },
+  {
+    "path": "app/models.py",
+    "bytes": 10853,
+    "sha256": "b009255825d3632fe5e93c5b5c286eb493a365f814738ba43c52ffc44870217f"
+  },
+  {
+    "path": "app/pipeline.py",
+    "bytes": 12721,
+    "sha256": "2f95dfb1aab42550816754381fdf977c08b0061cead95a7d5e7d47e9a3b15530"
+  },
+  {
+    "path": "app/services.py",
+    "bytes": 15236,
+    "sha256": "ef463d14bcfc5ece6b87cd4210fc6af5177c801885ca2511dc0aadc3dc4b3a25"
+  },
+  {
+    "path": "app/static/style.css",
+    "bytes": 6266,
+    "sha256": "087c239f727d24b670ddac680d1a207ea9d5ea60b81c67e2757ae86fd47f9cb3"
+  },
+  {
+    "path": "app/templates/applications.html",
+    "bytes": 1960,
+    "sha256": "9ed9b2671e2cf4e79da1bbed54b3dbc529293831584728dee9911272432fcb66"
+  },
+  {
+    "path": "app/templates/audit.html",
+    "bytes": 632,
+    "sha256": "ae65db928dde82c6dcf0f9d68543a64d0c7834e54cf403dc5c991d2b55f1d629"
+  },
+  {
+    "path": "app/templates/base.html",
+    "bytes": 1646,
+    "sha256": "1200b486b4b5f8ef6a9ed47b2270aab8e3d86c872383eab4112efa0bbbb83034"
+  },
+  {
+    "path": "app/templates/error.html",
+    "bytes": 267,
+    "sha256": "9ceb4c37de452d6f4c2cbfe20ec09fac72675d7e0165bc6e05110a5dce9f92be"
+  },
+  {
+    "path": "app/templates/home.html",
+    "bytes": 1810,
+    "sha256": "d2d8c57f6c9f20625359baaa0cbe67ff8e8027aad340447eb85ef78571574174"
+  },
+  {
+    "path": "app/templates/login.html",
+    "bytes": 717,
+    "sha256": "2e00c9a0ee31232d1e30808705a1c6b257f824a2b731aa4bd1fc52d67880981e"
+  },
+  {
+    "path": "app/templates/pipeline.html",
+    "bytes": 2639,
+    "sha256": "d88fc9a9c5f3973beef8915d1a5e3b379b0f676092c9d1531c270bfaebefe144"
+  },
+  {
+    "path": "app/templates/policy.html",
+    "bytes": 1402,
+    "sha256": "267c077779955150da54b6c3b72a2c9a7940f0a920d945171b53a4b30cfe91ad"
+  },
+  {
+    "path": "app/templates/products.html",
+    "bytes": 1578,
+    "sha256": "612ff1a21f51f14d876369ece1a87622be3e4059f7ced567c3ec38411f8061c7"
+  },
+  {
+    "path": "app/templates/quote.html",
+    "bytes": 2528,
+    "sha256": "3a2a0554344563e34b05f94466b63a8a8728cd5a87e035809299a48044013245"
+  },
+  {
+    "path": "app/templates/quotes.html",
+    "bytes": 514,
+    "sha256": "428a5fac834d6032da711bf91c1cc560bd2d5ecce97e123ab4fd80827fbd1940"
+  },
+  {
+    "path": "app/templates/research.html",
+    "bytes": 1187,
+    "sha256": "9e0943474699731abeac22573950146eb7203359007810b318eb86f7212a065d"
+  },
+  {
+    "path": "app/templates/research_detail.html",
+    "bytes": 2138,
+    "sha256": "942dd1858630e6867d852748e37b033065db89b626d5e6b5cb8750cb0ba86fd4"
+  },
+  {
+    "path": "compose.yaml",
+    "bytes": 442,
+    "sha256": "a4d26e67db87e2c489e5c4fbf3a88320164801182736506bec5151d3a2378210"
+  },
+  {
+    "path": "demo_snapshot/demo_backup.zip",
+    "bytes": 830515,
+    "sha256": "3cf3c7bb018dfde9edffe1bbc1743ad04f996ad1d436fa6d2fb4acf13ecd989b"
+  },
+  {
+    "path": "docs/Insurance_Final_Project_Report.docx",
+    "bytes": 1222276,
+    "sha256": "1d8f7a854d4cdd46c92f67205445212de9c8763960e61617f1cc58ace208060b"
+  },
+  {
+    "path": "docs/data_model.png",
+    "bytes": 354690,
+    "sha256": "3ee0284a6bca133b00f857d2490f15a34c34fe28ecaa748d89f1742b8477e3b6"
+  },
+  {
+    "path": "docs/reference_architecture.png",
+    "bytes": 497128,
+    "sha256": "b545f0cbb72ab7590803475060493c1d029accef66832e1140164a18bd27db30"
+  },
+  {
+    "path": "docs/requirements_checklist.md",
+    "bytes": 3843,
+    "sha256": "598599d6326a0752767410f427ebac88791e6e36c991f5d965d5508b299d30c8"
+  },
+  {
+    "path": "docs/use_cases.md",
+    "bytes": 3992,
+    "sha256": "a059b5fa8db0f40b26bfbafadba332a6e30a1b8177a0643b960cd868a3c78989"
+  },
+  {
+    "path": "docs/workflows.png",
+    "bytes": 263632,
+    "sha256": "877028ef9165c974777f4b6d5ff95096dd921e30fabc0ca826491ac0f95b111f"
+  },
+  {
+    "path": "evidence/tests.xml",
+    "bytes": 2853,
+    "sha256": "ea7aa8290c2caeecc0d950d193dda2623964fb6da42a0a76782212f633ac78af"
+  },
+  {
+    "path": "evidence/verification.json",
+    "bytes": 72545,
+    "sha256": "40c1cff9b20c3b88dff2976a386bada4cdec88f2d3696660c412441dced78df6"
+  },
+  {
+    "path": "migrations/01_part4_schema.sql",
+    "bytes": 7503,
+    "sha256": "0d31523aaf92f6918042a4080476dc10abba987e1df3c22a3cd2c9f3cded8896"
+  },
+  {
+    "path": "migrations/02_access_and_integrity.sql",
+    "bytes": 4227,
+    "sha256": "5c8db74de030bbede60f06efb46968a5855305fd0dce815769c9c1b214df6c11"
+  },
+  {
+    "path": "part4_support/model/deployment_pipeline.joblib",
+    "bytes": 427364,
+    "sha256": "26719a79967548b1eb7330f27365f5f82c0763c0bb83b40c5720e65ae5a2ca35"
+  },
+  {
+    "path": "part4_support/model/documents.json",
+    "bytes": 176366,
+    "sha256": "5e308273a9edf1205203a88f0a81538db8d187145d8e2ea35e7d98b88ddb9a08"
+  },
+  {
+    "path": "part4_support/model/metrics.json",
+    "bytes": 3398,
+    "sha256": "61b60199fc4857d2dfcafbede436578d7a44b4ad81a8ca3db8cb21a3167ec0b8"
+  },
+  {
+    "path": "part4_support/model/split_manifest.csv",
+    "bytes": 3260,
+    "sha256": "4aac28e93b349359dcd8e3c4740e67c4556e7790c32754735c4d5a4598995e1b"
+  },
+  {
+    "path": "part4_support/sql/01_insurance_core.sql",
+    "bytes": 45628,
+    "sha256": "31c7f0bb0714da2bd2e87b8db036f1ed567a9e95bb749fafc52a88e2c4fc7077"
+  },
+  {
+    "path": "part4_support/sql/02_hybrid_extension.sql",
+    "bytes": 8353,
+    "sha256": "64ed8a5bd74b63a217686ede390827d4dc2848aad45cacca6e60dba311f89762"
+  },
+  {
+    "path": "part4_support/sql/03_load_data.sql",
+    "bytes": 87569,
+    "sha256": "e81619e7480a310462cbff5082535f9e494b5ef0e54bc5f086c137d9e4dbb79b"
+  },
+  {
+    "path": "part4_support/sql/07_part3_physical.sql",
+    "bytes": 5207,
+    "sha256": "f2ca91dd344d4e99715fb0e7435ef90386567771033633fc78dbeeb3bbcff760"
+  },
+  {
+    "path": "part4_support/sql/08_frozen_model_inputs.sql",
+    "bytes": 1211026,
+    "sha256": "36d135b6a868f9609a9b40296118b097e80e1aea65cd4556d7a0b8f304783a1d"
+  },
+  {
+    "path": "part4_support/sql/09_cloud_score.sql",
+    "bytes": 962,
+    "sha256": "f8506ddd365524488eae109ca1bb4746cc0c388a7959998dad671d56851fdb32"
+  },
+  {
+    "path": "part4_support/sql/13_insurance_lookup_index.sql",
+    "bytes": 875,
+    "sha256": "2e8339636052b494eceb65483a36a359cc616181775c622e8b66140419cfa330"
+  },
+  {
+    "path": "parts/part1/Insurance-ER-Diagrams.pdf",
+    "bytes": 2732151,
+    "sha256": "38ca270e13f559dca16ad5a7feecc421b5b6f9ab5076dce1b9d85074c0a383e4"
+  },
+  {
+    "path": "parts/part1/Insurance-ER-Model.drawio",
+    "bytes": 236450,
+    "sha256": "0262b5e7e7f7e56490e0c9958825bc34c1026c1904d0b1253b5f2b3050593e15"
+  },
+  {
+    "path": "parts/part1/Insurance-Part1-Report.docx",
+    "bytes": 36977,
+    "sha256": "d29f72f8ff3ab3dd66983ffed359531542e6566bc4ae7063dd317116286f69e0"
+  },
+  {
+    "path": "parts/part2/01_logical_model/Insurance_Hybrid_Model.dbml",
+    "bytes": 27031,
+    "sha256": "e5b3eb242f6281a7e1c2270e7c4d453c5d7e27d70e4fe90a687af5bce2f2d1e1"
+  },
+  {
+    "path": "parts/part2/01_logical_model/full_model.svg",
+    "bytes": 175247,
+    "sha256": "18aef7a012bf117fda7b4862ea89bb452859550c6f0ad7249b719ed71bd76b84"
+  },
+  {
+    "path": "parts/part2/01_logical_model/hybrid_extension.svg",
+    "bytes": 38388,
+    "sha256": "d43038d1cc00e70e8ae2a2fef1f594325bc8389c5b50e326337b45bddae0151c"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/curated/cdi_observations.csv",
+    "bytes": 26308,
+    "sha256": "077ef4751ecc4c5c27f9c1a03db8c75b62814ba8ba10b590a97159255552f3be"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/curated/svi_document_text.txt",
+    "bytes": 40552,
+    "sha256": "fdba9c96fd78eb0201a419effe3e43fc5cadbb14c783e0d773a1ed46907e4ebf"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/curated/svi_selected_counties.csv",
+    "bytes": 487,
+    "sha256": "31c3c24f0c3d9ca7a7852158ee4afe19118ed89af77b0c2a5e78f0aecc9d8e87"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/documents/svi2022_documentation.pdf",
+    "bytes": 537338,
+    "sha256": "6c4624626626fb5e9d614647a0020ad8d08474b43673256ef38e04f8b6fb0051"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/documents/synthetic_claim_note.txt",
+    "bytes": 264,
+    "sha256": "4680bc1b37fab61a8807f51f7959c6e947a528969c569ca4450830fe17f1a913"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/metadata/asset_catalog.json",
+    "bytes": 5784,
+    "sha256": "dc86993e198015902628deda41eab06920e7d9cb631fe6b632dc039c2f240ba1"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/metadata/cdi_source_metadata.json",
+    "bytes": 49531,
+    "sha256": "04fef7a69f2ccb40ad20cc9ee1e12c8976e8e4e36d2a77174f4007d2af31ca16"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/metadata/source_manifest.json",
+    "bytes": 3841,
+    "sha256": "48c0907ea8bc5611d001e3aa76000a86c6b1427021fe85919d60aef3bd7bce24"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/raw/cdi_2019_2022.json",
+    "bytes": 106305,
+    "sha256": "081c9e02f220ae862f84ef25788fce7b8d33d20fbc03945fc8474516b92619a0"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_Alabama_county.csv",
+    "bytes": 50699,
+    "sha256": "a827af87a548eff6b8b8ccd7db060fc0036c17a92cdfc43ef2296d283f482d51"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_Georgia_county.csv",
+    "bytes": 117817,
+    "sha256": "84cc93bf7c95fe6a46fff3d97a7448249ad7d29aab91cc954d5eb2b4ec432972"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_NewYork_county.csv",
+    "bytes": 48258,
+    "sha256": "be9f75e46a4ead939aacc4af91de805417e129add332df4846619b110370be23"
+  },
+  {
+    "path": "parts/part2/02_data_lake_design_implementation/lake_data_flow.png",
+    "bytes": 1052150,
+    "sha256": "834a28a15d8717cf74412fc71a0dbb8c58ce0fa692944c1492611c108a4b4d61"
+  },
+  {
+    "path": "parts/part2/03_report/Insurance_Project2_Report.docx",
+    "bytes": 451052,
+    "sha256": "a9efbb060495efb8267190d6b903d26ace82bd9b7434d20ab5c87ab5cff0f942"
+  },
+  {
+    "path": "parts/part3/Machine_Learning_Models/machine_learning_models.joblib",
+    "bytes": 263465,
+    "sha256": "65a50017633df499aa1f2c7f31b747a5388c95afec2ae3d29fb112874af0667f"
+  },
+  {
+    "path": "parts/part3/Machine_Learning_Models/train_models.py",
+    "bytes": 214555,
+    "sha256": "4ec08aee772fb7279e427da5968aa9a9fdc54b408a9c1389da66b9c8c80bcba2"
+  },
+  {
+    "path": "parts/part3/Physical_Model/physical_model.sql",
+    "bytes": 1389812,
+    "sha256": "ae96faca9984e99b1d780c1c2ae84406863c75e281186855e38840eda5b0b0de"
+  },
+  {
+    "path": "parts/part3/Physical_Model/physical_model.svg",
+    "bytes": 74438,
+    "sha256": "aada95404884afb7fa54bd589ee26cae18144e8253d11ee473d2ca683b0d1f88"
+  },
+  {
+    "path": "parts/part3/Report/Insurance_Project3_Report.docx",
+    "bytes": 555477,
+    "sha256": "8378ea08bf06e0e4241f39770d0282c307a4c182e13f514f581ddef12b6856ef"
+  },
+  {
+    "path": "public_sources.json",
+    "bytes": 78,
+    "sha256": "fe924a9523cf2eaa6fa9accc83966cd888ac8395bbeb61fe1bf671cb416cd9f4"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 268,
+    "sha256": "5760a41ae502fa31de9a75c663d86a0a55373b4cf321369d7db5132b5fd34175"
+  },
+  {
+    "path": "scripts/backup_demo.py",
+    "bytes": 2876,
+    "sha256": "d1de96daedbc4211a5f02fcb848138a4b43680efb45cd044a69b677fa8301a76"
+  },
+  {
+    "path": "scripts/bootstrap.py",
+    "bytes": 5337,
+    "sha256": "2775a53ba1ec28cb07c68e2845e88d6afc6eeb62d9cd3ec9abc45689bfe0c152"
+  },
+  {
+    "path": "scripts/refresh_sources.py",
+    "bytes": 864,
+    "sha256": "1bee60002d4aee239b12a511334c304dbe299c8d15a22d7aa15d7225f62cecb9"
+  },
+  {
+    "path": "scripts/restore_snapshot.py",
+    "bytes": 3110,
+    "sha256": "04a5ec1481c82d6465e5b972130ccb5648d05b964fe499b43ead802907edabcd"
+  },
+  {
+    "path": "scripts/serve.py",
+    "bytes": 378,
+    "sha256": "15d7780a40e0f2205bc07cebb0d9467fe66f5ab4168bda243215a48cd7540865"
+  },
+  {
+    "path": "scripts/start_local.py",
+    "bytes": 1635,
+    "sha256": "e30ea8ef063636959380e1cc5f26543d4a640026d52d44bb5740ae2f92a699b4"
+  },
+  {
+    "path": "scripts/verify_and_benchmark.py",
+    "bytes": 4456,
+    "sha256": "3509509341e5623546be477b35f12ad564b341cd3e4043bef466c039f20b6620"
+  },
+  {
+    "path": "scripts/worker.py",
+    "bytes": 1602,
+    "sha256": "0a5e6f5769a556625ff533fb273c8356b57eb366d3d5df2a5dd2e1388af71c38"
+  },
+  {
+    "path": "tests/test_workflows.py",
+    "bytes": 14271,
+    "sha256": "7d545dd9dd5f072c5f5901e1a88963a2363d3b77e73e470115dc356c97dee94a"
+  }
+]

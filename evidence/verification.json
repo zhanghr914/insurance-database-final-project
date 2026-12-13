@@ -1,0 +1,2087 @@
+{
+  "database_version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "inventory": {
+    "insurance": 51,
+    "lake": 12,
+    "p3": 7,
+    "p4": 14
+  },
+  "counts": {
+    "document_version": 54,
+    "model_version": 3,
+    "prediction": 159,
+    "research_task": 54,
+    "guideline_release": 1,
+    "quote": 1,
+    "policy_application": 1,
+    "pipeline_job": 3,
+    "audit_event": 68
+  },
+  "issued_contract_ids": [
+    1000001
+  ],
+  "application_database_role": "p4_app (non-superuser; no BYPASSRLS)",
+  "research_http_select_count": 2,
+  "research_http_queries": [
+    "SELECT p4.app_user.id, p4.app_user.username, p4.app_user.password_hash, p4.app_user.role, p4.app_user.party_id \nFROM p4.app_user \nWHERE p4.app_user.id = %(pk_1)s::BIGINT",
+    "SELECT p4.research_task.id, p4.research_task.document_id, p4.research_task.prediction_id, p4.research_task.product_plan_id, p4.research_task.verified_topic, p4.research_task.proposal, p4.research_task.analyst_id, p4.research_task.status, p4.research_task.created_at, p4.document_version.title, p4.prediction.topic, p4.prediction.probability \nFROM p4.research_task JOIN p4.document_version ON p4.document_version.id = p4.research_task.document_id JOIN p4.prediction ON p4.prediction.id = p4.research_task.prediction_id \nWHERE p4.research_task.status = %(status_1)s::VARCHAR ORDER BY p4.research_task.id DESC \n LIMIT %(param_1)s::INTEGER OFFSET %(param_2)s::INTEGER"
+  ],
+  "model_versions": [
+    {
+      "id": "cdc-topic-lr-v1",
+      "active": false,
+      "status": "retired",
+      "artifact_hash": "26719a79967548b1eb7330f27365f5f82c0763c0bb83b40c5720e65ae5a2ca35",
+      "metrics": {
+        "seed": 2433,
+        "task": "Public document editorial topic routing; not disease or insurance risk prediction",
+        "label_basis": "Weak labels from CDC publisher URL families; not independent expert clinical annotations",
+        "corpus_documents": 37,
+        "train_documents": 26,
+        "test_documents": 11,
+        "train_class_counts": {
+          "diabetes": 9,
+          "lifestyle": 9,
+          "respiratory": 8
+        },
+        "test_class_counts": {
+          "diabetes": 5,
+          "lifestyle": 5,
+          "respiratory": 1
+        },
+        "near_duplicate_cosine_threshold": 0.8,
+        "near_duplicate_pairs": [
+          {
+            "a": "CDC-036",
+            "b": "CDC-035",
+            "cosine": 0.8956112649917377
+          }
+        ],
+        "train_test_group_overlap": 0,
+        "cv": {
+          "majority": {
+            "cv_accuracy": [
+              0.3333333333333333,
+              0.375,
+              0.3333333333333333
+            ],
+            "cv_macro_f1": [
+              0.16666666666666666,
+              0.1818181818181818,
+              0.16666666666666666
+            ],
+            "cv_macro_f1_mean": 0.1717171717171717
+          },
+          "naive_bayes": {
+            "cv_accuracy": [
+              0.8888888888888888,
+              1.0,
+              1.0
+            ],
+            "cv_macro_f1": [
+              0.8857142857142858,
+              1.0,
+              1.0
+            ],
+            "cv_macro_f1_mean": 0.9619047619047619
+          },
+          "logistic_regression": {
+            "cv_accuracy": [
+              0.8888888888888888,
+              0.875,
+              1.0
+            ],
+            "cv_macro_f1": [
+              0.8857142857142858,
+              0.8666666666666667,
+              1.0
+            ],
+            "cv_macro_f1_mean": 0.9174603174603174
+          }
+        },
+        "selected_model": "logistic_regression",
+        "selection_reason": "Preselected interpretable linear model with portable SQL inference; CV compares alternatives, test untouched until final evaluation",
+        "test_accuracy": 1.0,
+        "test_macro_f1": 1.0,
+        "majority_test_accuracy": 0.45454545454545453,
+        "majority_test_macro_f1": 0.20833333333333334,
+        "classification_report": {
+          "diabetes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "lifestyle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "respiratory": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "classes": [
+          "diabetes",
+          "lifestyle",
+          "respiratory"
+        ],
+        "limitations": [
+          "Small single-publisher convenience corpus",
+          "Weak URL-family labels and editorial vocabulary make task easier than independent insurance documents",
+          "No clinical prediction or actuarial validity",
+          "Confidence values are uncalibrated",
+          "No inference of medical status from document topic"
+        ],
+        "test_accuracy_group_bootstrap_95pct": [
+          1.0,
+          1.0
+        ],
+        "test_accuracy_wilson_95pct": [
+          0.7411670330319684,
+          1
+        ],
+        "bootstrap_caveat": "All held-out documents correct, so empirical bootstrap is degenerate; it does not prove certain generalization. Wilson interval assumes independent representative documents, also imperfect for this convenience sample."
+      }
+    },
+    {
+      "id": "cdc-topic-feed608644db7ba4",
+      "active": false,
+      "status": "retired",
+      "artifact_hash": "e32852b8fcb985e3f31f98e7e5e9fe5b43c8cccf5d05c7c23fa96268476dea31",
+      "metrics": {
+        "regression_gate_macro_f1": 1.0,
+        "reference_macro_f1": 1.0,
+        "accuracy": 1.0,
+        "holdout_n": 11,
+        "evaluation_train_n": 26,
+        "eligible_snapshot_n": 37,
+        "class_counts": {
+          "diabetes": 9,
+          "respiratory": 8,
+          "lifestyle": 9
+        },
+        "holdout_document_ids": [
+          "CDC-001",
+          "CDC-002",
+          "CDC-003",
+          "CDC-008",
+          "CDC-009",
+          "CDC-015",
+          "CDC-024",
+          "CDC-027",
+          "CDC-029",
+          "CDC-030",
+          "CDC-037"
+        ],
+        "evaluation_training_version_ids": [
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25,
+          26,
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "snapshot_version_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "accepted": true,
+        "caveat": "Repeated frozen-holdout regression gate, not a new independent generalization estimate. Weak editorial labels; no clinical or actuarial validity."
+      }
+    },
+    {
+      "id": "cdc-topic-d6a1e8e2cb9f9ab8",
+      "active": true,
+      "status": "active",
+      "artifact_hash": "bd8156adbfe1b4811aa8a0a5cb41860936f95f3f4ab8d1fab86ee306b5b7e244",
+      "metrics": {
+        "regression_gate_macro_f1": 1.0,
+        "reference_macro_f1": 1.0,
+        "accuracy": 1.0,
+        "holdout_n": 11,
+        "evaluation_train_n": 26,
+        "eligible_snapshot_n": 36,
+        "class_counts": {
+          "respiratory": 8,
+          "diabetes": 9,
+          "lifestyle": 9
+        },
+        "holdout_document_ids": [
+          "CDC-001",
+          "CDC-002",
+          "CDC-003",
+          "CDC-008",
+          "CDC-009",
+          "CDC-015",
+          "CDC-024",
+          "CDC-027",
+          "CDC-029",
+          "CDC-030",
+          "CDC-037"
+        ],
+        "evaluation_training_version_ids": [
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25,
+          26,
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "snapshot_version_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "accepted": true,
+        "caveat": "Repeated frozen-holdout regression gate, not a new independent generalization estimate. Weak editorial labels; no clinical or actuarial validity."
+      }
+    }
+  ],
+  "rls": [
+    {
+      "schemaname": "insurance",
+      "tables": 51,
+      "all_rls": true
+    },
+    {
+      "schemaname": "lake",
+      "tables": 12,
+      "all_rls": true
+    },
+    {
+      "schemaname": "p3",
+      "tables": 7,
+      "all_rls": true
+    },
+    {
+      "schemaname": "p4",
+      "tables": 14,
+      "all_rls": true
+    }
+  ],
+  "benchmark": {
+    "rows": 100000,
+    "repetitions": 7,
+    "identical_results": true,
+    "baseline_median_ms": 0.097,
+    "optimized_median_ms": 0.012,
+    "index_bytes": 4988928,
+    "query": "SELECT id,document_id FROM p4bench.research_queue WHERE status='submitted' ORDER BY id DESC LIMIT 20",
+    "baseline_plans": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.002,
+          "Actual Total Time": 0.09,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.002,
+              "Actual Total Time": 0.089,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.011,
+        "Triggers": [],
+        "Execution Time": 0.093
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.003,
+          "Actual Total Time": 0.097,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.003,
+              "Actual Total Time": 0.096,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.014,
+        "Triggers": [],
+        "Execution Time": 0.101
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.002,
+          "Actual Total Time": 0.095,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.002,
+              "Actual Total Time": 0.094,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.01,
+        "Triggers": [],
+        "Execution Time": 0.097
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.002,
+          "Actual Total Time": 0.097,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.002,
+              "Actual Total Time": 0.096,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.007,
+        "Triggers": [],
+        "Execution Time": 0.099
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.002,
+          "Actual Total Time": 0.095,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.002,
+              "Actual Total Time": 0.094,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.006,
+        "Triggers": [],
+        "Execution Time": 0.096
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.003,
+          "Actual Total Time": 0.1,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.002,
+              "Actual Total Time": 0.099,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.013,
+        "Triggers": [],
+        "Execution Time": 0.103
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 69.39,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.002,
+          "Actual Total Time": 0.088,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "research_queue_pkey",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.29,
+              "Total Cost": 3593.29,
+              "Plan Rows": 1040,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.002,
+              "Actual Total Time": 0.087,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Filter": "(status = 'submitted'::text)",
+              "Rows Removed by Filter": 1881,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.009,
+        "Triggers": [],
+        "Execution Time": 0.09
+      }
+    ],
+    "optimized_plans": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.004,
+          "Actual Total Time": 0.008,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.004,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.013,
+        "Triggers": [],
+        "Execution Time": 0.011
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.005,
+          "Actual Total Time": 0.009,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.004,
+              "Actual Total Time": 0.008,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.009,
+        "Triggers": [],
+        "Execution Time": 0.012
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.005,
+          "Actual Total Time": 0.009,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.005,
+              "Actual Total Time": 0.008,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.019,
+        "Triggers": [],
+        "Execution Time": 0.012
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.005,
+          "Actual Total Time": 0.008,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.005,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.018,
+        "Triggers": [],
+        "Execution Time": 0.014
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.004,
+          "Actual Total Time": 0.008,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.004,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.011,
+        "Triggers": [],
+        "Execution Time": 0.01
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.004,
+          "Actual Total Time": 0.007,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.004,
+              "Actual Total Time": 0.006,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.009,
+        "Triggers": [],
+        "Execution Time": 0.009
+      },
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 23.09,
+          "Plan Rows": 20,
+          "Plan Width": 16,
+          "Actual Startup Time": 0.005,
+          "Actual Total Time": 0.009,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "p4bench_queue_status_id",
+              "Relation Name": "research_queue",
+              "Alias": "research_queue",
+              "Startup Cost": 0.42,
+              "Total Cost": 1168.0,
+              "Plan Rows": 1030,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.005,
+              "Actual Total Time": 0.008,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(status = 'submitted'::text)",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 20,
+              "Shared Hit Blocks": 18,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.016,
+        "Triggers": [],
+        "Execution Time": 0.013
+      }
+    ],
+    "scope": "Local PostgreSQL synthetic queue; not customer data, not cloud latency and not an ML dataset."
+  },
+  "backup_restore": {
+    "database_dump_sha256": "6edd16c041d6f6db789a8f6490d2df38a819a559c6934effebd6ba17c48ec65c",
+    "restored_to": "insurance_final_verified_restore",
+    "checks": [
+      {
+        "table": "insurance.contract",
+        "source": 2,
+        "restored": 2,
+        "equal": true
+      },
+      {
+        "table": "insurance.product_guideline",
+        "source": 1,
+        "restored": 1,
+        "equal": true
+      },
+      {
+        "table": "p4.document_version",
+        "source": 54,
+        "restored": 54,
+        "equal": true
+      },
+      {
+        "table": "p4.model_version",
+        "source": 3,
+        "restored": 3,
+        "equal": true
+      },
+      {
+        "table": "p4.prediction",
+        "source": 159,
+        "restored": 159,
+        "equal": true
+      },
+      {
+        "table": "p4.policy_application",
+        "source": 1,
+        "restored": 1,
+        "equal": true
+      },
+      {
+        "table": "p4.guideline_release",
+        "source": 1,
+        "restored": 1,
+        "equal": true
+      },
+      {
+        "table": "p4.audit_event",
+        "source": 68,
+        "restored": 68,
+        "equal": true
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "lake/raw/0052a33346ecdde2782e007742d02901701abd9c35fe7cf97feb31ec8a9127c7.bin",
+        "sha256": "0052a33346ecdde2782e007742d02901701abd9c35fe7cf97feb31ec8a9127c7",
+        "bytes": 2258
+      },
+      {
+        "path": "lake/raw/017f263ebfe9deb6a1826d6690507cb9bf7d5832abc43b9e1b26cca51400d713.bin",
+        "sha256": "017f263ebfe9deb6a1826d6690507cb9bf7d5832abc43b9e1b26cca51400d713",
+        "bytes": 3343
+      },
+      {
+        "path": "lake/raw/01deb01220758be6641a4e403642832fc4563dff4730f8bdcb3a07c129c30336.bin",
+        "sha256": "01deb01220758be6641a4e403642832fc4563dff4730f8bdcb3a07c129c30336",
+        "bytes": 2080
+      },
+      {
+        "path": "lake/raw/1474ac1c4e9e2dd72e3b9cefb62a546253fd53e221cf09d25e180bcebdac3933.bin",
+        "sha256": "1474ac1c4e9e2dd72e3b9cefb62a546253fd53e221cf09d25e180bcebdac3933",
+        "bytes": 5165
+      },
+      {
+        "path": "lake/raw/20b0eca1a8930fcc7766877ad7d07c618f1b1cbfd75e08d690503f8698ab72f6.bin",
+        "sha256": "20b0eca1a8930fcc7766877ad7d07c618f1b1cbfd75e08d690503f8698ab72f6",
+        "bytes": 2155
+      },
+      {
+        "path": "lake/raw/244bb171e650d7ad3d9c577ead73dd797567ee80e7b8c4a33e44ea416bcd5b2b.bin",
+        "sha256": "244bb171e650d7ad3d9c577ead73dd797567ee80e7b8c4a33e44ea416bcd5b2b",
+        "bytes": 55832
+      },
+      {
+        "path": "lake/raw/268f63a2fa1910dd59ba8de926ed3f9a774f9c00e4d5254aad3a49e2f7747a60.bin",
+        "sha256": "268f63a2fa1910dd59ba8de926ed3f9a774f9c00e4d5254aad3a49e2f7747a60",
+        "bytes": 1791
+      },
+      {
+        "path": "lake/raw/2e4ee56006000158d30261d7fe2d90d68147152172e13c3217cd5ba157762711.bin",
+        "sha256": "2e4ee56006000158d30261d7fe2d90d68147152172e13c3217cd5ba157762711",
+        "bytes": 2493
+      },
+      {
+        "path": "lake/raw/2f1ed61150c0ed061cc26118ba9e2a30ba1fb246ecf0c7378a3b9849a91c47d5.bin",
+        "sha256": "2f1ed61150c0ed061cc26118ba9e2a30ba1fb246ecf0c7378a3b9849a91c47d5",
+        "bytes": 889
+      },
+      {
+        "path": "lake/raw/2f5a9586aa20ae0a26dc6fb44f8e23e69120fd16caa040e0ddd930f6a777f37d.bin",
+        "sha256": "2f5a9586aa20ae0a26dc6fb44f8e23e69120fd16caa040e0ddd930f6a777f37d",
+        "bytes": 3498
+      },
+      {
+        "path": "lake/raw/2fad9386759ca55ac6dd46e083d9deb33cdccf708b1db4b012297fe41208acdb.bin",
+        "sha256": "2fad9386759ca55ac6dd46e083d9deb33cdccf708b1db4b012297fe41208acdb",
+        "bytes": 2631
+      },
+      {
+        "path": "lake/raw/36a2a12c309c5e583746e23154f965af8684aab516e54bddd466b997c0f289e8.bin",
+        "sha256": "36a2a12c309c5e583746e23154f965af8684aab516e54bddd466b997c0f289e8",
+        "bytes": 3663
+      },
+      {
+        "path": "lake/raw/37bb27221ed36bc6c6a79827407cd6332bbcf29fd9a28f15c2717e8ed7cdf60f.bin",
+        "sha256": "37bb27221ed36bc6c6a79827407cd6332bbcf29fd9a28f15c2717e8ed7cdf60f",
+        "bytes": 1979
+      },
+      {
+        "path": "lake/raw/447b5bf570423d9719ea16161e7ffa31d1a01a81d332c23d9af7b502314d0071.bin",
+        "sha256": "447b5bf570423d9719ea16161e7ffa31d1a01a81d332c23d9af7b502314d0071",
+        "bytes": 2365
+      },
+      {
+        "path": "lake/raw/4884449b798b434af3e672af87864edeed71ad631fc43fd5cfec690aff807f7f.bin",
+        "sha256": "4884449b798b434af3e672af87864edeed71ad631fc43fd5cfec690aff807f7f",
+        "bytes": 2944
+      },
+      {
+        "path": "lake/raw/4c6940657855a423c894e6496236017a77b61e60dee15852d205cb9469dfb266.bin",
+        "sha256": "4c6940657855a423c894e6496236017a77b61e60dee15852d205cb9469dfb266",
+        "bytes": 801
+      },
+      {
+        "path": "lake/raw/5176a3e550f17b1caa2b9aeb698f2c25b631e84e987d411d29b930c616d13a86.bin",
+        "sha256": "5176a3e550f17b1caa2b9aeb698f2c25b631e84e987d411d29b930c616d13a86",
+        "bytes": 4447
+      },
+      {
+        "path": "lake/raw/541ab0d7887a6f2fd6a1033c302051275bfabfe340d1cbdbbdd4cd33cf6eb1b8.bin",
+        "sha256": "541ab0d7887a6f2fd6a1033c302051275bfabfe340d1cbdbbdd4cd33cf6eb1b8",
+        "bytes": 3255
+      },
+      {
+        "path": "lake/raw/560e64b6f1f257511f6f80110bf348034b87efee06db276a869bfe0ce25301b5.bin",
+        "sha256": "560e64b6f1f257511f6f80110bf348034b87efee06db276a869bfe0ce25301b5",
+        "bytes": 4420
+      },
+      {
+        "path": "lake/raw/57a6401720dd5eff110df2d405afe96b6c3df9c60b3753ad750da0039e6c9b68.bin",
+        "sha256": "57a6401720dd5eff110df2d405afe96b6c3df9c60b3753ad750da0039e6c9b68",
+        "bytes": 1728
+      },
+      {
+        "path": "lake/raw/5ed45ecdcb03c000e93c867bc436b829239d0a988cc8d197da1800a9467fbe8b.bin",
+        "sha256": "5ed45ecdcb03c000e93c867bc436b829239d0a988cc8d197da1800a9467fbe8b",
+        "bytes": 3702
+      },
+      {
+        "path": "lake/raw/5fbc25291d3b39f598b9d299656dff2f9970acfc392050462ab2e814e422e9ed.bin",
+        "sha256": "5fbc25291d3b39f598b9d299656dff2f9970acfc392050462ab2e814e422e9ed",
+        "bytes": 723
+      },
+      {
+        "path": "lake/raw/6055b4257172488b5a31436629d05d95be2cda40ec3a93ce094d58d5e862f0bd.bin",
+        "sha256": "6055b4257172488b5a31436629d05d95be2cda40ec3a93ce094d58d5e862f0bd",
+        "bytes": 2232
+      },
+      {
+        "path": "lake/raw/648fd870f53753025afbc03c55ce438ef76fcdb8a9b791a3ab4ee53fce485cc8.bin",
+        "sha256": "648fd870f53753025afbc03c55ce438ef76fcdb8a9b791a3ab4ee53fce485cc8",
+        "bytes": 2169
+      },
+      {
+        "path": "lake/raw/659ec551253db0abdcb562015f4acdc107e940dfc35fcc5373d1cfadbf85c580.bin",
+        "sha256": "659ec551253db0abdcb562015f4acdc107e940dfc35fcc5373d1cfadbf85c580",
+        "bytes": 6609
+      },
+      {
+        "path": "lake/raw/72e419255099637e62ae45cf67317c178005d0989f0b47414db78167514de62d.bin",
+        "sha256": "72e419255099637e62ae45cf67317c178005d0989f0b47414db78167514de62d",
+        "bytes": 3022
+      },
+      {
+        "path": "lake/raw/7e5da4bcfc610a165d9a61c8e61bb3662e073b3a5ff206b22a0b88cde0ab8367.bin",
+        "sha256": "7e5da4bcfc610a165d9a61c8e61bb3662e073b3a5ff206b22a0b88cde0ab8367",
+        "bytes": 3070
+      },
+      {
+        "path": "lake/raw/810db84d2ffd7127f0d9c86cee151de2b63087aac9a2f5444ac405b778eb0677.bin",
+        "sha256": "810db84d2ffd7127f0d9c86cee151de2b63087aac9a2f5444ac405b778eb0677",
+        "bytes": 2958
+      },
+      {
+        "path": "lake/raw/92a247cc1d936b776eedd958df87887f895c9903e3e24a0c5b34712080613f75.bin",
+        "sha256": "92a247cc1d936b776eedd958df87887f895c9903e3e24a0c5b34712080613f75",
+        "bytes": 2178
+      },
+      {
+        "path": "lake/raw/959288c11c4b24d817768a8ecc9e75b939a879f031c88b06b483c6a1135de625.bin",
+        "sha256": "959288c11c4b24d817768a8ecc9e75b939a879f031c88b06b483c6a1135de625",
+        "bytes": 2304
+      },
+      {
+        "path": "lake/raw/95ccc2dd858318b501230f61b2a0e8b7ebafa420b1fb7b1674e662d7d2cdd013.bin",
+        "sha256": "95ccc2dd858318b501230f61b2a0e8b7ebafa420b1fb7b1674e662d7d2cdd013",
+        "bytes": 3990
+      },
+      {
+        "path": "lake/raw/a0bc2b44e7fe5152a7fd5486e9cc0b3a2add2d0e4360deb1c184d8fb9f928d1f.bin",
+        "sha256": "a0bc2b44e7fe5152a7fd5486e9cc0b3a2add2d0e4360deb1c184d8fb9f928d1f",
+        "bytes": 2718
+      },
+      {
+        "path": "lake/raw/a184142b831bd6ea3e20fe004e2146c4fb0b7bc51b3dd7433884ab17be599670.bin",
+        "sha256": "a184142b831bd6ea3e20fe004e2146c4fb0b7bc51b3dd7433884ab17be599670",
+        "bytes": 3082
+      },
+      {
+        "path": "lake/raw/a7b248568bd9637e0265789a0eaae360f9f250cb97ab6c2d988a45c6493432e7.bin",
+        "sha256": "a7b248568bd9637e0265789a0eaae360f9f250cb97ab6c2d988a45c6493432e7",
+        "bytes": 917
+      },
+      {
+        "path": "lake/raw/a92f8ca230eb7242420b7a675e54e9bf9cefd23bcb9f443b6c336d097002a7a3.bin",
+        "sha256": "a92f8ca230eb7242420b7a675e54e9bf9cefd23bcb9f443b6c336d097002a7a3",
+        "bytes": 2515
+      },
+      {
+        "path": "lake/raw/b1bcc550b4441444c7d533edeea7fe3bfa4eaa3e1ce084d502717a86985c3e65.bin",
+        "sha256": "b1bcc550b4441444c7d533edeea7fe3bfa4eaa3e1ce084d502717a86985c3e65",
+        "bytes": 1281
+      },
+      {
+        "path": "lake/raw/b7893dabd0dd78022be54b44969239295cf1c93556d074b8f724e41163e13285.bin",
+        "sha256": "b7893dabd0dd78022be54b44969239295cf1c93556d074b8f724e41163e13285",
+        "bytes": 2173
+      },
+      {
+        "path": "lake/raw/b8a7193c19eb196aa4efb2a9b370c2824e3c1a12f3465cb5c15a453f9908e2dc.bin",
+        "sha256": "b8a7193c19eb196aa4efb2a9b370c2824e3c1a12f3465cb5c15a453f9908e2dc",
+        "bytes": 3246
+      },
+      {
+        "path": "lake/raw/bdb5241fc02fbd80b4a15403d1c129ba64ef47c20138fc75fa7f97960097d68c.bin",
+        "sha256": "bdb5241fc02fbd80b4a15403d1c129ba64ef47c20138fc75fa7f97960097d68c",
+        "bytes": 960
+      },
+      {
+        "path": "lake/raw/bedb382322d29f0f6fa769225cc92691b7c7111c699e7405cc8af16eb92de81a.bin",
+        "sha256": "bedb382322d29f0f6fa769225cc92691b7c7111c699e7405cc8af16eb92de81a",
+        "bytes": 3390
+      },
+      {
+        "path": "lake/raw/c34267a9c26f3952e7c0c504bae1bbfe1a93f14ff2e4f7c244d4531092282d7d.bin",
+        "sha256": "c34267a9c26f3952e7c0c504bae1bbfe1a93f14ff2e4f7c244d4531092282d7d",
+        "bytes": 2418
+      },
+      {
+        "path": "lake/raw/c367740174b12ab0a1b87ce8252dbedbcaebdf7ff6afc4aaf485ca61ff744969.bin",
+        "sha256": "c367740174b12ab0a1b87ce8252dbedbcaebdf7ff6afc4aaf485ca61ff744969",
+        "bytes": 2569
+      },
+      {
+        "path": "lake/raw/cdfa63eabb9c81464a0ff0dacc9a2fe7fe8ca336914732695bebabb738938220.bin",
+        "sha256": "cdfa63eabb9c81464a0ff0dacc9a2fe7fe8ca336914732695bebabb738938220",
+        "bytes": 2705
+      },
+      {
+        "path": "lake/raw/cf972b0aa532fc2ced9d7249968be289532fee99864703d714a081d26db32726.bin",
+        "sha256": "cf972b0aa532fc2ced9d7249968be289532fee99864703d714a081d26db32726",
+        "bytes": 2631
+      },
+      {
+        "path": "lake/raw/da8e21fa8dab4a6021229b6b4bc89376a49d35b99f716cb3fa52ee3c0a7e1ee7.bin",
+        "sha256": "da8e21fa8dab4a6021229b6b4bc89376a49d35b99f716cb3fa52ee3c0a7e1ee7",
+        "bytes": 2533
+      },
+      {
+        "path": "lake/raw/de733863f6994fb763b5f8286a0724f1ba36832823f389dde5b25c03dad45ffd.bin",
+        "sha256": "de733863f6994fb763b5f8286a0724f1ba36832823f389dde5b25c03dad45ffd",
+        "bytes": 2812
+      },
+      {
+        "path": "lake/raw/e1d4fa33317032d1907a9edcd8effe1c2d73dba4b433b9eb80117017072eee02.bin",
+        "sha256": "e1d4fa33317032d1907a9edcd8effe1c2d73dba4b433b9eb80117017072eee02",
+        "bytes": 2180
+      },
+      {
+        "path": "lake/raw/e489ceb781ce6d2742c2f3bc859602b4f9390a29e9fb66870303aabc2c35db44.bin",
+        "sha256": "e489ceb781ce6d2742c2f3bc859602b4f9390a29e9fb66870303aabc2c35db44",
+        "bytes": 2214
+      },
+      {
+        "path": "lake/raw/e53629a0d3b4848c467c6c251888cd42a8723844ca654520bd3e91d41ebcbb02.bin",
+        "sha256": "e53629a0d3b4848c467c6c251888cd42a8723844ca654520bd3e91d41ebcbb02",
+        "bytes": 1316
+      },
+      {
+        "path": "lake/raw/e5c5671053fb240119edaa703ae87eaca521fc735862e67c1fe8bd6c394ba958.bin",
+        "sha256": "e5c5671053fb240119edaa703ae87eaca521fc735862e67c1fe8bd6c394ba958",
+        "bytes": 2222
+      },
+      {
+        "path": "lake/raw/f10e96c089821ac7c48e09c018891291d4c320f02098faf24574f61f4e735004.bin",
+        "sha256": "f10e96c089821ac7c48e09c018891291d4c320f02098faf24574f61f4e735004",
+        "bytes": 677
+      },
+      {
+        "path": "lake/raw/f7289375e060e86e3f7d7b88c555edee842cf0e3bf087fc123f8aacf5fe31090.bin",
+        "sha256": "f7289375e060e86e3f7d7b88c555edee842cf0e3bf087fc123f8aacf5fe31090",
+        "bytes": 3356
+      },
+      {
+        "path": "lake/raw/fa069c5286760a7c324220c5e96a3bf7af128a652d0eb65763f19950a2e99b41.bin",
+        "sha256": "fa069c5286760a7c324220c5e96a3bf7af128a652d0eb65763f19950a2e99b41",
+        "bytes": 3125
+      },
+      {
+        "path": "lake/raw/fb258b7197901d4f9b5f05dfff114d13167184b054d724aa1ca6dc98b0b41e81.bin",
+        "sha256": "fb258b7197901d4f9b5f05dfff114d13167184b054d724aa1ca6dc98b0b41e81",
+        "bytes": 4548
+      },
+      {
+        "path": "models/cdc-topic-d6a1e8e2cb9f9ab8.joblib",
+        "sha256": "bd8156adbfe1b4811aa8a0a5cb41860936f95f3f4ab8d1fab86ee306b5b7e244",
+        "bytes": 419460
+      },
+      {
+        "path": "models/cdc-topic-feed608644db7ba4.joblib",
+        "sha256": "e32852b8fcb985e3f31f98e7e5e9fe5b43c8cccf5d05c7c23fa96268476dea31",
+        "bytes": 427364
+      },
+      {
+        "path": "models/cdc-topic-lr-v1.joblib",
+        "sha256": "26719a79967548b1eb7330f27365f5f82c0763c0bb83b40c5720e65ae5a2ca35",
+        "bytes": 427364
+      }
+    ],
+    "scope": "Local synthetic-only database plus public text/model files. Session secrets are excluded."
+  },
+  "live_source_refresh": [
+    {
+      "job_id": 3,
+      "status": "succeeded",
+      "result": {
+        "document_id": 54,
+        "created": true,
+        "retrained": true,
+        "model_id": "cdc-topic-d6a1e8e2cb9f9ab8",
+        "accepted": true,
+        "macro_f1": 1.0,
+        "scored": 53
+      },
+      "error": null
+    }
+  ],
+  "original_parts": {
+    "source_zip_sha256": {
+      "zhang_wang_p1_su26.zip": "6297f7b5a09f68e20dfbf4bacde770d4e21cd0a795e1048e158c9386499f61e3",
+      "zhang_wang_p2_su26.zip": "8830241b8cfb67e48bc1f323baab9f16e1c6adea9e6b826c3b35854f0bc81532",
+      "zhang_wang_p3_su26.zip": "ec7651af3ee4fda27478ba1699189d9fa10f67ab82249f61c6d9858f825908ce"
+    },
+    "files": [
+      {
+        "part": 1,
+        "zip_member": "zhang_wang_p1_su26/Insurance-Part1-Report.docx",
+        "repository_path": "parts/part1/Insurance-Part1-Report.docx",
+        "sha256": "d29f72f8ff3ab3dd66983ffed359531542e6566bc4ae7063dd317116286f69e0"
+      },
+      {
+        "part": 1,
+        "zip_member": "zhang_wang_p1_su26/Insurance-ER-Model.drawio",
+        "repository_path": "parts/part1/Insurance-ER-Model.drawio",
+        "sha256": "0262b5e7e7f7e56490e0c9958825bc34c1026c1904d0b1253b5f2b3050593e15"
+      },
+      {
+        "part": 1,
+        "zip_member": "zhang_wang_p1_su26/Insurance-ER-Diagrams.pdf",
+        "repository_path": "parts/part1/Insurance-ER-Diagrams.pdf",
+        "sha256": "38ca270e13f559dca16ad5a7feecc421b5b6f9ab5076dce1b9d85074c0a383e4"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/01_logical_model/Insurance_Hybrid_Model.dbml",
+        "repository_path": "parts/part2/01_logical_model/Insurance_Hybrid_Model.dbml",
+        "sha256": "e5b3eb242f6281a7e1c2270e7c4d453c5d7e27d70e4fe90a687af5bce2f2d1e1"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/01_logical_model/full_model.svg",
+        "repository_path": "parts/part2/01_logical_model/full_model.svg",
+        "sha256": "18aef7a012bf117fda7b4862ea89bb452859550c6f0ad7249b719ed71bd76b84"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/01_logical_model/hybrid_extension.svg",
+        "repository_path": "parts/part2/01_logical_model/hybrid_extension.svg",
+        "sha256": "d43038d1cc00e70e8ae2a2fef1f594325bc8389c5b50e326337b45bddae0151c"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/curated/cdi_observations.csv",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/curated/cdi_observations.csv",
+        "sha256": "077ef4751ecc4c5c27f9c1a03db8c75b62814ba8ba10b590a97159255552f3be"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/curated/svi_document_text.txt",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/curated/svi_document_text.txt",
+        "sha256": "fdba9c96fd78eb0201a419effe3e43fc5cadbb14c783e0d773a1ed46907e4ebf"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/curated/svi_selected_counties.csv",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/curated/svi_selected_counties.csv",
+        "sha256": "31c3c24f0c3d9ca7a7852158ee4afe19118ed89af77b0c2a5e78f0aecc9d8e87"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/documents/svi2022_documentation.pdf",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/documents/svi2022_documentation.pdf",
+        "sha256": "6c4624626626fb5e9d614647a0020ad8d08474b43673256ef38e04f8b6fb0051"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/documents/synthetic_claim_note.txt",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/documents/synthetic_claim_note.txt",
+        "sha256": "4680bc1b37fab61a8807f51f7959c6e947a528969c569ca4450830fe17f1a913"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/metadata/asset_catalog.json",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/metadata/asset_catalog.json",
+        "sha256": "dc86993e198015902628deda41eab06920e7d9cb631fe6b632dc039c2f240ba1"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/metadata/cdi_source_metadata.json",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/metadata/cdi_source_metadata.json",
+        "sha256": "04fef7a69f2ccb40ad20cc9ee1e12c8976e8e4e36d2a77174f4007d2af31ca16"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/metadata/source_manifest.json",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/metadata/source_manifest.json",
+        "sha256": "48c0907ea8bc5611d001e3aa76000a86c6b1427021fe85919d60aef3bd7bce24"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/cdi_2019_2022.json",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/cdi_2019_2022.json",
+        "sha256": "081c9e02f220ae862f84ef25788fce7b8d33d20fbc03945fc8474516b92619a0"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/svi2022_Alabama_county.csv",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_Alabama_county.csv",
+        "sha256": "a827af87a548eff6b8b8ccd7db060fc0036c17a92cdfc43ef2296d283f482d51"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/svi2022_Georgia_county.csv",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_Georgia_county.csv",
+        "sha256": "84cc93bf7c95fe6a46fff3d97a7448249ad7d29aab91cc954d5eb2b4ec432972"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake/raw/svi2022_NewYork_county.csv",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake/raw/svi2022_NewYork_county.csv",
+        "sha256": "be9f75e46a4ead939aacc4af91de805417e129add332df4846619b110370be23"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/02_data_lake_design_implementation/lake_data_flow.png",
+        "repository_path": "parts/part2/02_data_lake_design_implementation/lake_data_flow.png",
+        "sha256": "834a28a15d8717cf74412fc71a0dbb8c58ce0fa692944c1492611c108a4b4d61"
+      },
+      {
+        "part": 2,
+        "zip_member": "zhang_wang_p2_su26/03_report/Insurance_Project2_Report.docx",
+        "repository_path": "parts/part2/03_report/Insurance_Project2_Report.docx",
+        "sha256": "a9efbb060495efb8267190d6b903d26ace82bd9b7434d20ab5c87ab5cff0f942"
+      },
+      {
+        "part": 3,
+        "zip_member": "Machine_Learning_Models/machine_learning_models.joblib",
+        "repository_path": "parts/part3/Machine_Learning_Models/machine_learning_models.joblib",
+        "sha256": "65a50017633df499aa1f2c7f31b747a5388c95afec2ae3d29fb112874af0667f"
+      },
+      {
+        "part": 3,
+        "zip_member": "Machine_Learning_Models/train_models.py",
+        "repository_path": "parts/part3/Machine_Learning_Models/train_models.py",
+        "sha256": "4ec08aee772fb7279e427da5968aa9a9fdc54b408a9c1389da66b9c8c80bcba2"
+      },
+      {
+        "part": 3,
+        "zip_member": "Physical_Model/physical_model.sql",
+        "repository_path": "parts/part3/Physical_Model/physical_model.sql",
+        "sha256": "ae96faca9984e99b1d780c1c2ae84406863c75e281186855e38840eda5b0b0de"
+      },
+      {
+        "part": 3,
+        "zip_member": "Physical_Model/physical_model.svg",
+        "repository_path": "parts/part3/Physical_Model/physical_model.svg",
+        "sha256": "aada95404884afb7fa54bd589ee26cae18144e8253d11ee473d2ca683b0d1f88"
+      },
+      {
+        "part": 3,
+        "zip_member": "Report/Insurance_Project3_Report.docx",
+        "repository_path": "parts/part3/Report/Insurance_Project3_Report.docx",
+        "sha256": "8378ea08bf06e0e4241f39770d0282c307a4c182e13f514f581ddef12b6856ef"
+      }
+    ],
+    "counts": {
+      "part1": 3,
+      "part2": 17,
+      "part3": 5
+    },
+    "verification": "Every retained original file is byte-identical to its ZIP member; only the outer Part 1/2 ZIP folder is omitted."
+  },
+  "publication": {
+    "repository_url": "https://github.com/zhanghr914/insurance-database-final-project",
+    "visibility": "public",
+    "verification_method": "Unauthenticated git clone followed by SHA-256 comparison with every tracked local source file.",
+    "baseline_commit": "2a1e81c5f2d8f72352610886f84cf55f4eef7876",
+    "baseline_files_compared": 364,
+    "missing_files": [],
+    "different_files": [],
+    "verified_at_utc": "2026-12-13T16:32:26.703464+00:00",
+    "note": "Initial expanded archive was superseded by the corrected current tree. Parts I–III now consist of exactly 25 user-supplied original files; Part IV support is separate. A final public clone is compared after synchronization.",
+    "original_parts_verification": "evidence/verification.json (original_parts)"
+  },
+  "submission_status": {
+    "github_url": "https://github.com/zhanghr914/insurance-database-final-project",
+    "github_publication_verified": true,
+    "github_visibility": "public",
+    "brightspace_submitted": false,
+    "outstanding_external_requirement": null,
+    "verification": "Original Parts I–III: 25 files byte-identical to supplied ZIP members; Part IV runtime support separated. Public repository content is checked after synchronization."
+  },
+  "model_extraction": {
+    "checks": {
+      "07_part3_physical.sql": true,
+      "08_frozen_model_inputs.sql": true,
+      "03_load_data.sql": true,
+      "13_insurance_lookup_index.sql": true,
+      "09_cloud_score.sql": true,
+      "01_insurance_core.sql": true,
+      "02_hybrid_extension.sql": true,
+      "53_embedded_texts": true,
+      "model_vocabulary": true,
+      "model_idf_": true,
+      "model_coef_": true,
+      "model_intercept_": true,
+      "model_classes_": true,
+      "evaluation_metrics": true,
+      "frozen_split_reproduced": true
+    },
+    "all_passed": true,
+    "description": "Support inputs verified against the actual user-supplied Part III SQL, training source and model bundle."
+  },
+  "delivery_audit": {
+    "local_application_verified": true,
+    "tests_passed": 23,
+    "word_report_visually_reviewed_pages": 12,
+    "github_published": true,
+    "github_url": "https://github.com/zhanghr914/insurance-database-final-project",
+    "brightspace_submitted": false,
+    "sensitive_pattern_scan": "passed",
+    "excluded": [
+      "live runtime",
+      "session signing secret",
+      "real .env",
+      "Git internal files",
+      "caches"
+    ],
+    "remaining": null,
+    "layout": "Compact delivery: one backup ZIP; screenshots embedded in Word; only PNG design diagrams; development tools excluded."
+  },
+  "compact_validation": {
+    "fresh_database": "insurance_slim_test",
+    "integration_tests_passed": 23,
+    "snapshot_database": "insurance_slim_restore",
+    "restored_tables": [
+      {
+        "table": "insurance.contract",
+        "expected": 2,
+        "restored": 2,
+        "equal": true
+      },
+      {
+        "table": "insurance.product_guideline",
+        "expected": 1,
+        "restored": 1,
+        "equal": true
+      },
+      {
+        "table": "p4.document_version",
+        "expected": 54,
+        "restored": 54,
+        "equal": true
+      },
+      {
+        "table": "p4.model_version",
+        "expected": 3,
+        "restored": 3,
+        "equal": true
+      },
+      {
+        "table": "p4.prediction",
+        "expected": 159,
+        "restored": 159,
+        "equal": true
+      },
+      {
+        "table": "p4.policy_application",
+        "expected": 1,
+        "restored": 1,
+        "equal": true
+      },
+      {
+        "table": "p4.guideline_release",
+        "expected": 1,
+        "restored": 1,
+        "equal": true
+      },
+      {
+        "table": "p4.audit_event",
+        "expected": 68,
+        "restored": 68,
+        "equal": true
+      }
+    ],
+    "runtime_artifacts_verified": 57,
+    "model_versions_loaded": 3,
+    "five_role_login_and_pages": "passed",
+    "original_files_preserved": 25,
+    "backup_archive": "demo_snapshot/demo_backup.zip",
+    "scope": "Actual fresh installation, PostgreSQL integration suite and compact-archive recovery. No real insurance or payment.",
+    "requirements": {
+      "2.1": "Business cases and implemented review-to-policy workflows; Word sections 1–3.",
+      "2.2": "Detailed use cases, workflow and data design; docs/use_cases.md and three PNG diagrams.",
+      "2.3": "Original model reuse; source collection/versioning; eligible-data retraining with evaluation gate and rollback.",
+      "2.4": "Flask application, SQLAlchemy ORM, PostgreSQL transactions and five roles.",
+      "2.5": "Actual embedded screenshots, two-query research page, measured plans and ORM optimization; Word sections 6, 9 and 10.",
+      "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
+    },
+    "delivery_project_files": 83,
+    "part4_related_files": 58
+  }
+}
