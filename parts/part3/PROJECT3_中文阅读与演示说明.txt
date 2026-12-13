@@ -1,0 +1,57 @@
+Project 3 阅读与演示说明
+
+一、交什么
+提交 zhang_wang_p3_su26.zip。包内 report/Insurance_Project3_Report.docx 是正式英文报告，另有纯文本版本。PDF 预览用于快速阅读。当前没有自动提交 Brightspace。
+
+二、这次实际做了什么
+1. 沿用 Part 2 的保险数据库，补充原保单按雇主、状态、签发日期查询的组合覆盖索引，并新建 p3 schema：7 张表、2 个 SQL 推理视图、1 个物化汇总。已有 51 张保险业务表、12 张数据湖表、180 条公共统计仍保留。
+2. 补充 37 篇 CDC 公开文章，保留原始 HTML、提取文本、来源 URL、采集时间、哈希和转换血缘。
+3. 实际训练 TF-IDF + Logistic Regression 文本主题分类模型，用多数类和 Naive Bayes 比较。按文档/近重复组划分 26 篇训练、11 篇测试；测试 11/11 正确。
+4. 用 K-means 分析所有 53 个文本单元，包含 Part 2 原有 SVI PDF 的 16 个合格页面。它们来自一份文档，不是 16 份独立报告。
+5. 实际在 Supabase 导入系数与特征、运行 SQL 推理和汇总。53 个分类/复核标记与 Python 全部一致，最大概率误差约 5.55e-16。
+6. 在本地 PostgreSQL 17.12 对 20 万条合成记录进行索引/物化实验。原始查询中位数分别 5.317ms、33.612ms，优化后 0.011ms、0.030ms。只代表这次本地合成实验。
+7. 完成报价到出单的泳道流程图、用例和新增报价实体设计。按老师说明，本阶段不需要实现完整应用。
+
+三、建议阅读顺序
+1. 英文报告第 1 页：整体成果与范围。
+2. 第 2-3 页：为什么选这个业务问题，报价到出单如何流转。
+3. 第 4-5 页：物理表、索引、物化视图和实测证据。
+4. 第 6-9 页：数据、训练方法、结果、局限及 Part 2 文档聚类。
+5. 第 10-11 页：云端推理、与保险产品的关联及参考架构。
+6. 第 12-13 页：验证、复现与老师要求的逐项对应。
+
+四、在 Supabase 怎么演示
+登录原项目，SQL Editor 打开 physical/12_research_dashboard.sql 并运行。
+输出应为：
+- diabetes：14 篇，13 篇需要复核；
+- lifestyle：14 篇，9 篇需要复核；
+- respiratory：9 篇，9 篇需要复核；
+- methodology: review only：16 页，全部需要复核。
+可以切到 Chart，X 轴选 research_queue，Y 轴选 document_count。
+
+再运行 physical/10_cloud_verification.sql：展示版本、53 个输入/结果、13,559 个特征、25,512 个系数、RLS、权限和原始业务表数量。
+Table Editor 可切换 schema 到 p3 查看 document、model_run、document_feature、document_prediction、product_research_run 等表。
+不要再次执行 inherited/sql/01 和 02，它们用于空数据库。
+
+五、答辩时必须讲清楚
+1. 我们预测的是“文档主题”，不是某个客户是否患病。疾病预测只是老师的示例，不是唯一允许的任务。
+2. 标签来自 CDC 网站栏目，是弱标签；11 篇测试很小，其中呼吸类只有 1 篇。因此 100% 不能说明生产可靠。
+3. Naive Bayes 的训练交叉验证宏 F1 高于 Logistic Regression；选择后者是为了可解释权重与 SQL 部署，不宣称它所有指标最好。
+4. 评估模型只在训练集拟合；部署模型是在冻结评估之后，用全部 37 篇文章重新拟合的另一个模型。两者文件分开保存。
+5. SVI 方法文档不在三个监督分类标签内，强制人工复核。原始 topic_dashboard 的 argmax 不能当成 SVI 的正确标签；演示应使用 12_research_dashboard.sql 的分开显示。
+6. 0.65 是预设复核阈值，概率没有校准。37 篇文章中 31 篇仍需复核，适合从辅助整理开始。
+7. K-means 轮廓系数约 0.174，随机种子稳定性一般；有 COPD 与糖尿病文章混在同簇的情况。它是探索性整理，不是医学发现。
+8. 云端真实执行的是 Supabase PostgreSQL 模型推理和汇总；训练与 TF-IDF 转换在本地进行。
+9. Supabase 数据库由 AWS 托管，但没有使用 Azure ML、AWS SageMaker 或分布式流处理。报告已明确披露。如果老师将第 3.5 项严格限定为大云厂商原生分析服务，这仍是平台范围限制。
+10. 报价、核保和出单流程已经设计；没有执行真实定价、付款或保险资格决定。
+
+六、验证证据
+- evidence/inherited_validation_local.json：16 项原有完整性检查通过。
+- evidence/validation_local.json：14 项 Part 3 检查通过。
+- evidence/cloud_verification.json：真实云端计数、权限、结果一致性。
+- evidence/cloud_topic_dashboard.csv：云端真实导出的汇总。
+- evidence/reproducibility.json：迁移到独立目录后再次训练，参数、划分、预测和聚类结果一致。
+- evidence/benchmark.json：原始执行计划、7 次重复时间、存储和刷新成本。
+
+七、最简英文介绍
+We extended our insurance enterprise architecture with physical database design and public-health document analytics. We trained and evaluated text-routing models, analyzed the Part II SVI methodology with clustering, and deployed learned linear inference in Supabase PostgreSQL. We also documented the quote-to-policy workflow. Our results support human-reviewed product research; they do not predict individual disease or determine insurance prices.
