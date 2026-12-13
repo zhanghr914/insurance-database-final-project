@@ -1,5 +1,5 @@
 """Back up this local synthetic demonstration and verify a restore to a new database."""
-import hashlib,json,subprocess,sys,os,zipfile
+import base64,hashlib,json,subprocess,sys,os,re,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from sqlalchemy import create_engine,text
@@ -26,8 +26,13 @@ manifest=[];artifacts={}
 for rel in sorted(set(paths)):
     p=(RUNTIME/rel).resolve()
     assert p.is_relative_to(RUNTIME)
-    artifacts[rel]=p.read_bytes()
-    manifest.append({'path':rel,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size})
+    data=p.read_bytes()
+    entry={'path':rel,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
+    if p.suffix=='.bin' and re.search(r'[\u3400-\u9fff]',data.decode('utf-8',errors='replace')):
+        artifacts[rel]=base64.b64encode(data)
+        entry['archive_encoding']='base64'
+    else:artifacts[rel]=data
+    manifest.append(entry)
 result={'database_dump_sha256':hashlib.sha256(dump).hexdigest(),'restored_to':restored,'checks':checks,
         'artifacts':manifest,'scope':'Local synthetic-only database plus public text/model files. Session secrets are excluded.'}
 with zipfile.ZipFile(out/'demo_backup.zip','w',zipfile.ZIP_DEFLATED,compresslevel=7) as archive:

@@ -1,6 +1,6 @@
 """Restore the packaged public/synthetic snapshot to a NEW local database and runtime."""
 from pathlib import Path
-import argparse,hashlib,json,re,subprocess,zipfile
+import argparse,base64,hashlib,json,re,subprocess,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -23,6 +23,9 @@ def main():
             target=(runtime/a['path']).resolve()
             if not target.is_relative_to(runtime):raise SystemExit('Artifact destination is outside runtime.')
             data=archive.read('runtime/'+a['path'])
+            encoding=a.get('archive_encoding','identity')
+            if encoding=='base64':data=base64.b64decode(data,validate=True)
+            elif encoding!='identity':raise SystemExit('Unsupported backup encoding: '+encoding)
             if hashlib.sha256(data).hexdigest()!=a['sha256']:raise SystemExit('Artifact hash mismatch: '+a['path'])
             artifacts[target]=data
     docker=['docker','exec','insurance-p4-local']

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import re
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session as AdminSession
@@ -13,20 +14,49 @@ from app.models import Base, User, Model, Ratebook
 from app.pipeline import ingest, digest, dataset_snapshot, score, audit
 
 
+def load_part3_sql(path=None):
+    """Read only the seven installation sections from the unchanged Part III source."""
+    path = path or ROOT / 'parts/part3/Physical_Model/physical_model.sql'
+    source = Path(path).read_text(encoding='utf-8')
+    markers = list(re.finditer(
+        r'^-- (?:(?P<file>\d{2}_[A-Za-z0-9_]+\.sql)|SECTION [A-Z]:[^\n]*)[ \t]*$',
+        source, re.MULTILINE))
+    required = {'01_insurance_core.sql', '02_hybrid_extension.sql', '03_load_data.sql',
+                '07_part3_physical.sql', '08_frozen_model_inputs.sql',
+                '09_cloud_score.sql', '13_insurance_lookup_index.sql'}
+    sections = {}
+    for index, marker in enumerate(markers):
+        name = marker.group('file')
+        if name not in required:
+            continue
+        if name in sections:
+            raise ValueError('Duplicate Part III SQL section: ' + name)
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(source)
+        section = source[marker.end():end].strip()
+        if not section:
+            raise ValueError('Empty Part III SQL section: ' + name)
+        sections[name] = section
+    missing = required - sections.keys()
+    if missing:
+        raise ValueError('Missing Part III SQL sections: ' + ', '.join(sorted(missing)))
+    return sections
+
+
 def bootstrap():
+    sql = load_part3_sql()
     admin = create_engine(os.environ.get('ADMIN_DATABASE_URL', 'postgresql+psycopg://postgres@127.0.0.1:55439/insurance_final'))
     with admin.connect().execution_options(isolation_level='AUTOCOMMIT') as c:
         raw=c.connection.driver_connection
         raw.execute("DO $$ BEGIN IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='anon') THEN CREATE ROLE anon NOLOGIN; END IF; IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$; CREATE SCHEMA IF NOT EXISTS extensions;")
         if not c.scalar(text("SELECT to_regnamespace('insurance') IS NOT NULL")):
-            raw.execute((ROOT/'part4_support/sql/01_insurance_core.sql').read_text())
+            raw.execute(sql['01_insurance_core.sql'])
         if not c.scalar(text("SELECT to_regclass('lake.data_source') IS NOT NULL")):
-            raw.execute((ROOT/'part4_support/sql/02_hybrid_extension.sql').read_text())
+            raw.execute(sql['02_hybrid_extension.sql'])
         if not c.scalar(text("SELECT EXISTS(SELECT FROM insurance.company)")):
-            raw.execute((ROOT/'part4_support/sql/03_load_data.sql').read_text())
+            raw.execute(sql['03_load_data.sql'])
         if not c.scalar(text("SELECT to_regnamespace('p3') IS NOT NULL")):
             for file in ['07_part3_physical.sql', '08_frozen_model_inputs.sql', '09_cloud_score.sql', '13_insurance_lookup_index.sql']:
-                raw.execute((ROOT / 'part4_support/sql' / file).read_text())
+                raw.execute(sql[file])
         raw.execute("CREATE SCHEMA IF NOT EXISTS p4; CREATE SEQUENCE IF NOT EXISTS p4.business_id_seq START 1000000;")
     # Reflect inherited schemas with admin access during installation, not application startup.
     Base.metadata.reflect(admin, schema='insurance')
