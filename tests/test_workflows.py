@@ -263,3 +263,29 @@ def test_reviewed_data_change_trains_and_scores_new_version():
         holdout_urls={d['url'] for d in frozen if d['document_id'] in active.metrics['holdout_document_ids']}
         assert eval_sources.isdisjoint(holdout_urls)
         assert j.result['scored']>=53
+
+
+def test_installer_reads_sql_directly_from_original_part3():
+    from scripts.bootstrap import load_part3_sql
+    from app.db import ROOT
+    source=(ROOT/'parts/part3/Physical_Model/physical_model.sql').read_text()
+    sections=load_part3_sql()
+    assert len(sections)==7
+    assert all(body in source for body in sections.values())
+    assert 'CREATE SCHEMA IF NOT EXISTS p3' in sections['07_part3_physical.sql']
+    assert not (ROOT/'part4_support/sql').exists()
+    assert all('SECTION C: READ-ONLY CLOUD VERIFICATION' not in body for body in sections.values())
+
+
+@pytest.mark.parametrize('problem',['missing','duplicate'])
+def test_installer_rejects_invalid_sql_section_markers(tmp_path,problem):
+    from scripts.bootstrap import load_part3_sql
+    from app.db import ROOT
+    source=(ROOT/'parts/part3/Physical_Model/physical_model.sql').read_text()
+    if problem=='missing':
+        source=source.replace('-- 03_load_data.sql','-- omitted seed marker')
+    else:
+        source+='\n-- 03_load_data.sql\nSELECT 1;\n'
+    altered=tmp_path/'altered.sql';altered.write_text(source)
+    with pytest.raises(ValueError,match='Missing|Duplicate'):
+        load_part3_sql(altered)
