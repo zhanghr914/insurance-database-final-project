@@ -16,8 +16,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 17506,
-    "sha256": "4642ebc9d2daa67646583d444e1723a267c37b43b770646c561e52e92cd92546"
+    "bytes": 13630,
+    "sha256": "b499a68d47ceb8f315a5b4cdb3c4881a410b711b937c2c216d0670cc50ec8831"
   },
   {
     "path": "app/__init__.py",
