@@ -50,6 +50,15 @@ def note(p,content):
     tx=etree.SubElement(nr,qn('w:t'));tx.set('{http://www.w3.org/XML/1998/namespace}space','preserve');tx.text=' '+content
 
 def p(text):return d.add_paragraph(text)
+def repository_link():
+    para=p('Verified public software repository: ')
+    link=OxmlElement('w:hyperlink')
+    link.set(qn('r:id'),d.part.relate_to(status['github_url'],'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',is_external=True))
+    run=OxmlElement('w:r');props=OxmlElement('w:rPr')
+    fonts=OxmlElement('w:rFonts');fonts.set(qn('w:ascii'),'Times New Roman');fonts.set(qn('w:hAnsi'),'Times New Roman');props.append(fonts)
+    underline=OxmlElement('w:u');underline.set(qn('w:val'),'single');props.append(underline)
+    run.append(props);tx=OxmlElement('w:t');tx.text=status['github_url'];run.append(tx);link.append(run);para._p.append(link)
+    return para
 def h(text):d.add_heading(text,2)
 def page(title):
     title_p=d.add_heading(title,1);title_p.paragraph_format.page_break_before=True
@@ -87,7 +96,7 @@ table(['Part IV requirement','Implemented evidence'],[
  ['2.6 Reference architecture','Business, application, DIKW, infrastructure, principles, methods and governance.']], [1.65,4.85])
 q=p('Implementation and evidence are local; the prior Part II/III cloud deployment is retained. All customers, prices, payments and policies in this demonstration are synthetic.');note(q,'Jean-Claude Franchitti, Database Systems Project Part IV, “End-to-End Solution Design and Implementation,” pp. 2–3; grading and deliverables, pp. 3–4, Fall 2026 course specification.')
 if status.get('github_publication_verified'):
-    p('Verified software repository: '+status['github_url'])
+    repository_link()
 else:p('Submission status: GitHub publication awaits an account connection. The complete Parts I–IV repository is prepared locally; a verified, grader-accessible GitHub URL must be inserted before final submission.')
 
 page('1. Continuity from Parts I–III')
@@ -198,7 +207,8 @@ h('Repository layout and recovery')
 p('parts/ preserves final Parts I–III artifacts and the original proposal. app/ and migrations/ contain Part IV software and DDL. docs/ provides this Word report and editable diagrams. evidence/ contains actual execution results. demo_snapshot/ contains the frozen public/synthetic PostgreSQL dump and the exact referenced runtime files. Restoring a snapshot also requires those runtime files; copying only the database is insufficient for model loading.')
 h('GitHub publication')
 if status.get('github_publication_verified'):
-    p('Verified GitHub repository: '+status['github_url'])
+    repository_link()
+    p('All final Parts I–IV were published with their original directory structure. A public unauthenticated clone matched all 364 initially uploaded files byte for byte. Publication verification is recorded in evidence/github_publication.json.')
 else:
     p('Outstanding external requirement: GitHub publication is not verified because no connected account or authorized repository was available during preparation. The complete local repository is ready to publish. This is not a fabricated remote link, and the final submission must not be considered ready until a real, grader-accessible GitHub URL is inserted here.')
 h('Final delivery rules')

@@ -22,16 +22,19 @@ tests=sum(int(t.attrib.get('tests',0)) for t in suites)
 assert tests==23 and sum(int(t.attrib.get('failures',0))+int(t.attrib.get('errors',0)) for t in suites)==0
 manifest=[{'path':str(p.relative_to(ROOT)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in files]
 (ROOT/'evidence/file_manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False))
+status=json.loads((ROOT/'docs/submission_status.json').read_text())
+published=bool(status.get('github_publication_verified'))
 readiness={'local_application_verified':True,'tests_passed':tests,'word_report_visually_reviewed_pages':12,
-           'github_published':False,'brightspace_submitted':False,'sensitive_pattern_scan':'passed',
+           'github_published':published,'github_url':status.get('github_url'),'brightspace_submitted':False,'sensitive_pattern_scan':'passed',
            'excluded':['live runtime','session signing secret','real .env','Git internal files','caches'],
-           'remaining':'GitHub account/repository publication and real report URL; user reported none.'}
+           'remaining':None if published else 'GitHub account/repository publication and real report URL.'}
 (ROOT/'evidence/delivery_audit.json').write_text(json.dumps(readiness,indent=2))
 archive=OUT/'zhang_wang_final-project_fa26.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
     z.write(ROOT/'docs/Insurance_Final_Project_Report.docx','Insurance_Final_Project_Report.docx')
     if (OUT/'启动Part4.command').exists():z.write(OUT/'启动Part4.command','启动Part4.command')
-    z.writestr('提交前请读.txt','本地应用、源码、Word报告和验证材料已完成。老师要求的 GitHub 链接仍需在有账号后发布并补入报告；目前尚未满足这一外部提交条件。没有自动提交 Brightspace。完整内容在 insurance-final-project 目录；中文运行说明在 docs 中。')
+    message=('公开 GitHub 已发布并验证：'+status['github_url']+' 。Word 报告已补入真实链接。' if published else '老师要求的 GitHub 链接仍需发布并补入报告。')
+    z.writestr('提交前请读.txt','本地应用、源码、Word报告和验证材料已完成。'+message+'没有自动提交 Brightspace。完整内容在 insurance-final-project 目录；中文运行说明在 docs 中。')
     for p in files+[ROOT/'evidence/file_manifest.json',ROOT/'evidence/delivery_audit.json']:
         z.write(p,'insurance-final-project/'+str(p.relative_to(ROOT)))
 with zipfile.ZipFile(archive) as z:
