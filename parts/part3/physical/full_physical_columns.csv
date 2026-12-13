@@ -1,0 +1,423 @@
+schema,table,column,type,nullable
+insurance,account,account_id,bigint,NO
+insurance,account,company_id,bigint,NO
+insurance,account,location_address_id,bigint,NO
+insurance,account,account_name,character varying,NO
+insurance,account,normalized_name,character varying,NO
+insurance,account,established_on,date,YES
+insurance,account,status,character varying,NO
+insurance,account_admin_assignment,account_admin_assignment_id,bigint,NO
+insurance,account_admin_assignment,account_id,bigint,NO
+insurance,account_admin_assignment,administrator_id,bigint,NO
+insurance,account_admin_assignment,line_of_business_id,bigint,NO
+insurance,account_admin_assignment,admin_role,character varying,NO
+insurance,account_admin_assignment,valid_from,date,NO
+insurance,account_admin_assignment,valid_to,date,YES
+insurance,account_alias,account_alias_id,bigint,NO
+insurance,account_alias,account_id,bigint,NO
+insurance,account_alias,source_system,character varying,NO
+insurance,account_alias,source_row_key,character varying,NO
+insurance,account_alias,original_payload,text,NO
+insurance,account_alias,match_decision,character varying,NO
+insurance,account_alias,imported_at,timestamp without time zone,NO
+insurance,account_member,account_member_id,bigint,NO
+insurance,account_member,account_id,bigint,NO
+insurance,account_member,member_person_id,bigint,NO
+insurance,account_member,member_class,character varying,NO
+insurance,account_member,valid_from,date,NO
+insurance,account_member,valid_to,date,YES
+insurance,account_plan,account_plan_id,bigint,NO
+insurance,account_plan,account_id,bigint,NO
+insurance,account_plan,product_plan_id,bigint,NO
+insurance,account_plan,eligibility_rule,character varying,YES
+insurance,account_plan,valid_from,date,NO
+insurance,account_plan,valid_to,date,YES
+insurance,account_relationship,account_relationship_id,bigint,NO
+insurance,account_relationship,member_account_id,bigint,NO
+insurance,account_relationship,master_account_id,bigint,NO
+insurance,account_relationship,relationship_type,character varying,NO
+insurance,account_relationship,program_code,character varying,NO
+insurance,account_relationship,valid_from,date,NO
+insurance,account_relationship,valid_to,date,YES
+insurance,account_service,account_service_id,bigint,NO
+insurance,account_service,account_id,bigint,NO
+insurance,account_service,manager_contract_id,bigint,NO
+insurance,account_service,service_role,character varying,NO
+insurance,account_service,valid_from,date,NO
+insurance,account_service,valid_to,date,YES
+insurance,address,address_id,bigint,NO
+insurance,address,address_key,character varying,NO
+insurance,address,line1,character varying,NO
+insurance,address,line2,character varying,YES
+insurance,address,city,character varying,NO
+insurance,address,state_code,character varying,NO
+insurance,address,postal_code,character varying,NO
+insurance,address,country_code,character varying,NO
+insurance,administrator,administrator_id,bigint,NO
+insurance,administrator,person_id,bigint,NO
+insurance,administrator,business_email,character varying,YES
+insurance,associate,associate_id,bigint,NO
+insurance,associate,person_id,bigint,NO
+insurance,associate,associate_code,character varying,NO
+insurance,associate,tenure_date,date,YES
+insurance,associate_geography,associate_geography_id,bigint,NO
+insurance,associate_geography,associate_id,bigint,NO
+insurance,associate_geography,geographic_unit_id,bigint,NO
+insurance,associate_geography,geo_role,character varying,NO
+insurance,associate_geography,valid_from,date,NO
+insurance,associate_geography,valid_to,date,YES
+insurance,associate_relationship,associate_relationship_id,bigint,NO
+insurance,associate_relationship,from_associate_id,bigint,NO
+insurance,associate_relationship,to_associate_id,bigint,NO
+insurance,associate_relationship,relationship_type,character varying,NO
+insurance,associate_relationship,valid_from,date,NO
+insurance,associate_relationship,valid_to,date,YES
+insurance,benefit_party_role,benefit_party_role_id,bigint,NO
+insurance,benefit_party_role,contract_benefit_id,bigint,NO
+insurance,benefit_party_role,party_id,bigint,NO
+insurance,benefit_party_role,role_code,character varying,NO
+insurance,benefit_party_role,valid_from,date,NO
+insurance,benefit_party_role,valid_to,date,YES
+insurance,billing_account,billing_account_id,bigint,NO
+insurance,billing_account,mailing_address_id,bigint,NO
+insurance,billing_account,responsible_account_id,bigint,YES
+insurance,billing_account,billing_name,character varying,NO
+insurance,billing_account,billing_reference,character varying,NO
+insurance,billing_route,billing_route_id,bigint,NO
+insurance,billing_route,account_id,bigint,NO
+insurance,billing_route,billing_account_id,bigint,NO
+insurance,billing_route,line_of_business_id,bigint,NO
+insurance,billing_route,employee_class,character varying,NO
+insurance,billing_route,valid_from,date,NO
+insurance,billing_route,valid_to,date,YES
+insurance,billing_service_agreement,billing_service_agreement_id,bigint,NO
+insurance,billing_service_agreement,client_account_id,bigint,NO
+insurance,billing_service_agreement,provider_account_id,bigint,NO
+insurance,billing_service_agreement,billing_account_id,bigint,NO
+insurance,billing_service_agreement,fee_amount,numeric,YES
+insurance,billing_service_agreement,currency_code,character varying,YES
+insurance,billing_service_agreement,fee_frequency,character varying,YES
+insurance,billing_service_agreement,valid_from,date,NO
+insurance,billing_service_agreement,valid_to,date,YES
+insurance,claim,claim_id,bigint,NO
+insurance,claim,contract_id,bigint,NO
+insurance,claim,claimant_party_id,bigint,NO
+insurance,claim,claim_number,character varying,NO
+insurance,claim,filed_on,date,NO
+insurance,claim,loss_date,date,NO
+insurance,claim,status_code,character varying,NO
+insurance,claim_benefit,claim_benefit_id,bigint,NO
+insurance,claim_benefit,claim_id,bigint,NO
+insurance,claim_benefit,contract_benefit_id,bigint,NO
+insurance,claim_benefit,decision_code,character varying,YES
+insurance,claim_benefit,approved_amount,numeric,YES
+insurance,claim_document,claim_document_id,bigint,NO
+insurance,claim_document,claim_id,bigint,NO
+insurance,claim_document,document_ref,character varying,NO
+insurance,claim_document,document_type,character varying,NO
+insurance,claim_document,received_on,date,NO
+insurance,claim_event,claim_event_id,bigint,NO
+insurance,claim_event,claim_id,bigint,NO
+insurance,claim_event,occurred_at,timestamp without time zone,NO
+insurance,claim_event,event_type,character varying,NO
+insurance,claim_event,notes,character varying,YES
+insurance,commission_allocation,commission_allocation_id,bigint,NO
+insurance,commission_allocation,contract_premium_id,bigint,NO
+insurance,commission_allocation,credited_associate_id,bigint,NO
+insurance,commission_allocation,allocation_role,character varying,NO
+insurance,commission_allocation,share_percent,numeric,NO
+insurance,commission_allocation,amount,numeric,NO
+insurance,commission_beneficiary,commission_beneficiary_id,bigint,NO
+insurance,commission_beneficiary,associate_id,bigint,NO
+insurance,commission_beneficiary,beneficiary_party_id,bigint,NO
+insurance,commission_beneficiary,share_percent,numeric,NO
+insurance,commission_beneficiary,valid_from,date,NO
+insurance,commission_beneficiary,valid_to,date,YES
+insurance,company,company_id,bigint,NO
+insurance,company,company_code,character varying,NO
+insurance,company,company_name,character varying,NO
+insurance,contract,contract_id,bigint,NO
+insurance,contract,company_id,bigint,NO
+insurance,contract,product_plan_id,bigint,NO
+insurance,contract,origin_account_id,bigint,YES
+insurance,contract,contract_number,character varying,NO
+insurance,contract,issued_on,date,NO
+insurance,contract,status,character varying,NO
+insurance,contract,billing_method,character varying,NO
+insurance,contract_agreement,contract_agreement_id,bigint,NO
+insurance,contract_agreement,contract_id,bigint,NO
+insurance,contract_agreement,agreement_type,character varying,NO
+insurance,contract_agreement,agreement_reference,character varying,NO
+insurance,contract_agreement,valid_from,date,NO
+insurance,contract_agreement,valid_to,date,YES
+insurance,contract_benefit,contract_benefit_id,bigint,NO
+insurance,contract_benefit,contract_id,bigint,NO
+insurance,contract_benefit,product_rider_id,bigint,YES
+insurance,contract_benefit,benefit_sequence,integer,NO
+insurance,contract_benefit,benefit_kind,character varying,NO
+insurance,contract_benefit,valid_from,date,NO
+insurance,contract_benefit,valid_to,date,YES
+insurance,contract_party_role,contract_party_role_id,bigint,NO
+insurance,contract_party_role,contract_id,bigint,NO
+insurance,contract_party_role,party_id,bigint,NO
+insurance,contract_party_role,role_code,character varying,NO
+insurance,contract_party_role,valid_from,date,NO
+insurance,contract_party_role,valid_to,date,YES
+insurance,contract_premium,contract_premium_id,bigint,NO
+insurance,contract_premium,contract_benefit_id,bigint,NO
+insurance,contract_premium,writer_manager_contract_id,bigint,NO
+insurance,contract_premium,premium_code,character varying,NO
+insurance,contract_premium,amount,numeric,NO
+insurance,contract_premium,currency_code,character varying,NO
+insurance,contract_premium,valid_from,date,NO
+insurance,contract_premium,valid_to,date,YES
+insurance,contract_status_event,contract_status_event_id,bigint,NO
+insurance,contract_status_event,contract_id,bigint,NO
+insurance,contract_status_event,effective_at,timestamp without time zone,NO
+insurance,contract_status_event,status_code,character varying,NO
+insurance,contract_status_event,reason_code,character varying,YES
+insurance,geographic_unit,geographic_unit_id,bigint,NO
+insurance,geographic_unit,parent_unit_id,bigint,YES
+insurance,geographic_unit,unit_code,character varying,NO
+insurance,geographic_unit,unit_name,character varying,NO
+insurance,geographic_unit,unit_type,character varying,NO
+insurance,geographic_unit,valid_from,date,NO
+insurance,geographic_unit,valid_to,date,YES
+insurance,invoice,invoice_id,bigint,NO
+insurance,invoice,billing_account_id,bigint,NO
+insurance,invoice,account_id,bigint,NO
+insurance,invoice,invoice_number,character varying,NO
+insurance,invoice,issued_on,date,NO
+insurance,invoice,due_on,date,NO
+insurance,invoice,currency_code,character varying,NO
+insurance,invoice_line,invoice_line_id,bigint,NO
+insurance,invoice_line,invoice_id,bigint,NO
+insurance,invoice_line,contract_premium_id,bigint,NO
+insurance,invoice_line,line_number,integer,NO
+insurance,invoice_line,billed_amount,numeric,NO
+insurance,license,license_id,bigint,NO
+insurance,license,associate_id,bigint,NO
+insurance,license,line_of_business_id,bigint,NO
+insurance,license,state_code,character varying,NO
+insurance,license,license_number,character varying,NO
+insurance,license,issued_on,date,NO
+insurance,license,expires_on,date,YES
+insurance,line_of_business,line_of_business_id,bigint,NO
+insurance,line_of_business,line_code,character varying,NO
+insurance,line_of_business,name,character varying,NO
+insurance,manager_contract,manager_contract_id,bigint,NO
+insurance,manager_contract,writing_number_id,bigint,NO
+insurance,manager_contract,sit_code,character varying,NO
+insurance,manager_contract,jurisdiction_state,character varying,NO
+insurance,manager_contract,valid_from,date,NO
+insurance,manager_contract,valid_to,date,YES
+insurance,manager_upline,manager_upline_id,bigint,NO
+insurance,manager_upline,manager_contract_id,bigint,NO
+insurance,manager_upline,upline_associate_id,bigint,NO
+insurance,manager_upline,level_code,character varying,NO
+insurance,party,party_id,bigint,NO
+insurance,party,party_kind,character varying,NO
+insurance,party,display_name,character varying,NO
+insurance,party_address,party_address_id,bigint,NO
+insurance,party_address,party_id,bigint,NO
+insurance,party_address,address_id,bigint,NO
+insurance,party_address,address_use,character varying,NO
+insurance,party_address,valid_from,date,NO
+insurance,party_address,valid_to,date,YES
+insurance,party_alias,party_alias_id,bigint,NO
+insurance,party_alias,party_id,bigint,NO
+insurance,party_alias,source_system,character varying,NO
+insurance,party_alias,source_row_key,character varying,NO
+insurance,party_alias,original_payload,text,NO
+insurance,party_relationship,party_relationship_id,bigint,NO
+insurance,party_relationship,from_party_id,bigint,NO
+insurance,party_relationship,to_party_id,bigint,NO
+insurance,party_relationship,relationship_type,character varying,NO
+insurance,party_relationship,valid_from,date,NO
+insurance,party_relationship,valid_to,date,YES
+insurance,payment,payment_id,bigint,NO
+insurance,payment,payer_party_id,bigint,NO
+insurance,payment,payment_reference,character varying,NO
+insurance,payment,received_on,date,NO
+insurance,payment,amount,numeric,NO
+insurance,payment,currency_code,character varying,NO
+insurance,payment,method_code,character varying,NO
+insurance,payment_application,payment_application_id,bigint,NO
+insurance,payment_application,payment_id,bigint,NO
+insurance,payment_application,invoice_id,bigint,NO
+insurance,payment_application,applied_amount,numeric,NO
+insurance,payment_application,applied_at,timestamp without time zone,NO
+insurance,person,party_id,bigint,NO
+insurance,person,given_name,character varying,NO
+insurance,person,family_name,character varying,NO
+insurance,person,birth_date,date,YES
+insurance,person,preferred_language,character varying,YES
+insurance,product_guideline,product_guideline_id,bigint,NO
+insurance,product_guideline,product_plan_id,bigint,NO
+insurance,product_guideline,product_rider_id,bigint,YES
+insurance,product_guideline,guideline_code,character varying,NO
+insurance,product_guideline,description,character varying,NO
+insurance,product_guideline,valid_from,date,NO
+insurance,product_guideline,valid_to,date,YES
+insurance,product_plan,product_plan_id,bigint,NO
+insurance,product_plan,product_series_id,bigint,NO
+insurance,product_plan,plan_code,character varying,NO
+insurance,product_plan,plan_name,character varying,NO
+insurance,product_plan,ratebook_ref,character varying,YES
+insurance,product_plan,valid_from,date,NO
+insurance,product_plan,valid_to,date,YES
+insurance,product_rider,product_rider_id,bigint,NO
+insurance,product_rider,product_plan_id,bigint,NO
+insurance,product_rider,rider_code,character varying,NO
+insurance,product_rider,description,character varying,NO
+insurance,product_rider,ratebook_ref,character varying,YES
+insurance,product_series,product_series_id,bigint,NO
+insurance,product_series,line_of_business_id,bigint,NO
+insurance,product_series,series_code,character varying,NO
+insurance,product_series,name,character varying,NO
+insurance,production_credit,production_credit_id,bigint,NO
+insurance,production_credit,contract_premium_id,bigint,NO
+insurance,production_credit,geographic_unit_id,bigint,NO
+insurance,production_credit,share_percent,numeric,NO
+insurance,underwriting_review,underwriting_review_id,bigint,NO
+insurance,underwriting_review,contract_id,bigint,NO
+insurance,underwriting_review,reviewer_person_id,bigint,NO
+insurance,underwriting_review,reviewed_at,timestamp without time zone,NO
+insurance,underwriting_review,decision,character varying,NO
+insurance,underwriting_review,reference,character varying,YES
+insurance,writing_authorization,writing_authorization_id,bigint,NO
+insurance,writing_authorization,writing_number_id,bigint,NO
+insurance,writing_authorization,license_id,bigint,NO
+insurance,writing_authorization,valid_from,date,NO
+insurance,writing_authorization,valid_to,date,YES
+insurance,writing_number,writing_number_id,bigint,NO
+insurance,writing_number,associate_id,bigint,NO
+insurance,writing_number,company_id,bigint,NO
+insurance,writing_number,number_code,character varying,NO
+insurance,writing_number,issued_on,date,NO
+insurance,writing_number,terminated_on,date,YES
+lake,account_geography,account_id,bigint,NO
+lake,account_geography,geo_id,text,NO
+lake,account_geography,valid_from,date,NO
+lake,account_geography,valid_to,date,YES
+lake,account_geography,mapping_basis,text,NO
+lake,asset_lineage,parent_asset_id,bigint,NO
+lake,asset_lineage,child_asset_id,bigint,NO
+lake,asset_lineage,transformation,text,NO
+lake,claim_document_asset,claim_document_id,bigint,NO
+lake,claim_document_asset,asset_id,bigint,NO
+lake,claim_document_asset,relation_notes,text,NO
+lake,data_asset,asset_id,bigint,NO
+lake,data_asset,dataset_id,bigint,NO
+lake,data_asset,bucket_name,text,NO
+lake,data_asset,object_path,text,NO
+lake,data_asset,zone,text,NO
+lake,data_asset,media_type,text,NO
+lake,data_asset,sha256,character,NO
+lake,data_asset,byte_size,bigint,NO
+lake,data_asset,retrieved_at,timestamp with time zone,NO
+lake,data_asset,source_url,text,YES
+lake,data_asset,is_synthetic,boolean,NO
+lake,data_asset,upload_status,text,NO
+lake,data_source,source_id,bigint,NO
+lake,data_source,source_code,text,NO
+lake,data_source,publisher,text,NO
+lake,data_source,landing_url,text,NO
+lake,data_source,usage_notes,text,NO
+lake,dataset,dataset_id,bigint,NO
+lake,dataset,source_id,bigint,NO
+lake,dataset,dataset_code,text,NO
+lake,dataset,version_label,text,NO
+lake,dataset,title,text,NO
+lake,dataset,grain_description,text,NO
+lake,dataset,temporal_notes,text,NO
+lake,dataset,limitations,text,NO
+lake,dataset_document,dataset_id,bigint,NO
+lake,dataset_document,asset_id,bigint,NO
+lake,dataset_document,document_role,text,NO
+lake,geography,geo_id,text,NO
+lake,geography,geo_level,text,NO
+lake,geography,state_fips,character,NO
+lake,geography,county_fips,character,YES
+lake,geography,state_abbr,character,NO
+lake,geography,geo_name,text,NO
+lake,geography,parent_geo_id,text,YES
+lake,indicator,indicator_id,text,NO
+lake,indicator,source_id,bigint,NO
+lake,indicator,source_code,text,NO
+lake,indicator,label,text,NO
+lake,indicator,topic,text,NO
+lake,indicator,unit,text,NO
+lake,indicator,definition_notes,text,NO
+lake,ingestion_run,run_id,bigint,NO
+lake,ingestion_run,asset_id,bigint,NO
+lake,ingestion_run,started_at,timestamp with time zone,NO
+lake,ingestion_run,completed_at,timestamp with time zone,YES
+lake,ingestion_run,status,text,NO
+lake,ingestion_run,rows_read,integer,NO
+lake,ingestion_run,rows_loaded,integer,NO
+lake,ingestion_run,processing_notes,text,NO
+lake,observation,observation_id,bigint,NO
+lake,observation,dataset_id,bigint,NO
+lake,observation,asset_id,bigint,NO
+lake,observation,source_row_key,text,NO
+lake,observation,indicator_id,text,NO
+lake,observation,geo_id,text,NO
+lake,observation,period_start,smallint,NO
+lake,observation,period_end,smallint,NO
+lake,observation,estimate_type,text,NO
+lake,observation,population_group,text,NO
+lake,observation,value,numeric,YES
+lake,observation,lower_ci,numeric,YES
+lake,observation,upper_ci,numeric,YES
+lake,observation,quality_note,text,YES
+lake,product_dataset,product_plan_id,bigint,NO
+lake,product_dataset,dataset_id,bigint,NO
+lake,product_dataset,intended_use,text,NO
+p3,document,document_id,text,NO
+p3,document,source_url,text,NO
+p3,document,title,text,NO
+p3,document,body_text,text,NO
+p3,document,source_sha256,character,NO
+p3,document,source_kind,text,NO
+p3,document,weak_label,text,YES
+p3,document,source_group,text,NO
+p3,document,retrieved_at,timestamp with time zone,NO
+p3,document,raw_locator,text,NO
+p3,document_feature,model_id,text,NO
+p3,document_feature,document_id,text,NO
+p3,document_feature,term_id,integer,NO
+p3,document_feature,tfidf,double precision,NO
+p3,document_prediction,model_id,text,NO
+p3,document_prediction,document_id,text,NO
+p3,document_prediction,predicted_label,text,NO
+p3,document_prediction,uncalibrated_probability,double precision,NO
+p3,document_prediction,review_required,boolean,NO
+p3,document_prediction,scored_at,timestamp with time zone,NO
+p3,linear_scores,model_id,text,YES
+p3,linear_scores,document_id,text,YES
+p3,linear_scores,class_label,text,YES
+p3,linear_scores,logit,double precision,YES
+p3,model_class,model_id,text,NO
+p3,model_class,class_label,text,NO
+p3,model_class,intercept,double precision,NO
+p3,model_coefficient,model_id,text,NO
+p3,model_coefficient,term_id,integer,NO
+p3,model_coefficient,class_label,text,NO
+p3,model_coefficient,weight,double precision,NO
+p3,model_run,model_id,text,NO
+p3,model_run,algorithm,text,NO
+p3,model_run,fit_scope,text,NO
+p3,model_run,parameters,jsonb,NO
+p3,model_run,evaluation,jsonb,NO
+p3,model_run,artifact_sha256,character,NO
+p3,model_run,created_at,timestamp with time zone,NO
+p3,product_research_run,product_plan_id,bigint,NO
+p3,product_research_run,model_id,text,NO
+p3,product_research_run,intended_use,text,NO
+p3,product_research_run,review_status,text,NO
+p3,scored_documents,model_id,text,YES
+p3,scored_documents,document_id,text,YES
+p3,scored_documents,predicted_label,text,YES
+p3,scored_documents,probability,double precision,YES
+p3,scored_documents,review_required,boolean,YES

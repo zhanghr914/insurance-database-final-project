@@ -1,0 +1,152 @@
+[
+  {
+    "table": "p3.document",
+    "name": "document_body_text_check",
+    "kind": "c",
+    "definition": "CHECK ((length(body_text) > 0))"
+  },
+  {
+    "table": "p3.document",
+    "name": "document_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (document_id)"
+  },
+  {
+    "table": "p3.document",
+    "name": "document_source_kind_check",
+    "kind": "c",
+    "definition": "CHECK ((source_kind = ANY (ARRAY['cdc_article'::text, 'part2_pdf_page'::text])))"
+  },
+  {
+    "table": "p3.document",
+    "name": "document_source_sha256_check",
+    "kind": "c",
+    "definition": "CHECK ((source_sha256 ~ '^[a-f0-9]{64}$'::text))"
+  },
+  {
+    "table": "p3.document",
+    "name": "document_weak_label_check",
+    "kind": "c",
+    "definition": "CHECK (((weak_label IS NULL) OR (weak_label = ANY (ARRAY['diabetes'::text, 'respiratory'::text, 'lifestyle'::text]))))"
+  },
+  {
+    "table": "p3.document_feature",
+    "name": "document_feature_document_id_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (document_id) REFERENCES p3.document(document_id)"
+  },
+  {
+    "table": "p3.document_feature",
+    "name": "document_feature_model_id_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (model_id) REFERENCES p3.model_run(model_id)"
+  },
+  {
+    "table": "p3.document_feature",
+    "name": "document_feature_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (model_id, document_id, term_id)"
+  },
+  {
+    "table": "p3.document_feature",
+    "name": "document_feature_term_id_check",
+    "kind": "c",
+    "definition": "CHECK ((term_id >= 0))"
+  },
+  {
+    "table": "p3.document_feature",
+    "name": "document_feature_tfidf_check",
+    "kind": "c",
+    "definition": "CHECK (((tfidf >= (0)::double precision) AND (tfidf <= (1)::double precision)))"
+  },
+  {
+    "table": "p3.document_prediction",
+    "name": "document_prediction_document_id_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (document_id) REFERENCES p3.document(document_id)"
+  },
+  {
+    "table": "p3.document_prediction",
+    "name": "document_prediction_model_id_predicted_label_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (model_id, predicted_label) REFERENCES p3.model_class(model_id, class_label)"
+  },
+  {
+    "table": "p3.document_prediction",
+    "name": "document_prediction_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (model_id, document_id)"
+  },
+  {
+    "table": "p3.document_prediction",
+    "name": "document_prediction_uncalibrated_probability_check",
+    "kind": "c",
+    "definition": "CHECK (((uncalibrated_probability >= (0)::double precision) AND (uncalibrated_probability <= (1)::double precision)))"
+  },
+  {
+    "table": "p3.model_class",
+    "name": "model_class_model_id_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (model_id) REFERENCES p3.model_run(model_id)"
+  },
+  {
+    "table": "p3.model_class",
+    "name": "model_class_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (model_id, class_label)"
+  },
+  {
+    "table": "p3.model_coefficient",
+    "name": "model_coefficient_model_id_class_label_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (model_id, class_label) REFERENCES p3.model_class(model_id, class_label)"
+  },
+  {
+    "table": "p3.model_coefficient",
+    "name": "model_coefficient_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (model_id, term_id, class_label)"
+  },
+  {
+    "table": "p3.model_coefficient",
+    "name": "model_coefficient_term_id_check",
+    "kind": "c",
+    "definition": "CHECK ((term_id >= 0))"
+  },
+  {
+    "table": "p3.model_run",
+    "name": "model_run_artifact_sha256_check",
+    "kind": "c",
+    "definition": "CHECK ((artifact_sha256 ~ '^[a-f0-9]{64}$'::text))"
+  },
+  {
+    "table": "p3.model_run",
+    "name": "model_run_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (model_id)"
+  },
+  {
+    "table": "p3.product_research_run",
+    "name": "product_research_run_model_id_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (model_id) REFERENCES p3.model_run(model_id)"
+  },
+  {
+    "table": "p3.product_research_run",
+    "name": "product_research_run_pkey",
+    "kind": "p",
+    "definition": "PRIMARY KEY (product_plan_id, model_id)"
+  },
+  {
+    "table": "p3.product_research_run",
+    "name": "product_research_run_product_plan_id_fkey",
+    "kind": "f",
+    "definition": "FOREIGN KEY (product_plan_id) REFERENCES insurance.product_plan(product_plan_id)"
+  },
+  {
+    "table": "p3.product_research_run",
+    "name": "product_research_run_review_status_check",
+    "kind": "c",
+    "definition": "CHECK ((review_status = ANY (ARRAY['research_only'::text, 'reviewed'::text])))"
+  }
+]
