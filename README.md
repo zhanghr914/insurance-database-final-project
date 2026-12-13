@@ -39,12 +39,13 @@ The installer is incremental: it retains inherited schemas, adds p4, and seeds m
 5. Operator → Data & models: refresh a CDC URL or register ≥30 words of source text. The worker preserves versions, classifies, and checks the eligible training snapshot. Analyst-verified labels or changes to eligible source text trigger retraining, a frozen-holdout regression gate and activation if accepted.
 6. Test repeat requests, expired/old offers, payment failure and invalid roles. See `tests/test_workflows.py`, JUnit evidence and the runbook for the tested alternatives.
 
-For deterministic source replay, use the frozen `parts/part3/lake/curated/documents.json` texts with stable source URLs. Do not present edited test prose as newly observed CDC material. `public_sources.json` configures a bounded ten-minute refresh; `scripts/refresh_sources.py` runs an immediate real refresh. A normal `worker.py --once` drains queued work without scheduling new source polls.
+For deterministic source replay, use the frozen `part4_support/model/documents.json` texts with stable source URLs. Do not present edited test prose as newly observed CDC material. `public_sources.json` configures a bounded ten-minute refresh; `scripts/refresh_sources.py` runs an immediate real refresh. A normal `worker.py --once` drains queued work without scheduling new source polls.
 
 ## Repository contents
 
 - `app/`: authenticated Flask interface, SQLAlchemy entities and reflected inherited insurance ORM, business transactions, pipeline.
-- `parts/part1`, `parts/part2`, `parts/part3`: final inherited artifacts and original engineering evidence; stage-specific READMEs retain their historical scope.
+- `parts/part1`, `parts/part2`, `parts/part3`: exactly the 3, 17 and 5 original files supplied in the three submitted ZIPs. Original bytes are unchanged; only the Part I/II ZIP wrapper folders are omitted.
+- `part4_support/`: 11 extracted runtime inputs used by Part IV, with provenance explained in its README. These are integration support files, not extra original Part II/III submissions.
 - `migrations/`: standalone Part IV DDL and role/integrity migration; ORM remains the schema source.
 - `scripts/`: setup, WSGI server, worker, live refresh, verification, report generation and backup demonstration.
 - `tests/`: PostgreSQL integration, HTTP permissions, source versioning and model lifecycle checks.
@@ -75,6 +76,6 @@ The model predicts **document topics**, not disease or insurance risk. Weak labe
 
 ## GitHub and final submission
 
-Public software repository: [zhanghr914/insurance-database-final-project](https://github.com/zhanghr914/insurance-database-final-project). The repository includes final Parts I–IV, the Word/PDF report, trained models, source data and verification evidence. An unauthenticated clone matched all 364 initially published files byte for byte; see `evidence/github_publication.json`.
+Public software repository: [zhanghr914/insurance-database-final-project](https://github.com/zhanghr914/insurance-database-final-project). The repository includes final Parts I–IV, the Word/PDF report, trained models, source data and verification evidence. Original Parts I–III are verified against the user-supplied ZIPs in `evidence/original_parts_verification.json`. See `evidence/github_publication.json` for publication verification.
 
 The final Word report contains the real repository URL. The local submission ZIP remains named `zhang_wang_final-project_fa26.zip`. Review the report and submit the ZIP through Brightspace; no Brightspace submission has been made automatically.
