@@ -1,0 +1,74 @@
+[
+  {
+    "path": "raw/cdi_2019_2022.json",
+    "url": "https://data.cdc.gov/resource/hksd-2xuw.json?%24where=locationabbr+in+%28%27NY%27%2C%27GA%27%2C%27AL%27%29+AND+yearstart+between+%272019%27+and+%272022%27+AND+questionid+in+%28%27DIA01%27%2C%27COPD01%27%2C%27AST02%27%2C%27NPW14%27%2C%27NPW06%27%2C%27TOB04%27%2C%27MEN02%27%29+AND+stratificationid1%3D%27OVR%27+AND+datavaluetypeid+in+%28%27CRDPREV%27%2C%27AGEADJPREV%27%29&%24order=locationid%2Cyearstart%2Cquestionid%2Cdatavaluetypeid&%24limit=5000",
+    "source": "CDC CDI",
+    "format": "Structured observations in JSON",
+    "scope": "Selected states and seven chronic disease or risk indicators; overall adult estimates; crude and age adjusted retained separately.",
+    "retrieved_at": "2026-11-18T21:32:30.819859+00:00",
+    "bytes": 106305,
+    "sha256": "081c9e02f220ae862f84ef25788fce7b8d33d20fbc03945fc8474516b92619a0",
+    "content_type": "application/json;charset=utf-8",
+    "http_last_modified": "Thu, 04 Jun 2026 20:34:46 GMT"
+  },
+  {
+    "path": "metadata/cdi_source_metadata.json",
+    "url": "https://data.cdc.gov/api/views/hksd-2xuw.json",
+    "source": "CDC CDI",
+    "format": "JSON metadata",
+    "scope": "Source definitions and dataset metadata.",
+    "retrieved_at": "2026-11-18T21:32:27.001775+00:00",
+    "bytes": 49531,
+    "sha256": "04fef7a69f2ccb40ad20cc9ee1e12c8976e8e4e36d2a77174f4007d2af31ca16",
+    "content_type": "application/json; charset=utf-8",
+    "http_last_modified": ""
+  },
+  {
+    "path": "raw/svi2022_Alabama_county.csv",
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/Alabama_county.csv",
+    "source": "CDC ATSDR SVI",
+    "format": "Structured CSV",
+    "scope": "All counties in this state; nationally contextualized interpretation must follow the source ranking universe.",
+    "retrieved_at": "2026-11-18T21:32:22.785716+00:00",
+    "bytes": 50699,
+    "sha256": "a827af87a548eff6b8b8ccd7db060fc0036c17a92cdfc43ef2296d283f482d51",
+    "content_type": "application/octet-stream",
+    "http_last_modified": "Mon, 25 Nov 2024 19:49:36 GMT"
+  },
+  {
+    "path": "raw/svi2022_Georgia_county.csv",
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/Georgia_county.csv",
+    "source": "CDC ATSDR SVI",
+    "format": "Structured CSV",
+    "scope": "All counties in this state; nationally contextualized interpretation must follow the source ranking universe.",
+    "retrieved_at": "2026-11-18T21:32:22.798964+00:00",
+    "bytes": 117817,
+    "sha256": "84cc93bf7c95fe6a46fff3d97a7448249ad7d29aab91cc954d5eb2b4ec432972",
+    "content_type": "application/octet-stream",
+    "http_last_modified": "Mon, 25 Nov 2024 19:51:45 GMT"
+  },
+  {
+    "path": "raw/svi2022_NewYork_county.csv",
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/NewYork_county.csv",
+    "source": "CDC ATSDR SVI",
+    "format": "Structured CSV",
+    "scope": "All counties in this state; nationally contextualized interpretation must follow the source ranking universe.",
+    "retrieved_at": "2026-11-18T21:32:22.827251+00:00",
+    "bytes": 48258,
+    "sha256": "be9f75e46a4ead939aacc4af91de805417e129add332df4846619b110370be23",
+    "content_type": "application/octet-stream",
+    "http_last_modified": "Mon, 25 Nov 2024 19:56:17 GMT"
+  },
+  {
+    "path": "documents/svi2022_documentation.pdf",
+    "url": "https://svi.cdc.gov/map/data/docs/SVI2022Documentation_5.17.2024.pdf",
+    "source": "CDC ATSDR SVI",
+    "format": "Unstructured PDF documentation",
+    "scope": "SVI variable definitions, missing values, ranking and ACS period.",
+    "retrieved_at": "2026-11-18T21:32:22.866346+00:00",
+    "bytes": 537338,
+    "sha256": "6c4624626626fb5e9d614647a0020ad8d08474b43673256ef38e04f8b6fb0051",
+    "content_type": "application/pdf",
+    "http_last_modified": "Fri, 17 May 2024 19:45:14 GMT"
+  }
+]
