@@ -1,0 +1,16 @@
+[
+  {
+    "job_id": 3,
+    "status": "succeeded",
+    "result": {
+      "document_id": 54,
+      "created": true,
+      "retrained": true,
+      "model_id": "cdc-topic-d6a1e8e2cb9f9ab8",
+      "accepted": true,
+      "macro_f1": 1.0,
+      "scored": 53
+    },
+    "error": null
+  }
+]
