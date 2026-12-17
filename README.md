@@ -6,7 +6,7 @@ Hengrui Zhang and Boyu Wang · CSCI-GA.2433-001 · Part IV, Fall 2026
 
 The verified app is available at http://127.0.0.1:5084 while its server is running. The companion `StartPart4.command` in the output directory starts the local database, installer, WSGI server and worker using the prepared environment. Stop an existing app on port 5084 before starting another copy. The script preserves the database. On this prepared computer it also selects `work/live_runtime`, keeping generated runtime files outside the delivery directory; when running commands manually here, set `RUNTIME_DIR` to that directory. On a new computer, runtime files are generated locally in `runtime/`.
 
-## Quick start on a new computer (Python 3.12 and Docker Desktop)
+## macOS and Linux setup (Python 3.12 and Docker Desktop)
 
 Run from this repository directory. Ports bind to loopback. The Compose database uses local demonstration trust authentication; do not expose it to a shared network or use it for real customer data.
 
@@ -23,6 +23,34 @@ In a second terminal:
 ```bash
 .venv/bin/python scripts/worker.py
 ```
+
+## Windows setup and one-click startup
+
+Install Python 3.12 with the Python launcher, and install Docker Desktop. Start Docker Desktop in Linux containers mode before launching the project. Extract the entire submission ZIP to a writable local folder; do not run files from inside the ZIP. Use a Windows-created virtual environment; do not copy a macOS `.venv` folder.
+
+For one-click startup, open `insurance-final-project` and double-click `StartPart4.bat`. The script changes to its own project folder, checks Docker and Python 3.12, creates `.venv` when needed, installs the requirements on first setup or when required imports are missing, then starts the existing database installer, web server and background worker through `scripts/start_local.py`. First setup requires Internet access for dependencies and the PostgreSQL image. Later runs reuse the virtual environment and database. Keep the console open and browse to http://127.0.0.1:5084. Press Ctrl+C to stop the app and worker; the database is retained. Stop another app instance on port 5084 before starting a new one.
+
+Alternatively, open PowerShell in `insurance-final-project` and run:
+
+```powershell
+docker compose up -d db
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/bootstrap.py
+.\.venv\Scripts\python.exe scripts/serve.py
+```
+
+In a second PowerShell window in the same project folder:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/worker.py
+```
+
+These commands call the virtual-environment executable directly, so PowerShell activation is unnecessary. If `py` is unavailable but `python --version` reports Python 3.12, use `python -m venv .venv` instead. If an existing `.venv` uses another Python version, rename that environment and create a new one with Python 3.12. If the script reports missing Docker or a stopped engine, install/start Docker Desktop, reopen the terminal, and retry.
+
+The Windows batch entry point is supplied for Windows; this project was tested on macOS, not on a Windows machine. The existing `StartPart4.command` remains the macOS entry point supplied beside the project folder in the submission ZIP.
+
+## Local demonstration accounts and database setup
 
 Open http://127.0.0.1:5084. Local fixture accounts are `customer`, `analyst`, `approver`, `underwriter`, `operator`; the fixture password is `CourseDemo!2026` unless `DEMO_PASSWORD` was set **before bootstrap**. These are deliberately documented local sample credentials. The generated session signing secret stays in ignored `runtime/.session_secret` and is not distributed.
 
@@ -41,6 +69,7 @@ For deterministic source replay, use the frozen texts embedded in `parts/part3/M
 
 ## Repository contents
 
+- `StartPart4.bat`: Windows one-click setup and startup; the ZIP also provides the macOS `StartPart4.command` launcher.
 - `app/`: authenticated Flask interface, SQLAlchemy entities and reflected inherited insurance ORM, business transactions, pipeline.
 - `parts/part1`, `parts/part2`, `parts/part3`: exactly the 3, 17 and 5 original files supplied in the three submitted ZIPs. Original bytes are unchanged; only the Part I/II ZIP wrapper folders are omitted.
 - `migrations/`: standalone Part IV DDL and role/integrity migration; ORM remains the schema source.
@@ -63,11 +92,34 @@ DATABASE_URL=postgresql+psycopg://p4_app@127.0.0.1:55439/insurance_final_test \
 .venv/bin/python -m pytest tests -q --junitxml=evidence/tests.xml
 ```
 
+On Windows, use PowerShell from the project folder:
+
+```powershell
+docker compose exec db createdb -U postgres insurance_final_test
+$env:ADMIN_DATABASE_URL = "postgresql+psycopg://postgres@127.0.0.1:55439/insurance_final_test"
+$env:DATABASE_URL = "postgresql+psycopg://p4_app@127.0.0.1:55439/insurance_final_test"
+.\.venv\Scripts\python.exe scripts/bootstrap.py
+.\.venv\Scripts\python.exe -m pytest tests -q --junitxml=evidence/tests.xml
+Remove-Item Env:ADMIN_DATABASE_URL
+Remove-Item Env:DATABASE_URL
+```
+
 The test suite refuses a non-test database. It performs real PostgreSQL commits for concurrency/job tests; treat the entire test database as disposable. `scripts/verify_and_benchmark.py` measures the actual research-page query count and a separate 100,000-row synthetic queue in p4bench. Local timings are not cloud latency or measured business savings.
 
 ## Restore the recorded demonstration and interpret results
 
 To restore the recorded demo to a new disposable local database, run `python scripts/restore_snapshot.py insurance_demo_restore --runtime-dir runtime_restored` after the PostgreSQL container is running. The command opens demo_snapshot/demo_backup.zip and verifies every packaged database/model/source hash, refuses existing destinations, creates required local roles, restores the dump and copies the referenced files. It prints the connection/runtime variables for launching that restored copy. Do not run bootstrap over a restored snapshot. Where the backup manifest specifies `archive_encoding: base64`, the restore script decodes the archived bytes before verifying the original hash and restoring the source file.
+
+On Windows, run the restore command from PowerShell in the project folder:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/restore_snapshot.py insurance_demo_restore --runtime-dir runtime_restored
+$env:DATABASE_URL = "postgresql+psycopg://p4_app@127.0.0.1:55439/insurance_demo_restore"
+$env:RUNTIME_DIR = (Resolve-Path runtime_restored).Path
+.\.venv\Scripts\python.exe scripts/serve.py
+```
+
+To run the worker against that restored copy, set the same two environment variables in a second PowerShell window and run `.\.venv\Scripts\python.exe scripts/worker.py`. Do not use the bootstrap installer or one-click launcher to start a restored snapshot. Use a dedicated terminal for recovery; closing it discards these environment-variable overrides.
 
 The model predicts **document topics**, not disease or insurance risk. Weak labels and the small frozen eleven-document holdout limit conclusions. Repeated holdout checks in Part IV are regression gates, not new independent accuracy claims. All product publications need human review. A new or zero-vocabulary text always requires review; methodology pages are not assigned a valid medical topic. Prices do not depend on classifier probabilities.
 
