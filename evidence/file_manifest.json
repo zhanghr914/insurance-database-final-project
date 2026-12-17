@@ -16,8 +16,13 @@
   },
   {
     "path": "README.md",
-    "bytes": 13630,
-    "sha256": "b499a68d47ceb8f315a5b4cdb3c4881a410b711b937c2c216d0670cc50ec8831"
+    "bytes": 17230,
+    "sha256": "b077a9526ced531538d32537383570ae2eb9a4ea8b1793b1cdcd439f323678e4"
+  },
+  {
+    "path": "StartPart4.bat",
+    "bytes": 2234,
+    "sha256": "fd5d6b7cd60671ece6dc25358d957c43cd57450caaccba1cb1bec45630395c0c"
   },
   {
     "path": "app/__init__.py",
@@ -136,8 +141,8 @@
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 77531,
-    "sha256": "8b27f82099dbe4001433a77806ca0a0f41fb85d31693b2e179add92497a34bf5"
+    "bytes": 78425,
+    "sha256": "260760249353f0c0ffa1209b85efa0ea4616021c47a984637570651a642b4395"
   },
   {
     "path": "migrations/01_part4_schema.sql",

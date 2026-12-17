@@ -2012,7 +2012,7 @@
       "caches"
     ],
     "remaining": null,
-    "layout": "67 project files: 25 unchanged original submission files and 42 Part IV related files. Original Part III SQL, model bundle and embedded training data are reused directly; no part4_support folder. Diagrams embedded in Word; use cases/checklist in README; English visible text and filenames; no report footnotes."
+    "layout": "68 project files: 25 unchanged original submission files and 43 Part IV related files. Original Part III SQL, model bundle and embedded training data are reused directly; no part4_support folder. Diagrams embedded in Word; use cases/checklist in README; English visible text and filenames; no report footnotes."
   },
   "compact_validation": {
     "fresh_database": "insurance_original_model_test",
@@ -2082,8 +2082,8 @@
       "2.5": "Actual embedded screenshots, two-query research page, measured plans and ORM optimization; Word sections 6, 9 and 10.",
       "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
     },
-    "delivery_project_files": 67,
-    "part4_related_files": 42,
+    "delivery_project_files": 68,
+    "part4_related_files": 43,
     "final_zip_requirement_audit": {
       "source": "Final ZIP extracted into an independent work directory; tests executed from extracted code.",
       "fresh_database": "insurance_direct_zip_test",
@@ -2216,5 +2216,25 @@
       "report_no_footnotes": "passed",
       "report_pages_visually_reviewed": 13
     }
+  },
+  "windows_startup": {
+    "added_on": "2026-12-17",
+    "launcher": "StartPart4.bat",
+    "location": "repository root",
+    "prerequisites": [
+      "Python 3.12",
+      "Docker Desktop running Linux containers"
+    ],
+    "behavior": "Checks Docker/Python, creates Windows virtual environment, installs missing dependencies, calls unchanged scripts/start_local.py. Existing local database is retained.",
+    "validation": {
+      "ascii_crlf": "passed",
+      "batch_label_targets": "passed",
+      "embedded_python_syntax": "passed",
+      "quoted_script_relative_paths": "passed",
+      "windows_machine_execution": "not performed; macOS host only",
+      "mac_launcher_unchanged": true,
+      "existing_business_use_cases_and_requirements_table_unchanged": true
+    },
+    "readme": "English Windows setup, manual PowerShell commands, test commands, and snapshot recovery commands."
   }
 }
