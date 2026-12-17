@@ -16,8 +16,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 17230,
-    "sha256": "b077a9526ced531538d32537383570ae2eb9a4ea8b1793b1cdcd439f323678e4"
+    "bytes": 17535,
+    "sha256": "88084561718835e4d78d169f2c3f43c650720bdc7222d6d0e1b043c18064fefd"
   },
   {
     "path": "StartPart4.bat",
@@ -141,8 +141,8 @@
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 78425,
-    "sha256": "260760249353f0c0ffa1209b85efa0ea4616021c47a984637570651a642b4395"
+    "bytes": 79799,
+    "sha256": "74752cf9670c3cebe7a1b4335558fdd36238d1cba478f013ad5cb1417c34b430"
   },
   {
     "path": "migrations/01_part4_schema.sql",

@@ -2233,8 +2233,24 @@
       "quoted_script_relative_paths": "passed",
       "windows_machine_execution": "not performed; macOS host only",
       "mac_launcher_unchanged": true,
-      "existing_business_use_cases_and_requirements_table_unchanged": true
+      "existing_business_use_cases_and_requirements_table_unchanged": true,
+      "windows_x64_python312_binary_dependency_resolution": "passed; Windows-only colorama checked separately",
+      "readme_database_readiness": "Both manual setup commands use docker compose up -d --wait db; shared launcher retains explicit readiness retry."
     },
     "readme": "English Windows setup, manual PowerShell commands, test commands, and snapshot recovery commands."
+  },
+  "platform_final_review": {
+    "date": "2026-12-17",
+    "fresh_database": "insurance_platform_review_test",
+    "integration_tests_passed": 29,
+    "mac_extracted_launcher": "Actual StartPart4.command executed; database/installer/server/worker started; /health and five role pages returned HTTP 200; shutdown completed.",
+    "windows_batch": "ASCII/CRLF, label targets, embedded Python syntax, quoted relative paths, version and dependency checks reviewed.",
+    "windows_dependency_resolution": "Pinned requirements resolved to Windows x64/CPython 3.12 compatible wheels without installing or running them; host-marker Windows-only colorama checked separately.",
+    "windows_machine_execution": "Not performed; macOS host only.",
+    "readme_setup": "macOS/Linux shell and Windows PowerShell setup, worker, tests and restore commands retained; database readiness wait added to both setup examples.",
+    "requirements_2_1_to_2_6": "All six retained; original requirements table and nine detailed use cases unchanged.",
+    "project_files": 68,
+    "original_files": 25,
+    "part4_related_files": 43
   }
 }
