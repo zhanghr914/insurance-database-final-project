@@ -19,17 +19,36 @@ insurance-final-project/
 
 Double-click the launcher for your operating system. Both scripts locate the adjacent project folder automatically. For a GitHub clone or downloaded GitHub ZIP, both launchers are in the repository root alongside this README; they also support that layout. On macOS in a GitHub checkout, use `zsh ./StartPart4.command` so no executable-permission change is required. Run the manual commands below from the folder containing this README and `requirements.txt`.
 
+## Supported Python versions
+
+Use ordinary CPython **3.11, 3.12, 3.13 or 3.14**. Each version was tested in an isolated macOS environment with a fresh PostgreSQL database, all 29 integration tests, the actual outer Mac launcher and all five authenticated roles.
+
+| Python tested | Integration tests | Original and backup models | Mac startup / five roles |
+|---|---|---|---|
+| 3.11.18 | 29 passed | 6 pipelines; predictions match the 3.12 baseline | Passed |
+| 3.12.16 | 29 passed | 6 pipelines; baseline | Passed |
+| 3.13.15 | 29 passed | 6 pipelines; predictions match the 3.12 baseline | Passed |
+| 3.14.11 | 29 passed | 6 pipelines; predictions match the 3.12 baseline | Passed |
+
+All six pipelines were checked on the 53 original frozen texts; prediction labels and numerical outputs matched the 3.12 baseline. The four test runs total 116 passing executions of the same 29 tests. Other patch releases in these minor-version families are selected by the launchers but were not individually tested. Python 3.10 and older, Python 3.15 and newer, PyPy and free-threaded builds are outside the verified support range.
+
+`requirements.txt` selects SciPy 1.16.3 on Python 3.11 and SciPy 1.18.1 on 3.12-3.14. It selects pandas 2.2.3 on 3.11-3.13 and pandas 2.3.3 on 3.14. The original scikit-learn 1.9.1 and NumPy 2.3.5 pins are retained. Do not upgrade the model dependencies independently of this tested profile. Original Part I-III files and trained artifacts remain unchanged.
+
+Both launchers first reuse a supported `.venv` and check that its dependencies match the active requirements profile. Otherwise they can create an environment using an installed supported interpreter, preferring 3.14, then 3.13, 3.12 and 3.11. The prepared Mac can also reuse its existing work environment. Set `P4_PYTHON` to the full path of a supported Python executable to choose a version before creating a new `.venv`. To change an existing environment's Python version, rename that `.venv` first; the scripts do not delete it.
+
+The GitHub workflow runs the four-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. The Windows dispatch check uses a harmless Docker stand-in and checks both folder layouts; it does not claim a full Windows Docker/PostgreSQL deployment. Detailed execution evidence is in `evidence/verification.json`.
+
 ## Current prepared computer
 
 The verified app is available at http://127.0.0.1:5084 while its server is running. The companion `StartPart4.command` in the output directory starts the local database, installer, WSGI server and worker using the prepared environment. Stop an existing app on port 5084 before starting another copy. The script preserves the database. On this prepared computer it also selects `work/live_runtime`, keeping generated runtime files outside the delivery directory; when running commands manually here, set `RUNTIME_DIR` to that directory. On a new computer, runtime files are generated locally in `runtime/`.
 
-## macOS and Linux setup (Python 3.12 and Docker Desktop)
+## macOS and Linux setup (CPython 3.11-3.14 and Docker Desktop)
 
-Run from this repository directory. Ports bind to loopback. The Compose database uses local demonstration trust authentication; do not expose it to a shared network or use it for real customer data.
+Run from this repository directory. The example uses Python 3.13; substitute `python3.11`, `python3.12` or `python3.14` if that is your installed supported version. Ports bind to loopback. The Compose database uses local demonstration trust authentication; do not expose it to a shared network or use it for real customer data.
 
 ```bash
 docker compose up -d --wait db
-python3.12 -m venv .venv
+python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/bootstrap.py
 .venv/bin/python scripts/serve.py
@@ -45,15 +64,15 @@ In a second terminal:
 
 ## Windows setup and one-click startup
 
-Install Python 3.12 with the Python launcher, and install Docker Desktop. Start Docker Desktop in Linux containers mode before launching the project. Extract the entire submission ZIP to a writable local folder; do not run files from inside the ZIP. Use a Windows-created virtual environment; do not copy a macOS `.venv` folder.
+Install ordinary CPython 3.11, 3.12, 3.13 or 3.14 with the Python launcher, and install Docker Desktop. Start Docker Desktop in Linux containers mode before launching the project. Extract the entire submission ZIP to a writable local folder; do not run files from inside the ZIP. Use a Windows-created virtual environment; do not copy a macOS `.venv` folder.
 
-For one-click startup, double-click `StartPart4.bat` beside the `insurance-final-project` folder. The script locates and enters the project folder, checks Docker and Python 3.12, creates `.venv` when needed, installs the requirements on first setup or when required imports are missing, then starts the existing database installer, web server and background worker through `scripts/start_local.py`. First setup requires Internet access for dependencies and the PostgreSQL image. Later runs reuse the virtual environment and database. Keep the console open and browse to http://127.0.0.1:5084. Press Ctrl+C to stop the app and worker; the database is retained. Stop another app instance on port 5084 before starting a new one.
+For one-click startup, double-click `StartPart4.bat` beside the `insurance-final-project` folder. The script locates and enters the project folder, checks Docker and the supported Python range, creates `.venv` when needed, installs the active requirements profile on first setup or when the environment check detects missing or mismatched dependencies, then starts the existing database installer, web server and background worker through `scripts/start_local.py`. First setup requires Internet access for dependencies and the PostgreSQL image. Later runs reuse the virtual environment and database. Keep the console open and browse to http://127.0.0.1:5084. Press Ctrl+C to stop the app and worker; the database is retained. Stop another app instance on port 5084 before starting a new one.
 
 Alternatively, open PowerShell in `insurance-final-project` and run:
 
 ```powershell
 docker compose up -d --wait db
-py -3.12 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/bootstrap.py
 .\.venv\Scripts\python.exe scripts/serve.py
@@ -65,9 +84,9 @@ In a second PowerShell window in the same project folder:
 .\.venv\Scripts\python.exe scripts/worker.py
 ```
 
-These commands call the virtual-environment executable directly, so PowerShell activation is unnecessary. If `py` is unavailable but `python --version` reports Python 3.12, use `python -m venv .venv` instead. If an existing `.venv` uses another Python version, rename that environment and create a new one with Python 3.12. If the script reports missing Docker or a stopped engine, install/start Docker Desktop, reopen the terminal, and retry.
+These commands call the virtual-environment executable directly, so PowerShell activation is unnecessary. The example uses 3.13; substitute `py -3.11`, `py -3.12` or `py -3.14` for another supported version. If `py` is unavailable but `python --version` reports a supported version, use `python -m venv .venv` instead. If an existing `.venv` uses an unsupported version, rename it and create a supported environment. If the script reports missing Docker or a stopped engine, install/start Docker Desktop, reopen the terminal, and retry.
 
-The Windows batch entry point is supplied for Windows; this project was tested on macOS, not on a Windows machine. The existing `StartPart4.command` remains the macOS entry point supplied beside the project folder in the submission ZIP.
+The full database workflow and Mac launcher were tested locally on all four Python versions. The GitHub Windows job separately checks the original models, dependency profile and actual batch dispatch; its Docker stand-in is limited to launcher testing. `StartPart4.command` remains beside the project folder in the submission ZIP.
 
 ## Local demonstration accounts and database setup
 
