@@ -2222,10 +2222,10 @@
     "launcher": "StartPart4.bat",
     "location": "Beside insurance-final-project/ in the submission ZIP and local delivery; repository root on GitHub.",
     "prerequisites": [
-      "Python 3.12",
+      "ordinary CPython 3.11, 3.12, 3.13 or 3.14",
       "Docker Desktop running Linux containers"
     ],
-    "behavior": "Locates the adjacent project folder or GitHub root, checks Docker/Python, creates Windows virtual environment, installs missing dependencies, calls scripts/start_local.py. Existing database is retained.",
+    "behavior": "Locates packaged/flat project, checks supported interpreter and exact active dependency profile, creates or reuses a venv, installs required dependencies and calls shared startup. Existing environment/database not deleted.",
     "validation": {
       "ascii_crlf": "passed",
       "batch_label_targets": "passed",
@@ -2276,8 +2276,186 @@
       "windows_machine_execution": "not performed"
     },
     "launcher_sha256": {
-      "StartPart4.command": "4cc03d0a4c3c11ab7ba96438d0abec240258621d7d7bcc0b41c54630268921d2",
-      "StartPart4.bat": "84e18778b3f828924d17c7ab20d8664741d6a7cb4ccd8c95e35978fc91c486f9"
+      "StartPart4.command": "173c891f4138bdb15b7f8e1a439537cad39698c1c3c4406dcd450bef0b829bd3",
+      "StartPart4.bat": "bca423d4f30168b1b1a96e80becc407a8ee20e8781ead482a92e6f0e2cf413f1"
     }
+  },
+  "python_compatibility": {
+    "supported_minor_versions": [
+      "3.11",
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "implementation": "ordinary GIL-enabled CPython",
+    "not_verified": [
+      "3.10 and older",
+      "3.15 and newer",
+      "PyPy",
+      "free-threaded builds"
+    ],
+    "requirements_sha256": "83f7328c1b5388383d326839086aacb85dc41d793e3a9aadd68760c95e3ee4f2",
+    "dependency_profiles": {
+      "3.11": {
+        "scipy": "1.16.3",
+        "pandas": "2.2.3"
+      },
+      "3.12-3.13": {
+        "scipy": "1.18.1",
+        "pandas": "2.2.3"
+      },
+      "3.14": {
+        "scipy": "1.18.1",
+        "pandas": "2.3.3"
+      }
+    },
+    "retained_model_dependencies": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.3.5",
+      "joblib": "1.6.0"
+    },
+    "original_files_unchanged": 25,
+    "local_test_results": [
+      {
+        "python": "3.11.18",
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.16.3",
+          "pandas": "2.2.3",
+          "matplotlib": "3.11.2",
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0",
+          "Flask": "3.1.3",
+          "SQLAlchemy": "2.1.10",
+          "psycopg": "3.3.10"
+        },
+        "dependency_check": "passed",
+        "model_pipelines_checked": 6,
+        "frozen_texts": 53,
+        "model_predictions_match_312_baseline": true,
+        "max_absolute_output_difference": 0.0,
+        "fresh_database": "insurance_py311_compat_test",
+        "integration_tests_passed": 29,
+        "outer_mac_launcher": "passed",
+        "http_health": 200,
+        "role_pages": [
+          "customer",
+          "analyst",
+          "approver",
+          "underwriter",
+          "operator"
+        ],
+        "shutdown": "completed",
+        "windows_machine_execution": "not performed"
+      },
+      {
+        "python": "3.12.16",
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "pandas": "2.2.3",
+          "matplotlib": "3.11.2",
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0",
+          "Flask": "3.1.3",
+          "SQLAlchemy": "2.1.10",
+          "psycopg": "3.3.10"
+        },
+        "dependency_check": "passed",
+        "model_pipelines_checked": 6,
+        "frozen_texts": 53,
+        "model_predictions_match_312_baseline": true,
+        "max_absolute_output_difference": 0.0,
+        "fresh_database": "insurance_py312_compat_test",
+        "integration_tests_passed": 29,
+        "outer_mac_launcher": "passed",
+        "http_health": 200,
+        "role_pages": [
+          "customer",
+          "analyst",
+          "approver",
+          "underwriter",
+          "operator"
+        ],
+        "shutdown": "completed",
+        "windows_machine_execution": "not performed"
+      },
+      {
+        "python": "3.13.15",
+        "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "pandas": "2.2.3",
+          "matplotlib": "3.11.2",
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0",
+          "Flask": "3.1.3",
+          "SQLAlchemy": "2.1.10",
+          "psycopg": "3.3.10"
+        },
+        "dependency_check": "passed",
+        "model_pipelines_checked": 6,
+        "frozen_texts": 53,
+        "model_predictions_match_312_baseline": true,
+        "max_absolute_output_difference": 0.0,
+        "fresh_database": "insurance_py313_compat_test",
+        "integration_tests_passed": 29,
+        "outer_mac_launcher": "passed",
+        "http_health": 200,
+        "role_pages": [
+          "customer",
+          "analyst",
+          "approver",
+          "underwriter",
+          "operator"
+        ],
+        "shutdown": "completed",
+        "windows_machine_execution": "not performed"
+      },
+      {
+        "python": "3.14.11",
+        "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "pandas": "2.3.3",
+          "matplotlib": "3.11.2",
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0",
+          "Flask": "3.1.3",
+          "SQLAlchemy": "2.1.10",
+          "psycopg": "3.3.10"
+        },
+        "dependency_check": "passed",
+        "model_pipelines_checked": 6,
+        "frozen_texts": 53,
+        "model_predictions_match_312_baseline": true,
+        "max_absolute_output_difference": 0.0,
+        "fresh_database": "insurance_py314_compat_test",
+        "integration_tests_passed": 29,
+        "outer_mac_launcher": "passed",
+        "http_health": 200,
+        "role_pages": [
+          "customer",
+          "analyst",
+          "approver",
+          "underwriter",
+          "operator"
+        ],
+        "shutdown": "completed",
+        "windows_machine_execution": "not performed"
+      }
+    ],
+    "unique_integration_tests": 29,
+    "integration_test_executions": 116,
+    "baseline_junit": "evidence/tests.xml (Python 3.12 run)",
+    "prediction_comparison": "Original deployment, evaluation and clustering pipelines plus all 3 backup models; all 53 frozen text inputs; numerical and label outputs matched the 3.12 baseline, maximum observed absolute difference 0.0.",
+    "launcher_policy": "Shared version and dependency checks in scripts/start_local.py; both outer launchers reuse a supported environment or create one using an installed supported interpreter. P4_PYTHON can select an interpreter before first environment creation. Existing environments and databases are not deleted.",
+    "ci_matrix": "Linux PostgreSQL integration and Windows model/environment/batch-dispatch smoke jobs for all four supported minor versions. Windows smoke uses a harmless Docker stand-in; it does not test Windows Docker/PostgreSQL end to end.",
+    "windows_ci_results": "pending publication of the updated workflow",
+    "cross_version_persistence_scope": "Verification applies to these supplied trusted model artifacts and the explicitly pinned dependency profiles. It does not assert general compatibility for arbitrary pickles or dependency upgrades."
   }
 }
