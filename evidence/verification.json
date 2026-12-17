@@ -2012,7 +2012,7 @@
       "caches"
     ],
     "remaining": null,
-    "layout": "68 project files: 25 unchanged original submission files and 43 Part IV related files. Original Part III SQL, model bundle and embedded training data are reused directly; no part4_support folder. Diagrams embedded in Word; use cases/checklist in README; English visible text and filenames; no report footnotes."
+    "layout": "67 project files: 25 unchanged original submission files and 42 Part IV related files. Original Part III SQL, model bundle and embedded training data are reused directly; no part4_support folder. Diagrams embedded in Word; use cases/checklist in README; English visible text and filenames; no report footnotes. Both operating-system launchers are outside the project folder in the submission ZIP; GitHub keeps both in its repository root."
   },
   "compact_validation": {
     "fresh_database": "insurance_original_model_test",
@@ -2082,8 +2082,8 @@
       "2.5": "Actual embedded screenshots, two-query research page, measured plans and ORM optimization; Word sections 6, 9 and 10.",
       "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
     },
-    "delivery_project_files": 68,
-    "part4_related_files": 43,
+    "delivery_project_files": 67,
+    "part4_related_files": 42,
     "final_zip_requirement_audit": {
       "source": "Final ZIP extracted into an independent work directory; tests executed from extracted code.",
       "fresh_database": "insurance_direct_zip_test",
@@ -2220,12 +2220,12 @@
   "windows_startup": {
     "added_on": "2026-12-17",
     "launcher": "StartPart4.bat",
-    "location": "repository root",
+    "location": "Beside insurance-final-project/ in the submission ZIP and local delivery; repository root on GitHub.",
     "prerequisites": [
       "Python 3.12",
       "Docker Desktop running Linux containers"
     ],
-    "behavior": "Checks Docker/Python, creates Windows virtual environment, installs missing dependencies, calls unchanged scripts/start_local.py. Existing local database is retained.",
+    "behavior": "Locates the adjacent project folder or GitHub root, checks Docker/Python, creates Windows virtual environment, installs missing dependencies, calls scripts/start_local.py. Existing database is retained.",
     "validation": {
       "ascii_crlf": "passed",
       "batch_label_targets": "passed",
@@ -2249,8 +2249,35 @@
     "windows_machine_execution": "Not performed; macOS host only.",
     "readme_setup": "macOS/Linux shell and Windows PowerShell setup, worker, tests and restore commands retained; database readiness wait added to both setup examples.",
     "requirements_2_1_to_2_6": "All six retained; original requirements table and nine detailed use cases unchanged.",
-    "project_files": 68,
+    "project_files": 67,
     "original_files": 25,
-    "part4_related_files": 43
+    "part4_related_files": 42
+  },
+  "launcher_layout": {
+    "zip_root": [
+      "StartPart4.command",
+      "StartPart4.bat",
+      "insurance-final-project/"
+    ],
+    "github_root_launchers": [
+      "StartPart4.command",
+      "StartPart4.bat"
+    ],
+    "inner_project_files": 67,
+    "outer_launchers": 2,
+    "total_delivery_files": 69,
+    "project_locator": "Both launchers accept the submission wrapper and the flat GitHub checkout.",
+    "windows_machine_execution": "Not performed; macOS host only.",
+    "validation": {
+      "mac_wrapped_layout_with_spaces": "passed",
+      "mac_flat_github_layout_with_spaces": "passed",
+      "mac_actual_final_zip_startup": "installer/server/worker started; HTTP health and login 200; clean shutdown",
+      "windows_batch_paths_labels_and_crlf": "passed",
+      "windows_machine_execution": "not performed"
+    },
+    "launcher_sha256": {
+      "StartPart4.command": "4cc03d0a4c3c11ab7ba96438d0abec240258621d7d7bcc0b41c54630268921d2",
+      "StartPart4.bat": "84e18778b3f828924d17c7ab20d8664741d6a7cb4ccd8c95e35978fc91c486f9"
+    }
   }
 }
