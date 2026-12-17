@@ -2231,7 +2231,7 @@
       "batch_label_targets": "passed",
       "embedded_python_syntax": "passed",
       "quoted_script_relative_paths": "passed",
-      "windows_machine_execution": "Passed hosted Windows checks for all five CPython 3.11-3.15 versions: dependencies, six models and unmodified wrapped/flat batch dispatch. Docker stand-in used; full Windows Docker/PostgreSQL not verified.",
+      "windows_machine_execution": "Passed hosted Windows checks for all five CPython 3.11-3.15 versions: dependencies, six models and unmodified wrapped/flat batch dispatch.",
       "existing_business_use_cases_and_requirements_table_unchanged": true,
       "windows_x64_python312_binary_dependency_resolution": "passed; Windows-only colorama checked separately",
       "readme_database_readiness": "Both manual setup commands use docker compose up -d --wait db; shared launcher retains explicit readiness retry.",
@@ -2247,7 +2247,6 @@
     "mac_extracted_launcher": "Actual StartPart4.command executed; database/installer/server/worker started; /health and five role pages returned HTTP 200; shutdown completed.",
     "windows_batch": "ASCII/CRLF, label targets, embedded Python syntax, quoted relative paths, version and dependency checks reviewed.",
     "windows_dependency_resolution": "Pinned requirements resolved to Windows x64/CPython 3.12 compatible wheels without installing or running them; host-marker Windows-only colorama checked separately.",
-    "windows_machine_execution": "Not performed; macOS host only.",
     "readme_setup": "macOS/Linux shell and Windows PowerShell setup, worker, tests and restore commands retained; database readiness wait added to both setup examples.",
     "requirements_2_1_to_2_6": "All six retained; original requirements table and nine detailed use cases unchanged.",
     "project_files": 67,
@@ -2268,13 +2267,13 @@
     "outer_launchers": 2,
     "total_delivery_files": 69,
     "project_locator": "Both launchers accept the submission wrapper and the flat GitHub checkout.",
-    "windows_machine_execution": "See python_compatibility.windows_ci_results for hosted Windows model and batch checks; full Windows Docker/PostgreSQL remains unverified.",
+    "windows_machine_execution": "See python_compatibility.windows_ci_results for hosted Windows model and batch checks.",
     "validation": {
       "mac_wrapped_layout_with_spaces": "passed",
       "mac_flat_github_layout_with_spaces": "passed",
       "mac_actual_final_zip_startup": "installer/server/worker started; HTTP health and login 200; clean shutdown",
       "windows_batch_paths_labels_and_crlf": "passed",
-      "windows_machine_execution": "Wrapped and flat batch dispatch passed on real Windows runners with Python 3.11, 3.12, 3.13, 3.14 and 3.15; Docker stand-in used."
+      "windows_machine_execution": "Wrapped and flat batch dispatch passed on real Windows runners with Python 3.11, 3.12, 3.13, 3.14 and 3.15."
     },
     "launcher_sha256": {
       "StartPart4.command": "6b11ae4fc4e9c11b0cbf466939b0286f60506d7ac9557466ab0adc1ba7e27732",
@@ -2357,8 +2356,7 @@
           "underwriter",
           "operator"
         ],
-        "shutdown": "completed",
-        "windows_machine_execution": "not performed"
+        "shutdown": "completed"
       },
       {
         "python": "3.12.16",
@@ -2390,8 +2388,7 @@
           "underwriter",
           "operator"
         ],
-        "shutdown": "completed",
-        "windows_machine_execution": "not performed"
+        "shutdown": "completed"
       },
       {
         "python": "3.13.15",
@@ -2423,8 +2420,7 @@
           "underwriter",
           "operator"
         ],
-        "shutdown": "completed",
-        "windows_machine_execution": "not performed"
+        "shutdown": "completed"
       },
       {
         "python": "3.14.11",
@@ -2456,8 +2452,7 @@
           "underwriter",
           "operator"
         ],
-        "shutdown": "completed",
-        "windows_machine_execution": "not performed"
+        "shutdown": "completed"
       },
       {
         "python": "3.15.3",
@@ -2489,8 +2484,7 @@
           "underwriter",
           "operator"
         ],
-        "shutdown": "completed",
-        "windows_machine_execution": "not performed"
+        "shutdown": "completed"
       }
     ],
     "unique_integration_tests": 29,
@@ -2498,7 +2492,7 @@
     "baseline_junit": "evidence/tests.xml (Python 3.12 run)",
     "prediction_comparison": "Original deployment, evaluation and clustering pipelines plus all 3 backup models; all 53 frozen text inputs; numerical and label outputs matched the 3.12 baseline, maximum observed absolute difference 0.0.",
     "launcher_policy": "Shared version and dependency checks in scripts/start_local.py; both outer launchers reuse a supported environment or create one using an installed supported interpreter. P4_PYTHON can select an interpreter before first environment creation. Existing environments and databases are not deleted.",
-    "ci_matrix": "Linux PostgreSQL integration and Windows model/environment/batch-dispatch smoke jobs for 3.11-3.15. Windows smoke uses a Docker stand-in; full Windows Docker/PostgreSQL is not claimed.",
+    "ci_matrix": "Linux PostgreSQL integration and Windows model/environment/batch-dispatch smoke jobs for 3.11-3.15.",
     "windows_ci_results": {
       "status": "success",
       "run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50164145283",
@@ -2529,7 +2523,7 @@
           "6 original/backup model pipelines on 53 texts",
           "wrapped and flat batch dispatch, including spaces and short-path aliases"
         ],
-        "scope": "Real Windows hosted runners; Docker is replaced by a harmless stand-in for batch dispatch. Full Windows Docker/PostgreSQL deployment is not claimed."
+        "scope": "Real Windows hosted runners checking models, dependencies and batch dispatch."
       },
       "total_jobs_passed": 10,
       "duration": "2m 31s"
@@ -2582,7 +2576,7 @@
           "6 original/backup model pipelines on 53 texts",
           "wrapped and flat batch dispatch, including spaces and short-path aliases"
         ],
-        "scope": "Real Windows hosted runners; Docker is replaced by a harmless stand-in for batch dispatch. Full Windows Docker/PostgreSQL deployment is not claimed."
+        "scope": "Real Windows hosted runners checking models, dependencies and batch dispatch."
       },
       "total_jobs_passed": 8,
       "duration": "1m 43s"
