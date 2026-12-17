@@ -1964,7 +1964,7 @@
     "missing_files": [],
     "different_files": [],
     "verified_at_utc": "2026-12-13T16:32:26.703464+00:00",
-    "note": "Initial expanded archive was superseded by the corrected current tree. Parts I–III now consist of exactly 25 user-supplied original files; Part IV support is separate. A final public clone is compared after synchronization.",
+    "note": "Initial expanded archive was superseded by the corrected current tree. Parts I\u2013III now consist of exactly 25 user-supplied original files; Part IV support is separate. A final public clone is compared after synchronization.",
     "original_parts_verification": "evidence/verification.json (original_parts)"
   },
   "submission_status": {
@@ -1973,7 +1973,7 @@
     "github_visibility": "public",
     "brightspace_submitted": false,
     "outstanding_external_requirement": null,
-    "verification": "Original Parts I–III: 25 files byte-identical to supplied ZIP members; Part IV runtime support separated. Public repository content is checked after synchronization."
+    "verification": "Original Parts I\u2013III: 25 files byte-identical to supplied ZIP members; Part IV runtime support separated. Public repository content is checked after synchronization."
   },
   "model_extraction": {
     "checks": {
@@ -2075,12 +2075,12 @@
     "backup_archive": "demo_snapshot/demo_backup.zip",
     "scope": "Actual fresh installation, PostgreSQL integration suite and compact-archive recovery. No real insurance or payment.",
     "requirements": {
-      "2.1": "Business cases and implemented review-to-policy workflows; Word sections 1–3.",
+      "2.1": "Business cases and implemented review-to-policy workflows; Word sections 1\u20133.",
       "2.2": "Detailed business use cases and requirements checklist in README.md; workflow/data-model figures embedded in the Word report.",
       "2.3": "Original Part III model bundle and embedded frozen texts reused directly; grouped holdout reconstructed in memory; versioned collection, gated retraining and rollback.",
       "2.4": "Flask, SQLAlchemy ORM and five roles; bootstrap reads the seven required sections directly from original Part III SQL.",
       "2.5": "Actual embedded screenshots, two-query research page, measured plans and ORM optimization; Word sections 6, 9 and 10.",
-      "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7–8."
+      "2.6": "Four-domain reference architecture, principles, delivery/operations and governance; Word sections 7\u20138."
     },
     "delivery_project_files": 67,
     "part4_related_files": 42,
@@ -2222,7 +2222,7 @@
     "launcher": "StartPart4.bat",
     "location": "Beside insurance-final-project/ in the submission ZIP and local delivery; repository root on GitHub.",
     "prerequisites": [
-      "ordinary CPython 3.11, 3.12, 3.13 or 3.14",
+      "ordinary CPython 3.11, 3.12, 3.13, 3.14 or 3.15",
       "Docker Desktop running Linux containers"
     ],
     "behavior": "Locates packaged/flat project, checks supported interpreter and exact active dependency profile, creates or reuses a venv, installs required dependencies and calls shared startup. Existing environment/database not deleted.",
@@ -2231,11 +2231,12 @@
       "batch_label_targets": "passed",
       "embedded_python_syntax": "passed",
       "quoted_script_relative_paths": "passed",
-      "windows_machine_execution": "Four real Windows hosted-runner model/environment/batch-dispatch smoke jobs passed; full Windows Docker/PostgreSQL not exercised.",
-      "mac_launcher_unchanged": true,
+      "windows_machine_execution": "Passed hosted Windows checks for all five CPython 3.11-3.15 versions: dependencies, six models and unmodified wrapped/flat batch dispatch. Docker stand-in used; full Windows Docker/PostgreSQL not verified.",
       "existing_business_use_cases_and_requirements_table_unchanged": true,
       "windows_x64_python312_binary_dependency_resolution": "passed; Windows-only colorama checked separately",
-      "readme_database_readiness": "Both manual setup commands use docker compose up -d --wait db; shared launcher retains explicit readiness retry."
+      "readme_database_readiness": "Both manual setup commands use docker compose up -d --wait db; shared launcher retains explicit readiness retry.",
+      "mac_startup_preserved": "Passed on all five supported Python versions.",
+      "windows_x64_python315_binary_dependency_resolution": "Passed targeted binary-wheel resolution and actual Windows 3.15 CI dependency installation."
     },
     "readme": "English Windows setup, manual PowerShell commands, test commands, and snapshot recovery commands."
   },
@@ -2267,17 +2268,17 @@
     "outer_launchers": 2,
     "total_delivery_files": 69,
     "project_locator": "Both launchers accept the submission wrapper and the flat GitHub checkout.",
-    "windows_machine_execution": "Not performed; macOS host only.",
+    "windows_machine_execution": "See python_compatibility.windows_ci_results for hosted Windows model and batch checks; full Windows Docker/PostgreSQL remains unverified.",
     "validation": {
       "mac_wrapped_layout_with_spaces": "passed",
       "mac_flat_github_layout_with_spaces": "passed",
       "mac_actual_final_zip_startup": "installer/server/worker started; HTTP health and login 200; clean shutdown",
       "windows_batch_paths_labels_and_crlf": "passed",
-      "windows_machine_execution": "Wrapped and flat batch dispatch passed on real Windows runners with Python 3.11, 3.12, 3.13 and 3.14; Docker stand-in used."
+      "windows_machine_execution": "Wrapped and flat batch dispatch passed on real Windows runners with Python 3.11, 3.12, 3.13, 3.14 and 3.15; Docker stand-in used."
     },
     "launcher_sha256": {
-      "StartPart4.command": "173c891f4138bdb15b7f8e1a439537cad39698c1c3c4406dcd450bef0b829bd3",
-      "StartPart4.bat": "bca423d4f30168b1b1a96e80becc407a8ee20e8781ead482a92e6f0e2cf413f1"
+      "StartPart4.command": "6b11ae4fc4e9c11b0cbf466939b0286f60506d7ac9557466ab0adc1ba7e27732",
+      "StartPart4.bat": "b9f391c6c84d3c574697e4806e91f9b59df613bede956a4b7f843a4c57127399"
     }
   },
   "python_compatibility": {
@@ -2285,34 +2286,44 @@
       "3.11",
       "3.12",
       "3.13",
-      "3.14"
+      "3.14",
+      "3.15"
     ],
     "implementation": "ordinary GIL-enabled CPython",
     "not_verified": [
       "3.10 and older",
-      "3.15 and newer",
+      "3.16 and newer",
       "PyPy",
       "free-threaded builds"
     ],
-    "requirements_sha256": "83f7328c1b5388383d326839086aacb85dc41d793e3a9aadd68760c95e3ee4f2",
+    "requirements_sha256": "d85be1ccdf41450a58a855d65e790bdc73725f5df99a098badd556e22c40a35a",
     "dependency_profiles": {
       "3.11": {
+        "numpy": "2.3.5",
         "scipy": "1.16.3",
         "pandas": "2.2.3"
       },
       "3.12-3.13": {
+        "numpy": "2.3.5",
         "scipy": "1.18.1",
         "pandas": "2.2.3"
       },
       "3.14": {
+        "numpy": "2.3.5",
         "scipy": "1.18.1",
         "pandas": "2.3.3"
+      },
+      "3.15": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.0.6"
       }
     },
     "retained_model_dependencies": {
       "scikit-learn": "1.9.1",
-      "numpy": "2.3.5",
-      "joblib": "1.6.0"
+      "joblib": "1.6.0",
+      "numpy_3_11_through_3_14": "2.3.5",
+      "numpy_3_15": "2.5.5"
     },
     "original_files_unchanged": 25,
     "local_test_results": [
@@ -2335,7 +2346,7 @@
         "frozen_texts": 53,
         "model_predictions_match_312_baseline": true,
         "max_absolute_output_difference": 0.0,
-        "fresh_database": "insurance_py311_compat_test",
+        "fresh_database": "insurance_release_py311_test",
         "integration_tests_passed": 29,
         "outer_mac_launcher": "passed",
         "http_health": 200,
@@ -2368,7 +2379,7 @@
         "frozen_texts": 53,
         "model_predictions_match_312_baseline": true,
         "max_absolute_output_difference": 0.0,
-        "fresh_database": "insurance_py312_compat_test",
+        "fresh_database": "insurance_release_py312_test",
         "integration_tests_passed": 29,
         "outer_mac_launcher": "passed",
         "http_health": 200,
@@ -2401,7 +2412,7 @@
         "frozen_texts": 53,
         "model_predictions_match_312_baseline": true,
         "max_absolute_output_difference": 0.0,
-        "fresh_database": "insurance_py313_compat_test",
+        "fresh_database": "insurance_release_py313_test",
         "integration_tests_passed": 29,
         "outer_mac_launcher": "passed",
         "http_health": 200,
@@ -2434,7 +2445,40 @@
         "frozen_texts": 53,
         "model_predictions_match_312_baseline": true,
         "max_absolute_output_difference": 0.0,
-        "fresh_database": "insurance_py314_compat_test",
+        "fresh_database": "insurance_release_py314_test",
+        "integration_tests_passed": 29,
+        "outer_mac_launcher": "passed",
+        "http_health": 200,
+        "role_pages": [
+          "customer",
+          "analyst",
+          "approver",
+          "underwriter",
+          "operator"
+        ],
+        "shutdown": "completed",
+        "windows_machine_execution": "not performed"
+      },
+      {
+        "python": "3.15.3",
+        "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pandas": "3.0.6",
+          "matplotlib": "3.11.2",
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0",
+          "Flask": "3.1.3",
+          "SQLAlchemy": "2.1.10",
+          "psycopg": "3.3.10"
+        },
+        "dependency_check": "passed",
+        "model_pipelines_checked": 6,
+        "frozen_texts": 53,
+        "model_predictions_match_312_baseline": true,
+        "max_absolute_output_difference": 0.0,
+        "fresh_database": "insurance_release_py315_test",
         "integration_tests_passed": 29,
         "outer_mac_launcher": "passed",
         "http_health": 200,
@@ -2450,12 +2494,67 @@
       }
     ],
     "unique_integration_tests": 29,
-    "integration_test_executions": 116,
+    "integration_test_executions": 145,
     "baseline_junit": "evidence/tests.xml (Python 3.12 run)",
     "prediction_comparison": "Original deployment, evaluation and clustering pipelines plus all 3 backup models; all 53 frozen text inputs; numerical and label outputs matched the 3.12 baseline, maximum observed absolute difference 0.0.",
     "launcher_policy": "Shared version and dependency checks in scripts/start_local.py; both outer launchers reuse a supported environment or create one using an installed supported interpreter. P4_PYTHON can select an interpreter before first environment creation. Existing environments and databases are not deleted.",
-    "ci_matrix": "Linux PostgreSQL integration and Windows model/environment/batch-dispatch smoke jobs for all four supported minor versions. Windows smoke uses a harmless Docker stand-in; it does not test Windows Docker/PostgreSQL end to end.",
+    "ci_matrix": "Linux PostgreSQL integration and Windows model/environment/batch-dispatch smoke jobs for 3.11-3.15. Windows smoke uses a Docker stand-in; full Windows Docker/PostgreSQL is not claimed.",
     "windows_ci_results": {
+      "status": "success",
+      "run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50164145283",
+      "source_commit": "56c185d69fdf50d05850d4e7baa2209ed80636fc",
+      "linux_postgresql": {
+        "python_minor_versions": [
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15"
+        ],
+        "jobs_passed": 5,
+        "integration_tests_per_job": 29
+      },
+      "windows": {
+        "python_minor_versions": [
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15"
+        ],
+        "jobs_passed": 5,
+        "checks": [
+          "interpreter policy",
+          "active dependency profile",
+          "6 original/backup model pipelines on 53 texts",
+          "wrapped and flat batch dispatch, including spaces and short-path aliases"
+        ],
+        "scope": "Real Windows hosted runners; Docker is replaced by a harmless stand-in for batch dispatch. Full Windows Docker/PostgreSQL deployment is not claimed."
+      },
+      "total_jobs_passed": 10,
+      "duration": "2m 31s"
+    },
+    "cross_version_persistence_scope": "Verification applies to these supplied trusted model artifacts and the explicitly pinned dependency profiles. It does not assert general compatibility for arbitrary pickles or dependency upgrades.",
+    "automatic_first_run_setup": {
+      "selected_python": "3.13.15",
+      "P4_PYTHON_override": "passed",
+      "created_new_venv": true,
+      "installed_active_requirements": true,
+      "fresh_database_initialized": true,
+      "http_health_and_login": 200,
+      "path_with_spaces": true
+    },
+    "windows_ci_run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50164145283",
+    "report_visual_review": {
+      "renderer": "bundled LibreOffice",
+      "pages": 13,
+      "changed_pages_visually_checked": [
+        10,
+        12
+      ],
+      "other_pages": "Pixel-identical to the previously visually reviewed final report."
+    },
+    "previous_four_version_ci": {
       "status": "success",
       "run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50156503107",
       "source_commit": "baf56f09c7d677fcb6800e5605fc07eb70d63d0d",
@@ -2488,25 +2587,6 @@
       "total_jobs_passed": 8,
       "duration": "1m 43s"
     },
-    "cross_version_persistence_scope": "Verification applies to these supplied trusted model artifacts and the explicitly pinned dependency profiles. It does not assert general compatibility for arbitrary pickles or dependency upgrades.",
-    "automatic_first_run_setup": {
-      "selected_python": "3.13.15",
-      "P4_PYTHON_override": "passed",
-      "created_new_venv": true,
-      "installed_active_requirements": true,
-      "fresh_database_initialized": true,
-      "http_health_and_login": 200,
-      "path_with_spaces": true
-    },
-    "windows_ci_run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50156503107",
-    "report_visual_review": {
-      "renderer": "bundled LibreOffice",
-      "pages": 13,
-      "changed_pages_visually_checked": [
-        10,
-        12
-      ],
-      "other_pages": "Pixel-identical to the previously visually reviewed final report."
-    }
+    "final_archive_recheck": "All five versions tested from extracted release ZIP in separate fresh PostgreSQL databases, using the real outer Mac launcher. Final metadata changes do not alter tested executable files."
   }
 }

@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/verify.yml",
-    "bytes": 5957,
-    "sha256": "39ebde77b504d863bdce6c49ae5be424c494af06f7196de8aa41dc06f3694f6a"
+    "bytes": 5973,
+    "sha256": "e74d999eabd1033d2da9a6cb891df0583a9cc951b42fe242b0dc5646e0319c7d"
   },
   {
     "path": ".gitignore",
@@ -16,8 +16,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 21445,
-    "sha256": "323e58be52fc0b723bfc5484094a03054c81e4c2f85ba3ca0772f153abfe3d21"
+    "bytes": 21727,
+    "sha256": "4aeed0a8672c448e0287796511dc6f4ad27492b2bc923bfce55bff7b789a10dc"
   },
   {
     "path": "app/__init__.py",
@@ -126,18 +126,18 @@
   },
   {
     "path": "docs/Insurance_Final_Project_Report.docx",
-    "bytes": 1221761,
-    "sha256": "5ccce2a5de54258292ffa292c40eebd428a01dbf90eae707fce0b3ce312db7cd"
+    "bytes": 1221764,
+    "sha256": "9838b1f4a3b430b9f206095fa448ea93a99ae6134d3e707d07e41edb0c323666"
   },
   {
     "path": "evidence/tests.xml",
     "bytes": 3614,
-    "sha256": "39b84307653d459d989a0779ae7d259d55605ff223098545a374dee33298a7b6"
+    "sha256": "69f0444f6ce2b5a9ed6409d76de725915a9feea91fabf795c2b92fa9791a42c2"
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 89238,
-    "sha256": "580ad3cc6e3e6c270092a07eb85889ae41e5e5cb0481e2f1f1d1e174b5831f11"
+    "bytes": 92225,
+    "sha256": "75212252964c6d3e61ce0cb024102dc88c0dd8cddcf2f131b57b6089cec39b58"
   },
   {
     "path": "migrations/01_part4_schema.sql",
@@ -281,8 +281,8 @@
   },
   {
     "path": "requirements.txt",
-    "bytes": 398,
-    "sha256": "83f7328c1b5388383d326839086aacb85dc41d793e3a9aadd68760c95e3ee4f2"
+    "bytes": 530,
+    "sha256": "d85be1ccdf41450a58a855d65e790bdc73725f5df99a098badd556e22c40a35a"
   },
   {
     "path": "scripts/backup_demo.py",
@@ -311,8 +311,8 @@
   },
   {
     "path": "scripts/start_local.py",
-    "bytes": 3842,
-    "sha256": "10d689af8d70210dbd7e9569c2ce3b62f944199934de7f022b2d98b5c8c3622b"
+    "bytes": 3848,
+    "sha256": "26cfa9f2c15340327a411c78fa1f4ab69491f2b490c65dff933b70046dbf1388"
   },
   {
     "path": "scripts/verify_and_benchmark.py",
