@@ -30,13 +30,13 @@ Use ordinary CPython **3.11, 3.12, 3.13 or 3.14**. Each version was tested in an
 | 3.13.15 | 29 passed | 6 pipelines; predictions match the 3.12 baseline | Passed |
 | 3.14.11 | 29 passed | 6 pipelines; predictions match the 3.12 baseline | Passed |
 
-All six pipelines were checked on the 53 original frozen texts; prediction labels and numerical outputs matched the 3.12 baseline. The four test runs total 116 passing executions of the same 29 tests. Other patch releases in these minor-version families are selected by the launchers but were not individually tested. Python 3.10 and older, Python 3.15 and newer, PyPy and free-threaded builds are outside the verified support range.
+All six pipelines were checked on the 53 original frozen texts; prediction labels and numerical outputs matched the 3.12 baseline. The four test runs total 116 passing executions of the same 29 tests. The launchers accept patch releases in these minor-version families; the full local workflow was verified at the versions shown above. CI may exercise additional patch releases. Python 3.10 and older, Python 3.15 and newer, PyPy and free-threaded builds are outside the verified support range.
 
 `requirements.txt` selects SciPy 1.16.3 on Python 3.11 and SciPy 1.18.1 on 3.12-3.14. It selects pandas 2.2.3 on 3.11-3.13 and pandas 2.3.3 on 3.14. The original scikit-learn 1.9.1 and NumPy 2.3.5 pins are retained. Do not upgrade the model dependencies independently of this tested profile. Original Part I-III files and trained artifacts remain unchanged.
 
 Both launchers first reuse a supported `.venv` and check that its dependencies match the active requirements profile. Otherwise they can create an environment using an installed supported interpreter, preferring 3.14, then 3.13, 3.12 and 3.11. The prepared Mac can also reuse its existing work environment. Set `P4_PYTHON` to the full path of a supported Python executable to choose a version before creating a new `.venv`. To change an existing environment's Python version, rename that `.venv` first; the scripts do not delete it.
 
-The GitHub workflow runs the four-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. The Windows dispatch check uses a harmless Docker stand-in and checks both folder layouts; it does not claim a full Windows Docker/PostgreSQL deployment. Detailed execution evidence is in `evidence/verification.json`.
+The GitHub workflow runs the four-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. All eight jobs passed in the [recorded compatibility run](https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50156503107). The Windows dispatch check uses a harmless Docker stand-in and checks both folder layouts; it does not claim a full Windows Docker/PostgreSQL deployment. Detailed execution evidence is in `evidence/verification.json`.
 
 ## Current prepared computer
 
