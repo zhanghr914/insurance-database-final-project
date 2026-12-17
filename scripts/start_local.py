@@ -12,9 +12,9 @@ sys.path.insert(0,str(ROOT))
 def check_python():
     """Validate the explicitly tested ordinary CPython interpreter range."""
     if (platform.python_implementation() != 'CPython'
-            or not (3, 11) <= sys.version_info[:2] < (3, 15)
+            or not (3, 11) <= sys.version_info[:2] < (3, 16)
             or sysconfig.get_config_var('Py_GIL_DISABLED')):
-        raise SystemExit('Use ordinary CPython 3.11, 3.12, 3.13 or 3.14. Other versions, PyPy and free-threaded builds have not been verified.')
+        raise SystemExit('Use ordinary CPython 3.11, 3.12, 3.13, 3.14 or 3.15. Other versions, PyPy and free-threaded builds have not been verified.')
 
 
 def check_environment():
