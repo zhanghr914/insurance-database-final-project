@@ -37,7 +37,7 @@ All six pipelines were checked on the 53 original frozen texts; prediction label
 
 Both launchers first reuse a supported `.venv` and check that its dependencies match the active requirements profile. Otherwise they can create an environment using an installed supported interpreter, preferring 3.15, then 3.14, 3.13, 3.12 and 3.11. The prepared Mac can also reuse its existing work environment. Set `P4_PYTHON` to the full path of a supported Python executable to choose a version before creating a new `.venv`. To change an existing environment's Python version, rename that `.venv` first; the scripts do not delete it.
 
-The GitHub workflow runs the five-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. The previously recorded four-version run is retained in the verification history; the current five-version result is recorded in `evidence/verification.json`. The Windows dispatch check uses a harmless Docker stand-in and checks both folder layouts; it does not claim a full Windows Docker/PostgreSQL deployment. Detailed execution evidence is in `evidence/verification.json`.
+The GitHub workflow runs the five-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. All ten jobs passed in the [recorded five-version compatibility run](https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50164145283). The Windows dispatch check uses a harmless Docker stand-in and checks both folder layouts; it does not claim a full Windows Docker/PostgreSQL deployment. Detailed execution evidence is in `evidence/verification.json`.
 
 ## Current prepared computer
 
