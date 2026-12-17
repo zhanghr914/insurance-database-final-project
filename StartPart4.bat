@@ -2,6 +2,16 @@
 setlocal
 cd /d "%~dp0"
 if errorlevel 1 goto failed
+if exist "insurance-final-project\scripts\start_local.py" goto packaged_project
+goto project_ready
+
+:packaged_project
+cd /d "%~dp0insurance-final-project"
+if errorlevel 1 goto failed
+
+:project_ready
+if not exist "scripts\start_local.py" goto no_project
+if not exist "requirements.txt" goto no_project
 set "PYTHONDONTWRITEBYTECODE=1"
 
 where docker >nul 2>&1
@@ -44,6 +54,10 @@ echo Press Ctrl+C to stop the application. The database is retained.
 ".venv\Scripts\python.exe" "scripts\start_local.py"
 if errorlevel 1 goto failed
 exit /b 0
+
+:no_project
+echo Keep this launcher beside the insurance-final-project folder, or in the GitHub repository root.
+goto failed
 
 :no_docker
 echo Docker Desktop was not found. Install it, then reopen this script.

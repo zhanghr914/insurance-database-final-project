@@ -2,6 +2,23 @@
 
 Hengrui Zhang and Boyu Wang · CSCI-GA.2433-001 · Part IV, Fall 2026
 
+## Launcher locations
+
+After extracting the submission ZIP, keep this layout:
+
+```text
+StartPart4.command
+StartPart4.bat
+insurance-final-project/
+    README.md
+    app/
+    scripts/
+    parts/
+    ...
+```
+
+Double-click the launcher for your operating system. Both scripts locate the adjacent project folder automatically. For a GitHub clone or downloaded GitHub ZIP, both launchers are in the repository root alongside this README; they also support that layout. Run the manual commands below from the folder containing this README and `requirements.txt`.
+
 ## Current prepared computer
 
 The verified app is available at http://127.0.0.1:5084 while its server is running. The companion `StartPart4.command` in the output directory starts the local database, installer, WSGI server and worker using the prepared environment. Stop an existing app on port 5084 before starting another copy. The script preserves the database. On this prepared computer it also selects `work/live_runtime`, keeping generated runtime files outside the delivery directory; when running commands manually here, set `RUNTIME_DIR` to that directory. On a new computer, runtime files are generated locally in `runtime/`.
@@ -18,7 +35,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/serve.py
 ```
 
-The `--wait` option waits for the database health check before initialization. On macOS, after installing the virtual environment and requirements above, you can also run `../StartPart4.command` or double-click that file in the extracted ZIP folder to start both the web server and worker.
+The `--wait` option waits for the database health check before initialization. On macOS, after installing the virtual environment and requirements above, you can also run `../StartPart4.command` in the submission ZIP layout, run `./StartPart4.command` in a GitHub checkout, or double-click the appropriate launcher to start both the web server and worker.
 
 In a second terminal:
 
@@ -30,7 +47,7 @@ In a second terminal:
 
 Install Python 3.12 with the Python launcher, and install Docker Desktop. Start Docker Desktop in Linux containers mode before launching the project. Extract the entire submission ZIP to a writable local folder; do not run files from inside the ZIP. Use a Windows-created virtual environment; do not copy a macOS `.venv` folder.
 
-For one-click startup, open `insurance-final-project` and double-click `StartPart4.bat`. The script changes to its own project folder, checks Docker and Python 3.12, creates `.venv` when needed, installs the requirements on first setup or when required imports are missing, then starts the existing database installer, web server and background worker through `scripts/start_local.py`. First setup requires Internet access for dependencies and the PostgreSQL image. Later runs reuse the virtual environment and database. Keep the console open and browse to http://127.0.0.1:5084. Press Ctrl+C to stop the app and worker; the database is retained. Stop another app instance on port 5084 before starting a new one.
+For one-click startup, double-click `StartPart4.bat` beside the `insurance-final-project` folder. The script locates and enters the project folder, checks Docker and Python 3.12, creates `.venv` when needed, installs the requirements on first setup or when required imports are missing, then starts the existing database installer, web server and background worker through `scripts/start_local.py`. First setup requires Internet access for dependencies and the PostgreSQL image. Later runs reuse the virtual environment and database. Keep the console open and browse to http://127.0.0.1:5084. Press Ctrl+C to stop the app and worker; the database is retained. Stop another app instance on port 5084 before starting a new one.
 
 Alternatively, open PowerShell in `insurance-final-project` and run:
 
@@ -71,7 +88,7 @@ For deterministic source replay, use the frozen texts embedded in `parts/part3/M
 
 ## Repository contents
 
-- `StartPart4.bat`: Windows one-click setup and startup; the ZIP also provides the macOS `StartPart4.command` launcher.
+- The submission ZIP places `StartPart4.bat` (Windows) and `StartPart4.command` (macOS) together beside `insurance-final-project/`. In a GitHub checkout, both launchers are together in the repository root and use the project files in that root.
 - `app/`: authenticated Flask interface, SQLAlchemy entities and reflected inherited insurance ORM, business transactions, pipeline.
 - `parts/part1`, `parts/part2`, `parts/part3`: exactly the 3, 17 and 5 original files supplied in the three submitted ZIPs. Original bytes are unchanged; only the Part I/II ZIP wrapper folders are omitted.
 - `migrations/`: standalone Part IV DDL and role/integrity migration; ORM remains the schema source.
