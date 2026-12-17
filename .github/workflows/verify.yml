@@ -52,6 +52,7 @@ jobs:
           import numpy as np
 
           root=Path.cwd()
+          sys.path.insert(0,str(root))
           subprocess.run([sys.executable,'scripts/start_local.py','--check-python'],check=True)
           subprocess.run([sys.executable,'scripts/start_local.py','--check-environment'],check=True)
           from app.pipeline import load_part3_documents, load_part3_model_bundle, part3_holdout_documents
