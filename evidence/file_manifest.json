@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/verify.yml",
-    "bytes": 5691,
-    "sha256": "4da2567e1cf0cf2b088e63095eeb5b44bb7c7bd0d017167e2a1cbb7098afd7a3"
+    "bytes": 5957,
+    "sha256": "39ebde77b504d863bdce6c49ae5be424c494af06f7196de8aa41dc06f3694f6a"
   },
   {
     "path": ".gitignore",
@@ -16,8 +16,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 21236,
-    "sha256": "690beb8539a06156f8577c9c1bb23e5026fa8c7ae554f1c0f58099eba72a3029"
+    "bytes": 21445,
+    "sha256": "323e58be52fc0b723bfc5484094a03054c81e4c2f85ba3ca0772f153abfe3d21"
   },
   {
     "path": "app/__init__.py",
@@ -136,8 +136,8 @@
   },
   {
     "path": "evidence/verification.json",
-    "bytes": 87324,
-    "sha256": "6964f1dba6d22a7b58d4a4d49d69c0a9098732ef782bd365ce238b41625228e9"
+    "bytes": 89238,
+    "sha256": "580ad3cc6e3e6c270092a07eb85889ae41e5e5cb0481e2f1f1d1e174b5831f11"
   },
   {
     "path": "migrations/01_part4_schema.sql",

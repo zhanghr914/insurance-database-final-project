@@ -2231,7 +2231,7 @@
       "batch_label_targets": "passed",
       "embedded_python_syntax": "passed",
       "quoted_script_relative_paths": "passed",
-      "windows_machine_execution": "not performed; macOS host only",
+      "windows_machine_execution": "Four real Windows hosted-runner model/environment/batch-dispatch smoke jobs passed; full Windows Docker/PostgreSQL not exercised.",
       "mac_launcher_unchanged": true,
       "existing_business_use_cases_and_requirements_table_unchanged": true,
       "windows_x64_python312_binary_dependency_resolution": "passed; Windows-only colorama checked separately",
@@ -2273,7 +2273,7 @@
       "mac_flat_github_layout_with_spaces": "passed",
       "mac_actual_final_zip_startup": "installer/server/worker started; HTTP health and login 200; clean shutdown",
       "windows_batch_paths_labels_and_crlf": "passed",
-      "windows_machine_execution": "not performed"
+      "windows_machine_execution": "Wrapped and flat batch dispatch passed on real Windows runners with Python 3.11, 3.12, 3.13 and 3.14; Docker stand-in used."
     },
     "launcher_sha256": {
       "StartPart4.command": "173c891f4138bdb15b7f8e1a439537cad39698c1c3c4406dcd450bef0b829bd3",
@@ -2455,7 +2455,58 @@
     "prediction_comparison": "Original deployment, evaluation and clustering pipelines plus all 3 backup models; all 53 frozen text inputs; numerical and label outputs matched the 3.12 baseline, maximum observed absolute difference 0.0.",
     "launcher_policy": "Shared version and dependency checks in scripts/start_local.py; both outer launchers reuse a supported environment or create one using an installed supported interpreter. P4_PYTHON can select an interpreter before first environment creation. Existing environments and databases are not deleted.",
     "ci_matrix": "Linux PostgreSQL integration and Windows model/environment/batch-dispatch smoke jobs for all four supported minor versions. Windows smoke uses a harmless Docker stand-in; it does not test Windows Docker/PostgreSQL end to end.",
-    "windows_ci_results": "pending publication of the updated workflow",
-    "cross_version_persistence_scope": "Verification applies to these supplied trusted model artifacts and the explicitly pinned dependency profiles. It does not assert general compatibility for arbitrary pickles or dependency upgrades."
+    "windows_ci_results": {
+      "status": "success",
+      "run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50156503107",
+      "source_commit": "baf56f09c7d677fcb6800e5605fc07eb70d63d0d",
+      "linux_postgresql": {
+        "python_minor_versions": [
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.14"
+        ],
+        "jobs_passed": 4,
+        "integration_tests_per_job": 29
+      },
+      "windows": {
+        "python_minor_versions": [
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.14"
+        ],
+        "jobs_passed": 4,
+        "checks": [
+          "interpreter policy",
+          "active dependency profile",
+          "6 original/backup model pipelines on 53 texts",
+          "wrapped and flat batch dispatch, including spaces and short-path aliases"
+        ],
+        "scope": "Real Windows hosted runners; Docker is replaced by a harmless stand-in for batch dispatch. Full Windows Docker/PostgreSQL deployment is not claimed."
+      },
+      "total_jobs_passed": 8,
+      "duration": "1m 43s"
+    },
+    "cross_version_persistence_scope": "Verification applies to these supplied trusted model artifacts and the explicitly pinned dependency profiles. It does not assert general compatibility for arbitrary pickles or dependency upgrades.",
+    "automatic_first_run_setup": {
+      "selected_python": "3.13.15",
+      "P4_PYTHON_override": "passed",
+      "created_new_venv": true,
+      "installed_active_requirements": true,
+      "fresh_database_initialized": true,
+      "http_health_and_login": 200,
+      "path_with_spaces": true
+    },
+    "windows_ci_run_url": "https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50156503107",
+    "report_visual_review": {
+      "renderer": "bundled LibreOffice",
+      "pages": 13,
+      "changed_pages_visually_checked": [
+        10,
+        12
+      ],
+      "other_pages": "Pixel-identical to the previously visually reviewed final report."
+    }
   }
 }
