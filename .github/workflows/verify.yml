@@ -1,5 +1,17 @@
 name: PostgreSQL workflow verification
-on: [push, pull_request]
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'migrations/**'
+      - 'parts/**'
+      - 'requirements.txt'
+      - 'compose.yaml'
+      - 'StartPart4.*'
+      - '.github/workflows/**'
+  pull_request:
 jobs:
   integration:
     strategy:
@@ -99,7 +111,7 @@ jobs:
                   wrapper=(
                       'from pathlib import Path\nimport json,runpy,sys\n'
                       'if sys.argv[1:]:\n    runpy.run_path('+repr(str(helper))+',run_name="__main__")\n'
-                      'else:\n    assert Path.cwd()==Path(__file__).resolve().parents[1]\n'
+                      'else:\n    assert Path.cwd().samefile(Path(__file__).resolve().parents[1])\n'
                       '    Path('+repr(str(marker))+').write_text(json.dumps({"python":sys.version.split()[0]}))\n'
                   )
                   (project/'scripts/start_local.py').write_text(wrapper)
