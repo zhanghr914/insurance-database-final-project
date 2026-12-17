@@ -19,7 +19,7 @@ docker info >nul 2>&1
 if errorlevel 1 goto docker_stopped
 if exist ".venv\Scripts\python.exe" goto check_environment
 if defined P4_PYTHON goto create_from_override
-for %%V in (3.14 3.13 3.12 3.11) do (
+for %%V in (3.15 3.14 3.13 3.12 3.11) do (
   py -%%V "scripts\start_local.py" --check-python >nul 2>&1
   if not errorlevel 1 (
     set "P4_VERSION=%%V"
@@ -86,11 +86,11 @@ echo Start Docker Desktop in Linux containers mode, then reopen this script.
 goto failed
 
 :no_python
-echo Install ordinary CPython 3.11, 3.12, 3.13 or 3.14, then retry. See README.md.
+echo Install ordinary CPython 3.11, 3.12, 3.13, 3.14 or 3.15, then retry. See README.md.
 goto failed
 
 :wrong_python
-echo Use a supported ordinary CPython 3.11-3.14 environment. Rename an unsupported .venv before creating a new one.
+echo Use a supported ordinary CPython 3.11-3.15 environment. Rename an unsupported .venv before creating a new one.
 goto failed
 
 :failed

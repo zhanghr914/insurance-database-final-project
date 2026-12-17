@@ -23,7 +23,7 @@ elif [[ -n "${P4_PYTHON:-}" ]]; then
 elif [[ -x ../../work/venv/bin/python ]]; then
   P4_PY=../../work/venv/bin/python
 else
-  for P4_CANDIDATE in python3.14 python3.13 python3.12 python3.11 python3 python; do
+  for P4_CANDIDATE in python3.15 python3.14 python3.13 python3.12 python3.11 python3 python; do
     if command -v "$P4_CANDIDATE" >/dev/null 2>&1 && "$P4_CANDIDATE" scripts/start_local.py --check-python >/dev/null 2>&1; then
       "$P4_CANDIDATE" -m venv .venv
       P4_PY=.venv/bin/python
@@ -32,7 +32,7 @@ else
   done
 fi
 if [[ -z "$P4_PY" ]]; then
-  echo 'Install ordinary CPython 3.11, 3.12, 3.13 or 3.14, then retry. See README.md.'
+  echo 'Install ordinary CPython 3.11, 3.12, 3.13, 3.14 or 3.15, then retry. See README.md.'
   exit 1
 fi
 if ! "$P4_PY" scripts/start_local.py --check-python; then
