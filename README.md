@@ -11,12 +11,14 @@ The verified app is available at http://127.0.0.1:5084 while its server is runni
 Run from this repository directory. Ports bind to loopback. The Compose database uses local demonstration trust authentication; do not expose it to a shared network or use it for real customer data.
 
 ```bash
-docker compose up -d db
+docker compose up -d --wait db
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/bootstrap.py
 .venv/bin/python scripts/serve.py
 ```
+
+The `--wait` option waits for the database health check before initialization. On macOS, after installing the virtual environment and requirements above, you can also run `../StartPart4.command` or double-click that file in the extracted ZIP folder to start both the web server and worker.
 
 In a second terminal:
 
@@ -33,7 +35,7 @@ For one-click startup, open `insurance-final-project` and double-click `StartPar
 Alternatively, open PowerShell in `insurance-final-project` and run:
 
 ```powershell
-docker compose up -d db
+docker compose up -d --wait db
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/bootstrap.py
