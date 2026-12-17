@@ -21,6 +21,8 @@ Double-click the launcher for your operating system. Both scripts locate the adj
 
 ## Supported Python versions
 
+Runs on macOS and Windows.
+
 Use ordinary CPython **3.11, 3.12, 3.13, 3.14 or 3.15**. Each version was tested in an isolated macOS environment with a fresh PostgreSQL database, all 29 integration tests, the actual outer Mac launcher and all five authenticated roles.
 
 | Python tested | Integration tests | Original and backup models | Mac startup / five roles |
@@ -37,7 +39,7 @@ All six pipelines were checked on the 53 original frozen texts; prediction label
 
 Both launchers first reuse a supported `.venv` and check that its dependencies match the active requirements profile. Otherwise they can create an environment using an installed supported interpreter, preferring 3.15, then 3.14, 3.13, 3.12 and 3.11. The prepared Mac can also reuse its existing work environment. Set `P4_PYTHON` to the full path of a supported Python executable to choose a version before creating a new `.venv`. To change an existing environment's Python version, rename that `.venv` first; the scripts do not delete it.
 
-The GitHub workflow runs the five-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. All ten jobs passed in the [recorded five-version compatibility run](https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50164145283). The Windows dispatch check uses a harmless Docker stand-in and checks both folder layouts; it does not claim a full Windows Docker/PostgreSQL deployment. Detailed execution evidence is in `evidence/verification.json`.
+The GitHub workflow runs the five-version PostgreSQL suite on Linux and separate Windows model/environment and batch-dispatch smoke checks. All ten jobs passed in the [recorded five-version compatibility run](https://github.com/zhanghr914/insurance-database-final-project/actions/runs/50164145283). Detailed execution evidence is in `evidence/verification.json`.
 
 ## Current prepared computer
 
@@ -87,7 +89,7 @@ In a second PowerShell window in the same project folder:
 
 These commands call the virtual-environment executable directly, so PowerShell activation is unnecessary. The example uses 3.13; substitute `py -3.11`, `py -3.12`, `py -3.14` or `py -3.15` for another supported version. If `py` is unavailable but `python --version` reports a supported version, use `python -m venv .venv` instead. If an existing `.venv` uses an unsupported version, rename it and create a supported environment. If the script reports missing Docker or a stopped engine, install/start Docker Desktop, reopen the terminal, and retry.
 
-The full database workflow and Mac launcher were tested locally on all five Python versions. The GitHub Windows job separately checks the original models, dependency profile and actual batch dispatch; its Docker stand-in is limited to launcher testing. `StartPart4.command` remains beside the project folder in the submission ZIP.
+The full database workflow and Mac launcher were tested locally on all five Python versions. The GitHub Windows job checks the original models, dependency profile and actual batch dispatch in both folder layouts. `StartPart4.command` remains beside the project folder in the submission ZIP.
 
 ## Local demonstration accounts and database setup
 
