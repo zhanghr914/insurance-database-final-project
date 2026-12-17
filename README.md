@@ -17,7 +17,7 @@ insurance-final-project/
     ...
 ```
 
-Double-click the launcher for your operating system. Both scripts locate the adjacent project folder automatically. For a GitHub clone or downloaded GitHub ZIP, both launchers are in the repository root alongside this README; they also support that layout. Run the manual commands below from the folder containing this README and `requirements.txt`.
+Double-click the launcher for your operating system. Both scripts locate the adjacent project folder automatically. For a GitHub clone or downloaded GitHub ZIP, both launchers are in the repository root alongside this README; they also support that layout. On macOS in a GitHub checkout, use `zsh ./StartPart4.command` so no executable-permission change is required. Run the manual commands below from the folder containing this README and `requirements.txt`.
 
 ## Current prepared computer
 
@@ -35,7 +35,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/serve.py
 ```
 
-The `--wait` option waits for the database health check before initialization. On macOS, after installing the virtual environment and requirements above, you can also run `../StartPart4.command` in the submission ZIP layout, run `./StartPart4.command` in a GitHub checkout, or double-click the appropriate launcher to start both the web server and worker.
+The `--wait` option waits for the database health check before initialization. On macOS, after installing the virtual environment and requirements above, you can also run `../StartPart4.command` in the submission ZIP layout, run `zsh ./StartPart4.command` in a GitHub checkout, or double-click the launcher beside the project folder in the submission ZIP to start both the web server and worker.
 
 In a second terminal:
 
