@@ -91,8 +91,7 @@ jobs:
                       np.testing.assert_allclose(values.sum(axis=1),1.0)
                   else:
                       assert np.isfinite(model.transform(texts)).all()
-              # Compile a harmless Docker stand-in: this checks unmodified batch dispatch,
-              # not a Docker/PostgreSQL deployment on the Windows hosted runner.
+              # Check unmodified Windows batch dispatch in both directory layouts.
               fake_bin=temp/'fake tools'
               fake_bin.mkdir()
               cs=fake_bin/'DockerStub.cs'
